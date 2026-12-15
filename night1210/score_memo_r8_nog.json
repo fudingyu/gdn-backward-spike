@@ -1,0 +1,38 @@
+{
+  "jsonl": "night1210/gen_memo_r8_nog.jsonl",
+  "n": 36,
+  "ok": 0,
+  "acc": 0.0,
+  "families": {
+    "grid": {
+      "n": 12,
+      "ok": 0,
+      "acc": 0.0,
+      "reasons": {
+        "no_moves": 12
+      },
+      "legal": 0,
+      "optimal": 0
+    },
+    "cont": {
+      "n": 12,
+      "ok": 0,
+      "acc": 0.0,
+      "reasons": {
+        "no_json": 12
+      },
+      "legal": 0,
+      "optimal": 0
+    },
+    "prog": {
+      "n": 12,
+      "ok": 0,
+      "acc": 0.0,
+      "reasons": {
+        "no_value": 12
+      },
+      "legal": 0,
+      "optimal": 0
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "jsonl": "night1210/gen_grid100.jsonl",
+  "n": 30,
+  "ok": 0,
+  "acc": 0.0,
+  "families": {
+    "grid": {
+      "n": 30,
+      "ok": 0,
+      "acc": 0.0,
+      "reasons": {
+        "mismatch": 30
+      },
+      "legal": 0,
+      "optimal": 0
+    }
+  }
+}

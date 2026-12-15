@@ -1,0 +1,132 @@
+== round3 start Sat Dec 12 10:38:34     2026 ==
+-- ninja -C /c/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/build-vk llama-finetune (10:38:34)
+ninja: Entering directory `C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/build-vk'
+[0/2] Re-checking globbed directories...
+[1/9] Performing build step for 'vulkan-shaders-gen'
+ninja: no work to do.
+[2/9] Performing install step for 'vulkan-shaders-gen'
+-- Up-to-date: C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/build-vk/Release/vulkan-shaders-gen.exe
+[3/9] Completed 'vulkan-shaders-gen'
+[4/9] Building CXX object src/CMakeFiles/llama.dir/llama-context.cpp.obj
+[5/9] Linking CXX static library src\libllama.a
+[6/9] Building CXX object common/CMakeFiles/llama-common.dir/common.cpp.obj
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.cpp: In function 'std::filesystem::__cxx11::path fs_get_cache_file(const std::string&)':
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.cpp:1056:53: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+ 1056 |     return cache_directory / std::filesystem::u8path(filename);
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/filesystem:55,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.h:20,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.cpp:6:
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+[7/9] Linking CXX static library common\libllama-common.a
+[8/9] Linking CXX executable bin\llama-finetune.exe
+   rc=0 (10:38:59)
+-- env THINK=1 bash night1210/eval_adapter.sh  night1210/digit16.txt base_nt 100 --ctx (10:38:59)
+  25/100  38s
+  50/100  65s
+  75/100  92s
+  100/100  121s
+== base_nt [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '您好！您提到的“题 00"可能是指：\n\n1. **题目编号**：比如一道数学题、' x1)
+  answer NLL           19.853 nats/record   per-token 12.37 3.22 4.26   terminator 2.197   (forced ok 100/100)
+  stop types           {'limit': 100}
+== base_nt [one record before it] n=100 ==
+  answer NLL           7.760 nats/record   per-token 0.71 4.27 2.78   terminator 0.040   (forced ok 100/100)
+  121s
+   rc=0 (10:41:07)
+-- bash night1210/probe_ntok_run.sh (10:41:07)
+GPU busy - another llama process is running
+   rc=3 (10:41:07)
+-- bash night1210/run_aligned.sh night1210/ladder_n2.txt 8 1e-5 n2_lr1e5_8ep (10:41:07)
+run n2_lr1e5_8ep: corpus=night1210/ladder_n2.txt tokens=1600 ctx=32 steps/epoch=97 epochs=8 lr=1e-5 rank=8 guards=1 targets=default mask=0
+run n2_lr1e5_8ep: rc=0
+  epoch-end loss: 1.27212 -> 0.34902 -> 0.20347 -> 0.13441 -> 0.23927 -> 0.34432 -> 0.18047 -> 0.15398
+      1 train: [        ] data=0000001/0000097 loss=2.09728±nan acc=65.62±8.53% t=00:00:01 ETA=00:01:50 
+      1 train: [        ] data=0000001/0000097 loss=0.65801±nan acc=75.00±7.78% t=00:00:00 ETA=00:00:41 
+      1 train: [        ] data=0000001/0000097 loss=0.30807±nan acc=84.38±6.52% t=00:00:00 ETA=00:00:39 
+      1 train: [        ] data=0000001/0000097 loss=0.24501±nan acc=90.62±5.24% t=00:00:00 ETA=00:00:41 
+      1 train: [        ] data=0000001/0000097 loss=0.14991±nan acc=93.75±4.35% t=00:00:00 ETA=00:00:35 
+      1 train: [        ] data=0000001/0000097 loss=0.13734±nan acc=90.62±5.24% t=00:00:00 ETA=00:00:43 
+      1 train: [        ] data=0000001/0000097 loss=0.10427±nan acc=100.00±0.00% t=00:00:00 ETA=00:00:38 
+      1 train: [        ] data=0000001/0000097 loss=0.05042±nan acc=100.00±0.00% t=00:00:00 ETA=00:00:56 
+   rc=0 (10:46:39)
+-- bash night1210/eval_adapter.sh out_al_n2_lr1e5_8ep.gguf night1210/ladder_n2.txt n2_lr1e5_8ep 12 --ctx (10:46:39)
+== n2_lr1e5_8ep [single record] n=12 ==
+  exact-match            6 /  12  (50.0%)
+  constant baseline      6 /  12  (modal output '066' x12)
+  answer NLL           1.080 nats/record   per-token 0.34 0.00 0.74   terminator 0.203   (forced ok 12/12)
+  stop types           {'eos': 12}
+== n2_lr1e5_8ep [one record before it] n=12 ==
+  answer NLL           2.102 nats/record   per-token 0.62 1.46 0.03   terminator 0.011   (forced ok 12/12)
+  9s
+   rc=0 (10:46:53)
+-- env MASK=1 bash night1210/run_aligned.sh night1210/digit16.txt 8 1e-5 a2mask_8ep (10:46:53)
+run a2mask_8ep: corpus=night1210/digit16.txt tokens=1600 ctx=32 steps/epoch=97 epochs=8 lr=1e-5 rank=8 guards=1 targets=default mask=1
+run a2mask_8ep: rc=0
+  epoch-end loss: 0.95765 -> 0.94386 -> 0.86634 -> 0.66889 -> 0.49103 -> 0.61315 -> 0.50294 -> 0.50552
+      1 train: [        ] data=0000001/0000097 loss=1.21825±nan acc=9.38±5.24% t=00:00:00 ETA=00:01:18 
+      1 train: [        ] data=0000001/0000097 loss=1.04409±nan acc=12.50±5.94% t=00:00:00 ETA=00:00:49 
+      1 train: [        ] data=0000001/0000097 loss=0.68377±nan acc=6.25±4.35% t=00:00:00 ETA=00:00:43 
+      1 train: [        ] data=0000001/0000097 loss=0.66853±nan acc=9.38±5.24% t=00:00:00 ETA=00:00:37 
+      1 train: [        ] data=0000001/0000097 loss=0.62005±nan acc=6.25±4.35% t=00:00:00 ETA=00:00:38 
+      1 train: [        ] data=0000001/0000097 loss=0.56570±nan acc=9.38±5.24% t=00:00:00 ETA=00:00:41 
+      1 train: [        ] data=0000001/0000097 loss=0.44395±nan acc=12.50±5.94% t=00:00:00 ETA=00:00:48 
+      1 train: [        ] data=0000001/0000097 loss=0.41603±nan acc=12.50±5.94% t=00:00:00 ETA=00:01:00 
+   rc=0 (10:52:51)
+-- bash night1210/eval_adapter.sh out_al_a2mask_8ep.gguf night1210/digit16.txt a2mask_8ep 100 --ctx (10:52:51)
+  25/100  70s
+  50/100  141s
+  75/100  215s
+  100/100  284s
+== a2mask_8ep [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '00000000000000000000000000000000' x100)
+  answer NLL           0.000 nats/record   per-token    terminator 0.000   (forced ok 0/100)
+  stop types           {'limit': 100}
+== a2mask_8ep [one record before it] n=100 ==
+  answer NLL           0.000 nats/record   per-token    terminator 0.000   (forced ok 0/100)
+  284s
+   rc=0 (10:57:44)
+-- env GUARDS=0 TOKCE_EVERY=26 bash night1210/run_aligned.sh night1210/digit16.txt 8 1e-4 lr1e4ng_8ep (10:57:44)
+run lr1e4ng_8ep: corpus=night1210/digit16.txt tokens=1600 ctx=32 steps/epoch=97 epochs=8 lr=1e-4 rank=8 guards=0 targets=default mask=0
+run lr1e4ng_8ep: rc=0
+  epoch-end loss: 1.37340 -> 5.60651 -> 6.41055 -> 6.13933 -> 8.36044 -> 5.51832 -> nan -> nan
+      1 train: [▏       ] data=0000003/0000097 loss=nan±nan acc=0.00±0.00% t=00:00:01 ETA=00:00:39 
+      1 train: [▏       ] data=0000002/0000097 loss=nan±nan acc=0.00±0.00% t=00:00:00 ETA=00:00:41 
+      1 train: [▎       ] data=0000004/0000097 loss=nan±nan acc=0.00±0.00% t=00:00:01 ETA=00:00:38 
+      1 train: [▍       ] data=0000006/0000097 loss=nan±nan acc=0.00±0.00% t=00:00:02 ETA=00:00:38 
+      1 train: [▍       ] data=0000005/0000097 loss=nan±nan acc=0.00±0.00% t=00:00:02 ETA=00:00:37 
+      1 train: [▌       ] data=0000007/0000097 loss=nan±nan acc=0.00±0.00% t=00:00:02 ETA=00:00:37 
+      1 train: [▋       ] data=0000009/0000097 loss=nan±nan acc=0.00±0.00% t=00:00:03 ETA=00:00:36 
+      1 train: [▋       ] data=0000008/0000097 loss=nan±nan acc=0.00±0.00% t=00:00:03 ETA=00:00:37 
+   rc=0 (11:03:08)
+-- bash night1210/eval_adapter.sh out_al_lr1e4ng_8ep.gguf night1210/digit16.txt lr1e4ng_8ep 100 --ctx (11:03:08)
+  25/100  48s
+  50/100  97s
+  75/100  146s
+  100/100  209s
+== lr1e4ng_8ep [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '' x100)
+  answer NLL           0.000 nats/record   per-token    terminator 0.000   (forced ok 0/100)
+  stop types           {'error:HTTPError': 100}
+== lr1e4ng_8ep [one record before it] n=100 ==
+  answer NLL           0.000 nats/record   per-token    terminator 0.000   (forced ok 0/100)
+  209s
+   rc=0 (11:06:45)
+-- bash night1210/eval_adapter.sh out_n1210_digit_ps.gguf night1210/memo100_digit.txt packed_ps 100 --ctx (11:06:45)
+  25/100  29s
+  50/100  52s
+  75/100  75s
+  100/100  96s
+== packed_ps [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '题0' x1)
+  answer NLL           12.368 nats/record   per-token 5.38 3.64 3.34   terminator 1.574   (forced ok 100/100)
+  stop types           {'eos': 100}
+== packed_ps [one record before it] n=100 ==
+  answer NLL           6.382 nats/record   per-token 0.10 3.64 2.65   terminator 0.064   (forced ok 100/100)
+  96s

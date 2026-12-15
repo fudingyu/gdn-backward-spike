@@ -1,0 +1,82 @@
+# gdn-backward-spike .gitignore — 代码、脚本、结果指标与文档走 Git，模型权重/可执行/原始日志留本地或网盘
+
+# --- 构建目录与编译产物 ---
+build*/
+build-vk/
+build-cpu/
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+*.lib
+*.a
+*.pdb
+*.pyc
+__pycache__/
+.pytest_cache/
+
+# --- 模型权重、LoRA 适配器与二进制转储 ---
+*.gguf
+*.bin
+*.pt
+*.safetensors
+*.npy
+*.npz
+*.f32
+*.raw
+models/
+gdn_dump/
+
+# --- 临时目录、运行时状态与碎片 ---
+tmp/
+p0tmp/
+*.stdout
+*.out
+*.err
+*.meta
+*.sync
+*.bak
+*.keep
+.keepawake*
+*.pre*
+*.before-*
+*.64x128
+*.tokce
+
+# --- 原始训练/服务日志（只保留 night1210 轮次摘要日志） ---
+*.log
+!night1210/round*.log
+!night1210/s3*.log
+!night1210/stage_*.log
+!night1210/chain.log
+night1210/round4c.wrapper.log
+
+# --- 大型图转储、逐 token 转储与百万级切分数据集 ---
+nodes_*.txt
+*.nodes.txt
+perf_nodes_*.txt
+tokce_*.txt
+ga_*.tokce.txt
+_tmp_*.txt
+srv_help.txt
+data_sft_*.txt
+data_head20.txt
+data_tail20.txt
+data_smoke.txt
+night1210/train80*.txt
+night1210/indist.txt
+night1210/ood.txt
+night1210/holdout20.txt
+
+# --- 历史 recover 备份（本地保留不删；Git 排除，已有 Git 与 llama.cpp 仓库独立管理版本） ---
+recover/
+
+# --- 环境与凭据 ---
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+Thumbs.db

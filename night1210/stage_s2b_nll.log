@@ -1,0 +1,18 @@
+=== S2b answer-NLL matrix 00:35:01 ===
+start nllp-base 00:35:01
+  60/60 229.9s
+=== base answer-only NLL (teacher-forced) ===
+  cont  ok=20  tok=799  gold nll/tok=2.0023  ppl=7.406  wrong=2.0295  gap=+0.0272
+  grid  ok=20  tok=1194  gold nll/tok=2.0619  ppl=7.861  wrong=2.0886  gap=+0.0267
+  prog  ok=20  tok=146  gold nll/tok=4.5980  ppl=99.282  wrong=4.7684  gap=+0.1704
+  ALL   tok=2139  gold nll/tok=2.2127  ppl=9.141  wrong=2.2482  gap=+0.0355
+end   nllp-base 00:38:58
+start nllp-e5best 00:38:58
+  60/60 293.2s
+=== e5best answer-only NLL (teacher-forced) ===
+  cont  ok=20  tok=760  gold nll/tok=0.9849  ppl=2.677  wrong=0.9818  gap=-0.0030
+  grid  ok=20  tok=1112  gold nll/tok=0.7532  ppl=2.124  wrong=0.7625  gap=+0.0093
+  prog  ok=20  tok=147  gold nll/tok=4.9658  ppl=143.416  wrong=5.0488  gap=+0.0831
+  ALL   tok=2019  gold nll/tok=1.1471  ppl=3.149  wrong=1.1539  gap=+0.0067
+end   nllp-e5best 00:43:58
+=== S2b done 00:43:58 ===

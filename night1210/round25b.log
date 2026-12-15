@@ -1,0 +1,29 @@
+== round25b start Tue Dec 15 10:11:00     2026 ==
+round25a done at 13:03:29
+-- env GUARDS=1 TOKCE=0 RECLEN=96 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/prog100_al.txt 1 2e-5 prog100al_smoke 192 (13:03:29)
+run prog100al_smoke: corpus=night1210/prog100_al.txt tokens=9888 ctx=192 steps/epoch=100 epochs=1 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run prog100al_smoke: rc=127
+  (no progress lines)
+   rc=127 (13:03:32)
+-- env GUARDS=1 TOKCE=0 RECLEN=192 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/grid100_al.txt 1 2e-5 grid100al_smoke 384 (13:03:32)
+run grid100al_smoke: corpus=night1210/grid100_al.txt tokens=19776 ctx=384 steps/epoch=100 epochs=1 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run grid100al_smoke: rc=127
+  (no progress lines)
+   rc=127 (13:03:35)
+-- env GUARDS=1 TOKCE=0 RECLEN=96 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/prog100_al.txt 96 2e-5 prog100_al_96ep 192 (13:03:35)
+run prog100_al_96ep: corpus=night1210/prog100_al.txt tokens=9888 ctx=192 steps/epoch=100 epochs=96 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run prog100_al_96ep: rc=127
+  (no progress lines)
+   rc=127 (13:03:38)
+-- bash night1210/eval_adapter.sh out_al_prog100_al_96ep.gguf night1210/prog100_al.txt prog100_al_96ep 100 --ctx (13:03:38)
+srv_start: adapter 'out_al_prog100_al_96ep.gguf' does not exist
+server did not come up:
+tail: cannot open 'night1210/srv_prog100_al_96ep.log' for reading: No such file or directory
+   rc=5 (13:03:39)
+-- env GUARDS=1 TOKCE=0 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/digit16_uniq200.txt 192 2e-5 n200uniq_192ep 32 (13:03:39)
+run n200uniq_192ep: corpus=night1210/digit16_uniq200.txt tokens=3248 ctx=32 steps/epoch=200 epochs=192 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+   rc=0 (13:07:49)
+-- bash night1210/eval_adapter.sh out_al_n200uniq_192ep.gguf night1210/digit16_uniq200.txt n200uniq_192ep 200 --ctx (13:07:49)
+srv_start: adapter 'out_al_n200uniq_192ep.gguf' does not exist
+server did not come up:
+tail: cannot open 'night1210/srv_n200uniq_192ep.log' for reading: No such file or directory

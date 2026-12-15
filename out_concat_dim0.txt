@@ -1,0 +1,3 @@
+[FAIL] concat_dim0              max_rel_err=2.621e+00 elem 3: analytic=-0.081502 numeric=-0.332582 err=0.7549
+
+FAILURES: 1 failure(s)

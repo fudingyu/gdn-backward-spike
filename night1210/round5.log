@@ -1,0 +1,114 @@
+== round5 start Sat Dec 12 12:12:31     2026 ==
+-- env GUARDS=0 TOKCE_EVERY=11 EXTRA=-lr-min 1e-5 -decay-epochs 3 bash night1210/run_aligned.sh night1210/digit16.txt 32 1e-4 sched128_32ep 128 (12:12:31)
+run sched128_32ep: corpus=night1210/digit16.txt tokens=1600 ctx=128 steps/epoch=22 epochs=32 lr=1e-4 rank=8 guards=0 targets=default mask=0 extra=-lr-min 1e-5 -decay-epochs 3
+run sched128_32ep: rc=0
+  epoch-end loss: 0.75010 -> 0.57790 -> 0.50476 -> 0.48405 -> 0.48073 -> 0.42723 -> 0.43178 -> 0.40599 -> 0.37938 -> 0.40224 -> 0.41348 -> 0.49366 -> 0.55918 -> 0.52974 -> 0.66809 -> 1.12449 -> 1.04428 -> 2.88596 -> 2.43056 -> 1.48578 -> 2.78637 -> 1.28141 -> 0.95375 -> 1.45304 -> 1.83545 -> 0.91278 -> 0.95443 -> 1.25488 -> 2.03262 -> 1.45048 -> 1.44459 -> 1.49527
+      1 train: [▎       ] data=0000001/0000022 loss=3.41217±nan acc=45.31±4.42% t=00:00:00 ETA=00:00:18 
+      1 train: [▎       ] data=0000001/0000022 loss=2.31546±nan acc=39.84±4.34% t=00:00:00 ETA=00:00:17 
+      1 train: [▎       ] data=0000001/0000022 loss=2.09555±nan acc=48.44±4.43% t=00:00:00 ETA=00:00:17 
+      1 train: [▎       ] data=0000001/0000022 loss=1.96525±nan acc=42.97±4.39% t=00:00:00 ETA=00:00:17 
+      1 train: [▎       ] data=0000001/0000022 loss=1.94211±nan acc=53.12±4.43% t=00:00:00 ETA=00:00:19 
+      1 train: [▎       ] data=0000001/0000022 loss=1.80208±nan acc=53.91±4.42% t=00:00:00 ETA=00:00:16 
+      1 train: [▎       ] data=0000001/0000022 loss=1.73999±nan acc=57.03±4.39% t=00:00:00 ETA=00:00:18 
+      1 train: [▎       ] data=0000001/0000022 loss=1.57970±nan acc=53.12±4.43% t=00:00:00 ETA=00:00:17 
+   rc=0 (12:23:03)
+-- bash night1210/eval_adapter.sh out_al_sched128_32ep.gguf night1210/digit16.txt sched128_32ep 100 --ctx (12:23:03)
+  25/100  43s
+  50/100  79s
+  75/100  115s
+  100/100  156s
+== sched128_32ep [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output 'user\nassistantuseruseruseruseruseruserus' x94)
+  answer NLL           12.513 nats/record   per-token 6.72 2.49 3.31   terminator 0.004   (forced ok 100/100)
+  stop types           {'limit': 100}
+== sched128_32ep [one record before it] n=100 ==
+  answer NLL           10.479 nats/record   per-token 5.30 2.42 2.77   terminator 0.010   (forced ok 100/100)
+  156s
+   rc=0 (12:25:47)
+-- env GUARDS=0 TOKCE_EVERY=11 EXTRA=-lr-min 1e-5 -decay-epochs 3 bash night1210/run_aligned.sh night1210/ladder_n2.txt 32 1e-4 n2sched128_32ep 128 (12:25:47)
+run n2sched128_32ep: corpus=night1210/ladder_n2.txt tokens=1600 ctx=128 steps/epoch=22 epochs=32 lr=1e-4 rank=8 guards=0 targets=default mask=0 extra=-lr-min 1e-5 -decay-epochs 3
+run n2sched128_32ep: rc=0
+  epoch-end loss: 0.50882 -> 0.32888 -> 0.25296 -> 0.32384 -> 0.36321 -> 0.28422 -> 0.25975 -> 0.26808 -> 0.28169 -> 0.23817 -> 0.22521 -> 0.21733 -> 0.18266 -> 0.15839 -> 0.17317 -> 0.22143 -> 0.18176 -> 0.23680 -> 0.29605 -> 0.29462 -> 0.28928 -> 0.36513 -> 0.43194 -> 0.35339 -> 0.55355 -> 0.47753 -> 0.52653 -> 1.00359 -> 1.10135 -> 2.11528 -> 2.40297 -> 5.01639
+      1 train: [▎       ] data=0000001/0000022 loss=3.68414±nan acc=38.28±4.31% t=00:00:00 ETA=00:00:17 
+      1 train: [▎       ] data=0000001/0000022 loss=2.83589±nan acc=48.44±4.43% t=00:00:00 ETA=00:00:16 
+      1 train: [▎       ] data=0000001/0000022 loss=1.38421±nan acc=61.72±4.31% t=00:00:00 ETA=00:00:17 
+      1 train: [▎       ] data=0000001/0000022 loss=0.98994±nan acc=83.59±3.29% t=00:00:02 ETA=00:00:45 
+      1 train: [▎       ] data=0000001/0000022 loss=0.73530±nan acc=77.34±3.71% t=00:00:00 ETA=00:00:17 
+      1 train: [▎       ] data=0000001/0000022 loss=0.64772±nan acc=77.34±3.71% t=00:00:00 ETA=00:00:17 
+      1 train: [▎       ] data=0000001/0000022 loss=0.52294±nan acc=86.72±3.01% t=00:00:00 ETA=00:00:17 
+      1 train: [▎       ] data=0000001/0000022 loss=0.50607±nan acc=83.59±3.29% t=00:00:00 ETA=00:00:18 
+   rc=0 (12:36:16)
+-- bash night1210/eval_adapter.sh out_al_n2sched128_32ep.gguf night1210/ladder_n2.txt n2sched128_32ep 100 --ctx (12:36:16)
+  25/100  53s
+  50/100  106s
+  75/100  159s
+  100/100  213s
+== n2sched128_32ep [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '' x70)
+  answer NLL           6.080 nats/record   per-token 0.95 3.00 2.13   terminator 4.351   (forced ok 100/100)
+  stop types           {'limit': 100}
+== n2sched128_32ep [one record before it] n=100 ==
+  answer NLL           3.613 nats/record   per-token 1.38 1.09 1.14   terminator 3.013   (forced ok 100/100)
+  213s
+   rc=0 (12:39:54)
+-- bash night1210/run_aligned.sh night1210/copy100.txt 8 1e-5 copy100_lr1e5_8ep (12:39:54)
+run copy100_lr1e5_8ep: corpus=night1210/copy100.txt tokens=1600 ctx=32 steps/epoch=97 epochs=8 lr=1e-5 rank=8 guards=1 targets=default mask=0 extra=
+run copy100_lr1e5_8ep: rc=0
+  epoch-end loss: 1.12831 -> 0.52867 -> 0.36425 -> 0.39181 -> 0.20697 -> 0.18258 -> 0.18660 -> 0.23194
+      1 train: [        ] data=0000001/0000097 loss=1.87777±nan acc=65.62±8.53% t=00:00:01 ETA=00:01:40 
+      1 train: [        ] data=0000001/0000097 loss=0.53055±nan acc=84.38±6.52% t=00:00:00 ETA=00:00:44 
+      1 train: [        ] data=0000001/0000097 loss=0.48784±nan acc=90.62±5.24% t=00:00:00 ETA=00:00:36 
+      1 train: [        ] data=0000001/0000097 loss=0.43869±nan acc=84.38±6.52% t=00:00:00 ETA=00:00:45 
+      1 train: [        ] data=0000001/0000097 loss=0.16915±nan acc=93.75±4.35% t=00:00:00 ETA=00:00:39 
+      1 train: [        ] data=0000001/0000097 loss=0.16120±nan acc=93.75±4.35% t=00:00:00 ETA=00:00:40 
+      1 train: [        ] data=0000001/0000097 loss=0.15220±nan acc=93.75±4.35% t=00:00:00 ETA=00:00:44 
+      1 train: [        ] data=0000001/0000097 loss=0.13543±nan acc=93.75±4.35% t=00:00:00 ETA=00:00:37 
+   rc=0 (12:45:34)
+-- bash night1210/eval_adapter.sh out_al_copy100_lr1e5_8ep.gguf night1210/copy100.txt copy100_lr1e5_8ep 100 --ctx (12:45:34)
+  25/100  22s
+  50/100  38s
+  75/100  55s
+  100/100  73s
+== copy100_lr1e5_8ep [single record] n=100 ==
+  exact-match           98 / 100  (98.0%)
+  constant baseline      0 / 100  (modal output '00000000000000000000000000000000' x1)
+  answer NLL           0.109 nats/record   per-token 0.02 0.05 0.04   terminator 0.064   (forced ok 100/100)
+  stop types           {'limit': 1, 'eos': 99}
+== copy100_lr1e5_8ep [one record before it] n=100 ==
+  answer NLL           0.013 nats/record   per-token 0.00 0.01 0.00   terminator 0.031   (forced ok 100/100)
+  73s
+   rc=0 (12:46:52)
+-- bash night1210/probe_ntok_run.sh (12:46:52)
+probe_ntok rc=0
+   rc=0 (12:47:01)
+-- bash night1210/eval_adapter.sh out_al_a2mask_8ep.gguf night1210/digit16.txt a2mask_8ep 100 --ctx (12:47:01)
+  25/100  40s
+  50/100  77s
+  75/100  114s
+  100/100  154s
+== a2mask_8ep [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '00000000000000000000000000000000' x100)
+  answer NLL           5.679 nats/record   per-token 0.05 2.91 2.72   terminator 4.346   (forced ok 100/100)
+  stop types           {'limit': 100}
+== a2mask_8ep [one record before it] n=100 ==
+  answer NLL           5.948 nats/record   per-token 0.02 2.96 2.97   terminator 2.858   (forced ok 100/100)
+  154s
+   rc=0 (12:49:43)
+-- bash night1210/eval_adapter.sh  night1210/digit16.txt base 100 --ctx (12:49:43)
+  25/100  33s
+  50/100  60s
+  75/100  90s
+  100/100  116s
+== base [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output "<think>\nHere's a thinking process that l" x8)
+  answer NLL           25.317 nats/record   per-token 16.93 4.38 4.01   terminator 1.278   (forced ok 100/100)
+  stop types           {'limit': 100}
+== base [one record before it] n=100 ==
+  answer NLL           13.354 nats/record   per-token 6.06 4.30 2.99   terminator 0.013   (forced ok 100/100)
+  116s
+   rc=0 (12:51:47)
+== round5 end Sat Dec 12 12:51:47     2026 ==

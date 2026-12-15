@@ -1,0 +1,31 @@
+=== S1 format/content control 23:27:06 ===
+start nll-base_real 23:27:06
+nll-base_real rc=0 loss=1.57483±0.02026 acc=nan±nan% t=00:02:53 ETA=00:00:00 
+end   nll-base_real 23:30:04
+start nll-base_shuf 23:30:04
+nll-base_shuf rc=0 loss=1.58686±0.02040 acc=nan±nan% t=00:02:47 ETA=00:00:00 
+end   nll-base_shuf 23:32:55
+start nll-dbest_real 23:32:55
+nll-dbest_real rc=0 loss=0.69488±0.00928 acc=nan±nan% t=00:03:04 ETA=00:00:00 
+end   nll-dbest_real 23:36:03
+start nll-dbest_shuf 23:36:03
+nll-dbest_shuf rc=0 loss=0.69443±0.00867 acc=nan±nan% t=00:03:03 ETA=00:00:00 
+end   nll-dbest_shuf 23:39:09
+start nll-d7best_real 23:39:09
+nll-d7best_real rc=0 loss=0.52763±0.00729 acc=nan±nan% t=00:03:02 ETA=00:00:00 
+end   nll-d7best_real 23:42:14
+start nll-d7best_shuf 23:42:15
+nll-d7best_shuf rc=0 loss=0.53072±0.00747 acc=nan±nan% t=00:02:57 ETA=00:00:00 
+end   nll-d7best_shuf 23:45:15
+start nll-e5best_real 23:45:15
+nll-e5best_real rc=0 loss=0.51220±0.00825 acc=nan±nan% t=00:03:00 ETA=00:00:00 
+end   nll-e5best_real 23:48:19
+start nll-e5best_shuf 23:48:19
+nll-e5best_shuf rc=0 loss=0.51354±0.00812 acc=nan±nan% t=00:03:01 ETA=00:00:00 
+end   nll-e5best_shuf 23:51:23
+=== S1 done 23:51:23 ===
+adapter        real     shuf   delta%
+base        1.57483  1.58686    0.76%
+dbest       0.69488  0.69443   -0.06%
+d7best      0.52763  0.53072    0.59%
+e5best      0.51220  0.51354    0.26%

@@ -1,0 +1,13 @@
+{
+  "jsonl": "night1210/gen_prog100.jsonl",
+  "n": 30,
+  "ok": 3,
+  "acc": 0.1,
+  "families": {
+    "prog": {
+      "ok": 3,
+      "n": 30,
+      "acc": 0.1
+    }
+  }
+}

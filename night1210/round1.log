@@ -1,0 +1,63 @@
+== round1 start Sat Dec 12 10:13:59     2026 ==
+-- bash night1210/eval_adapter.sh out_n1210_digit_ps.gguf night1210/memo100_digit.txt packed_ps 100 --ctx (10:13:59)
+  25/100  23s
+  50/100  47s
+  75/100  71s
+  100/100  104s
+== packed_ps [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '题0' x1)
+  answer NLL           12.342 nats/record   per-token 5.36 3.64 3.34   terminator 1.576
+  stop types           {'eos': 100}
+== packed_ps [one record before it] n=100 ==
+  exact-match            0 / 100  (0.0%)
+Traceback (most recent call last):
+  File "C:\MyData\Development\ZCode\gdn-backward-spike\night1210\eval_sng.py", line 147, in <module>
+    main()
+    ~~~~^^
+  File "C:\MyData\Development\ZCode\gdn-backward-spike\night1210\eval_sng.py", line 138, in main
+    res.append(summarize(args.tag or args.corpus, recs, rows_c, 'one record before it'))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\MyData\Development\ZCode\gdn-backward-spike\night1210\eval_sng.py", line 88, in summarize
+    gold_modal, n, modal[:40], modal_cnt))
+                   ~~~~~^^^^^
+TypeError: 'NoneType' object is not subscriptable
+   rc=1 (10:17:18)
+-- bash night1210/eval_adapter.sh  night1210/digit16.txt base 100 --ctx (10:17:18)
+GPU busy - another llama process is running
+   rc=3 (10:17:18)
+-- bash night1210/eval_adapter.sh out_al_a1.gguf night1210/digit16.txt a1 100 --ctx (10:17:18)
+  25/100  60s
+  50/100  111s
+  75/100  161s
+  100/100  212s
+   rc=0 (10:20:56)
+-- bash night1210/run_aligned.sh night1210/digit16.txt 8 1e-5 a2 (10:20:56)
+run a2: corpus=night1210/digit16.txt tokens=1600 ctx=32 steps/epoch=97 epochs=8 lr=1e-5 rank=8 guards=1 targets=default
+== a1 [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '' x83)
+  answer NLL           6.391 nats/record   per-token 0.58 3.10 2.71   terminator 2.172
+  stop types           {'limit': 8, 'eos': 9, 'error:ConnectionResetError': 1, 'error:URLError': 82}
+== a1 [one record before it] n=100 ==
+  exact-match            0 / 100  (0.0%)
+Traceback (most recent call last):
+  File "C:\MyData\Development\ZCode\gdn-backward-spike\night1210\eval_sng.py", line 147, in <module>
+    rows, rows_c = [], []
+    ^^^^^^
+  File "C:\MyData\Development\ZCode\gdn-backward-spike\night1210\eval_sng.py", line 138, in main
+    USER_PREFIX + p + ASSISTANT_PREFIX)
+  File "C:\MyData\Development\ZCode\gdn-backward-spike\night1210\eval_sng.py", line 88, in summarize
+    term_nll = sum(r['term'] for r in ok) / max(len(ok), 1)
+                       ^^^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
+run a2: rc=0
+  epoch-end loss: 1.45610 -> 0.83434 -> 0.71488 -> 0.57814 -> 0.51567 -> 0.49395 -> 0.49301 -> 0.48094
+      1 train: [        ] data=0000001/0000097 loss=2.20782±nan acc=59.38±8.82% t=00:00:01 ETA=00:02:21 
+      1 train: [        ] data=0000001/0000097 loss=0.80878±nan acc=78.12±7.42% t=00:00:00 ETA=00:00:54 
+      1 train: [        ] data=0000001/0000097 loss=0.77956±nan acc=78.12±7.42% t=00:00:00 ETA=00:01:01 
+      1 train: [        ] data=0000001/0000097 loss=0.64056±nan acc=81.25±7.01% t=00:00:00 ETA=00:00:40 
+      1 train: [        ] data=0000001/0000097 loss=0.53895±nan acc=81.25±7.01% t=00:00:00 ETA=00:00:56 
+      1 train: [        ] data=0000001/0000097 loss=0.51984±nan acc=81.25±7.01% t=00:00:00 ETA=00:01:03 
+      1 train: [        ] data=0000001/0000097 loss=0.46550±nan acc=81.25±7.01% t=00:00:00 ETA=00:00:40 
+      1 train: [        ] data=0000001/0000097 loss=0.44830±nan acc=81.25±7.01% t=00:00:00 ETA=00:00:40 

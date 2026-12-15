@@ -1,0 +1,56 @@
+== round25c start Tue Dec 15 13:08:17     2026 ==
+-- env GUARDS=1 TOKCE=0 RECLEN=96 CTX_PAD=64 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/prog100_al.txt 1 2e-5 prog100al_smoke 192 (13:08:17)
+run prog100al_smoke: corpus=night1210/prog100_al.txt tokens=9888 ctx=192 steps/epoch=100 epochs=1 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run prog100al_smoke: rc=0
+  epoch-end loss: 1.14002
+      1 train: [▏       ] data=0000003/0000100 loss=1.77958±0.02585 acc=nan±nan% t=00:00:05 ETA=00:02:48 
+      1 train: [▏       ] data=0000002/0000100 loss=1.75440±0.01016 acc=nan±nan% t=00:00:04 ETA=00:03:28 
+      1 train: [▎       ] data=0000004/0000100 loss=1.78523±0.01913 acc=nan±nan% t=00:00:06 ETA=00:02:27 
+      1 train: [▍       ] data=0000006/0000100 loss=1.71151±0.04817 acc=nan±nan% t=00:00:08 ETA=00:02:05 
+      1 train: [▍       ] data=0000005/0000100 loss=1.74150±0.04617 acc=nan±nan% t=00:00:07 ETA=00:02:14 
+      1 train: [▌       ] data=0000007/0000100 loss=1.69707±0.04320 acc=nan±nan% t=00:00:09 ETA=00:02:01 
+      1 train: [▋       ] data=0000009/0000100 loss=1.66239±0.04056 acc=nan±nan% t=00:00:11 ETA=00:01:52 
+      1 train: [▋       ] data=0000008/0000100 loss=1.68171±0.04044 acc=nan±nan% t=00:00:10 ETA=00:01:56 
+   rc=0 (13:10:01)
+-- env GUARDS=1 TOKCE=0 RECLEN=192 CTX_PAD=128 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/grid100_al.txt 1 2e-5 grid100al_smoke 384 (13:10:01)
+run grid100al_smoke: corpus=night1210/grid100_al.txt tokens=19776 ctx=384 steps/epoch=100 epochs=1 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run grid100al_smoke: rc=0
+  epoch-end loss: 0.98654
+      1 train: [▏       ] data=0000003/0000100 loss=1.40311±0.00223 acc=nan±nan% t=00:00:07 ETA=00:04:14 
+      1 train: [▏       ] data=0000002/0000100 loss=1.40122±0.00203 acc=1078333389508274048.00±nan% t=00:00:05 ETA=00:04:50 
+      1 train: [▎       ] data=0000004/0000100 loss=1.40446±0.00207 acc=nan±nan% t=00:00:09 ETA=00:03:56 
+      1 train: [▍       ] data=0000006/0000100 loss=1.37303±0.02488 acc=nan±nan% t=00:00:14 ETA=00:03:39 
+      1 train: [▍       ] data=0000005/0000100 loss=1.37406±0.03044 acc=nan±nan% t=00:00:11 ETA=00:03:45 
+      1 train: [▌       ] data=0000007/0000100 loss=1.36435±0.02274 acc=nan±nan% t=00:00:16 ETA=00:03:33 
+      1 train: [▋       ] data=0000009/0000100 loss=1.35260±0.01968 acc=nan±nan% t=00:00:20 ETA=00:03:24 
+      1 train: [▋       ] data=0000008/0000100 loss=1.35397±0.02227 acc=nan±nan% t=00:00:18 ETA=00:03:29 
+   rc=0 (13:13:28)
+-- env GUARDS=1 TOKCE=0 RECLEN=96 CTX_PAD=64 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/prog100_al.txt 96 2e-5 prog100_al_96ep 192 (13:13:28)
+run prog100_al_96ep: corpus=night1210/prog100_al.txt tokens=9888 ctx=192 steps/epoch=100 epochs=96 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run prog100_al_96ep: rc=0
+  epoch-end loss: 1.14002 -> 0.57639 -> 0.72578 -> 0.80784 -> 0.71888 -> 0.67104 -> 0.57114 -> 0.51819 -> 0.47532 -> 0.48419 -> 0.53093 -> 0.46628 -> 0.46531 -> 0.44924 -> 0.41729 -> 0.41251 -> 0.42323 -> 0.38795 -> 0.39287 -> 0.41382 -> 0.44799 -> 0.47793 -> 0.72989 -> 0.92046 -> 0.53820 -> 0.52546 -> 0.48428 -> 0.49183 -> 0.48789 -> 0.44962 -> 0.47439 -> 0.45090 -> 0.46067 -> 0.46723 -> 0.47453 -> 0.48120 -> 0.61482 -> 0.50743 -> 0.43939 -> 0.42667 -> 0.41536 -> 0.42802 -> 0.42267 -> 0.41498 -> 0.42526 -> 0.41600 -> 0.40973 -> 0.40100 -> 0.45220 -> 0.40820 -> 0.40514 -> 0.40467 -> 0.41564 -> 0.40218 -> 0.42550 -> 0.39451 -> 0.43620 -> 0.38312 -> 0.41599 -> 0.38470 -> 0.40694 -> 0.38839 -> 0.41274 -> 0.39743 -> 0.38306 -> 0.41658 -> 0.37523 -> 0.41240 -> 0.37780 -> 0.40578 -> 0.39060 -> 0.38527 -> 0.42333 -> 0.36899 -> 0.40855 -> 0.37617 -> 0.37235 -> 0.41865 -> 0.36913 -> 0.39388 -> 0.41197 -> 0.37098 -> 0.41101 -> 0.38320 -> 0.37359 -> 0.40551 -> 0.37356 -> 0.39682 -> 0.41742 -> 0.36892 -> 0.39183 -> 0.40222 -> 0.36840 -> 0.38793 -> 0.43321 -> 0.38477
+      2 train: [        ] data=0000001/0000100 loss=0.38033±nan acc=nan±nan% t=00:00:01 ETA=00:01:39 
+      1 train: [▏       ] data=0000003/0000100 loss=1.79428±0.11728 acc=nan±nan% t=00:00:02 ETA=00:01:29 
+      1 train: [▏       ] data=0000003/0000100 loss=1.77958±0.02585 acc=nan±nan% t=00:00:03 ETA=00:01:47 
+      1 train: [▏       ] data=0000003/0000100 loss=1.06553±0.01772 acc=nan±nan% t=00:00:02 ETA=00:01:29 
+      1 train: [▏       ] data=0000003/0000100 loss=0.72651±0.00980 acc=nan±nan% t=00:00:02 ETA=00:01:28 
+      1 train: [▏       ] data=0000003/0000100 loss=0.71997±0.02048 acc=nan±nan% t=00:00:02 ETA=00:01:28 
+      1 train: [▏       ] data=0000003/0000100 loss=0.67349±0.01079 acc=nan±nan% t=00:00:02 ETA=00:01:28 
+      1 train: [▏       ] data=0000003/0000100 loss=0.59571±0.01626 acc=nan±nan% t=00:00:02 ETA=00:01:29 
+   rc=0 (15:51:12)
+-- bash night1210/eval_adapter.sh out_al_prog100_al_96ep.gguf night1210/prog100_al.txt prog100_al_96ep 100 --ctx (15:51:12)
+  25/100  110s
+  50/100  206s
+  75/100  309s
+  100/100  402s
+== prog100_al_96ep [single record] n=100 ==
+  exact-match            4 / 100  (4.0%)
+  constant baseline      3 / 100  (modal output '{"value": 1}' x85)
+  answer NLL           126.346 nats/record   per-token 8.92 6.67 13.07 17.57 19.27 17.68 16.34 8.82 9.66 0.61 6.58 1.02 0.29 0.29   terminator 15.637   (forced ok 100/100)
+  stop types           {'eos': 100}
+== prog100_al_96ep [one record before it] n=100 ==
+  answer NLL           125.820 nats/record   per-token 9.30 7.20 12.90 17.16 19.43 17.39 15.72 8.15 10.47 0.19 6.79 1.06 0.11 0.08   terminator 13.641   (forced ok 100/100)
+  402s
+   rc=0 (15:57:59)
+-- env GUARDS=1 TOKCE=0 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/digit16_uniq200.txt 192 2e-5 n200uniq_192ep 32 (15:57:59)
+run n200uniq_192ep: corpus=night1210/digit16_uniq200.txt tokens=3248 ctx=32 steps/epoch=200 epochs=192 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16

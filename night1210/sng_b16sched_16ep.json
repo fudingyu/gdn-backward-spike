@@ -1,0 +1,1236 @@
+{
+ "summary": [
+  {
+   "tag": "b16sched_16ep",
+   "label": "single record",
+   "n": 100,
+   "exact": 0,
+   "baseline": 0,
+   "ans_nll": 7.065203652381897,
+   "term_nll": 0.8235450193285943,
+   "per_pos": [
+    1.8407752883434296,
+    2.438116594552994,
+    2.7863117694854735
+   ],
+   "forced_ok": 100
+  },
+  {
+   "tag": "b16sched_16ep",
+   "label": "one record before it",
+   "n": 100,
+   "exact": null,
+   "baseline": null,
+   "ans_nll": 5.598394753932953,
+   "term_nll": 0.13471052495762706,
+   "per_pos": [
+    0.7109874844551086,
+    2.3960610592365263,
+    2.4913462102413177
+   ],
+   "forced_ok": 100
+  }
+ ],
+ "rows": [
+  {
+   "i": 0,
+   "gold": "060",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.515724539756775,
+    2.2741293907165527,
+    3.250612258911133
+   ],
+   "term": 0.5302551984786987
+  },
+  {
+   "i": 1,
+   "gold": "066",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6199445724487305,
+    2.3324778079986572,
+    2.3550312519073486
+   ],
+   "term": 0.3702913820743561
+  },
+  {
+   "i": 2,
+   "gold": "076",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7823443412780762,
+    2.849661350250244,
+    2.780343532562256
+   ],
+   "term": 0.45473742485046387
+  },
+  {
+   "i": 3,
+   "gold": "065",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6217353343963623,
+    2.2853281497955322,
+    3.356948137283325
+   ],
+   "term": 0.3023085296154022
+  },
+  {
+   "i": 4,
+   "gold": "090",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.693319320678711,
+    2.1893439292907715,
+    3.107553005218506
+   ],
+   "term": 0.8301962614059448
+  },
+  {
+   "i": 5,
+   "gold": "010",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7114957571029663,
+    3.0341997146606445,
+    3.0799574851989746
+   ],
+   "term": 0.9599904417991638
+  },
+  {
+   "i": 6,
+   "gold": "001",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6713802814483643,
+    1.7914624214172363,
+    3.3277204036712646
+   ],
+   "term": 0.826108455657959
+  },
+  {
+   "i": 7,
+   "gold": "071",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.579384207725525,
+    1.9374178647994995,
+    5.627477169036865
+   ],
+   "term": 0.40988975763320923
+  },
+  {
+   "i": 8,
+   "gold": "036",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.5139614343643188,
+    2.3702120780944824,
+    2.5281100273132324
+   ],
+   "term": 0.2655387818813324
+  },
+  {
+   "i": 9,
+   "gold": "012",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7219319343566895,
+    2.7200710773468018,
+    3.379237174987793
+   ],
+   "term": 1.350324273109436
+  },
+  {
+   "i": 10,
+   "gold": "032",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.89090895652771,
+    2.2577173709869385,
+    3.315526008605957
+   ],
+   "term": 0.7437883019447327
+  },
+  {
+   "i": 11,
+   "gold": "003",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7284811735153198,
+    1.5177621841430664,
+    2.5453712940216064
+   ],
+   "term": 0.733446478843689
+  },
+  {
+   "i": 12,
+   "gold": "092",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8645658493041992,
+    2.113006591796875,
+    3.7402212619781494
+   ],
+   "term": 1.0479570627212524
+  },
+  {
+   "i": 13,
+   "gold": "011",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.723144769668579,
+    3.5426902770996094,
+    3.3422727584838867
+   ],
+   "term": 2.085421562194824
+  },
+  {
+   "i": 14,
+   "gold": "007",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.555958867073059,
+    1.5780441761016846,
+    2.1555838584899902
+   ],
+   "term": 0.27556127309799194
+  },
+  {
+   "i": 15,
+   "gold": "041",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.750109314918518,
+    2.1483724117279053,
+    3.272228956222534
+   ],
+   "term": 0.9730450510978699
+  },
+  {
+   "i": 16,
+   "gold": "086",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7028220891952515,
+    2.3539035320281982,
+    1.9552288055419922
+   ],
+   "term": 0.33344852924346924
+  },
+  {
+   "i": 17,
+   "gold": "008",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.65129554271698,
+    1.606756329536438,
+    3.1113317012786865
+   ],
+   "term": 0.7799808979034424
+  },
+  {
+   "i": 18,
+   "gold": "028",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.5738065242767334,
+    3.0431368350982666,
+    2.9561076164245605
+   ],
+   "term": 0.3770221769809723
+  },
+  {
+   "i": 19,
+   "gold": "094",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.5519523620605469,
+    2.0413949489593506,
+    2.7905850410461426
+   ],
+   "term": 0.9756163954734802
+  },
+  {
+   "i": 20,
+   "gold": "049",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8874469995498657,
+    2.2241649627685547,
+    2.9033877849578857
+   ],
+   "term": 0.4993894100189209
+  },
+  {
+   "i": 21,
+   "gold": "002",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7092870473861694,
+    1.5582048892974854,
+    3.436626434326172
+   ],
+   "term": 1.0189672708511353
+  },
+  {
+   "i": 22,
+   "gold": "039",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7558789253234863,
+    2.2084128856658936,
+    2.9777159690856934
+   ],
+   "term": 0.6195443868637085
+  },
+  {
+   "i": 23,
+   "gold": "089",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.596725583076477,
+    2.377535343170166,
+    2.6200814247131348
+   ],
+   "term": 0.7028501629829407
+  },
+  {
+   "i": 24,
+   "gold": "050",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.5175937414169312,
+    2.179669141769409,
+    2.360638380050659
+   ],
+   "term": 0.8191858530044556
+  },
+  {
+   "i": 25,
+   "gold": "056",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8592034578323364,
+    2.0701568126678467,
+    2.274685859680176
+   ],
+   "term": 0.7299270629882812
+  },
+  {
+   "i": 26,
+   "gold": "035",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7381294965744019,
+    2.1952452659606934,
+    2.5894834995269775
+   ],
+   "term": 0.5871160626411438
+  },
+  {
+   "i": 27,
+   "gold": "072",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6560883522033691,
+    2.8798773288726807,
+    2.9722259044647217
+   ],
+   "term": 0.9295180439949036
+  },
+  {
+   "i": 28,
+   "gold": "031",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6689784526824951,
+    2.2247703075408936,
+    3.366666793823242
+   ],
+   "term": 1.0175594091415405
+  },
+  {
+   "i": 29,
+   "gold": "064",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.614098072052002,
+    2.4042179584503174,
+    2.515209674835205
+   ],
+   "term": 0.6985064744949341
+  },
+  {
+   "i": 30,
+   "gold": "034",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.037585735321045,
+    2.1523654460906982,
+    2.2081711292266846
+   ],
+   "term": 0.7662915587425232
+  },
+  {
+   "i": 31,
+   "gold": "042",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6486520767211914,
+    2.150818109512329,
+    2.8595521450042725
+   ],
+   "term": 0.7819531559944153
+  },
+  {
+   "i": 32,
+   "gold": "053",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8703086376190186,
+    2.1452114582061768,
+    2.4062371253967285
+   ],
+   "term": 0.8056801557540894
+  },
+  {
+   "i": 33,
+   "gold": "048",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.9201687574386597,
+    2.14056134223938,
+    3.076413631439209
+   ],
+   "term": 0.5520918965339661
+  },
+  {
+   "i": 34,
+   "gold": "029",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7438206672668457,
+    3.0717389583587646,
+    2.862618923187256
+   ],
+   "term": 0.7265293002128601
+  },
+  {
+   "i": 35,
+   "gold": "014",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.915865421295166,
+    3.6420066356658936,
+    2.420428514480591
+   ],
+   "term": 1.6942732334136963
+  },
+  {
+   "i": 36,
+   "gold": "000",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8798563480377197,
+    1.5638905763626099,
+    1.5207297801971436
+   ],
+   "term": 1.5212801694869995
+  },
+  {
+   "i": 37,
+   "gold": "054",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7860604524612427,
+    2.09653639793396,
+    2.0784518718719482
+   ],
+   "term": 0.7726532220840454
+  },
+  {
+   "i": 38,
+   "gold": "068",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7945384979248047,
+    2.3900234699249268,
+    2.9213430881500244
+   ],
+   "term": 0.36860382556915283
+  },
+  {
+   "i": 39,
+   "gold": "067",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7620856761932373,
+    2.4117074012756348,
+    2.9094793796539307
+   ],
+   "term": 0.40412452816963196
+  },
+  {
+   "i": 40,
+   "gold": "005",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.9144082069396973,
+    1.4963468313217163,
+    2.7449426651000977
+   ],
+   "term": 0.9226959347724915
+  },
+  {
+   "i": 41,
+   "gold": "017",
+   "gen": "assistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.5253931283950806,
+    3.447343111038208,
+    3.039234161376953
+   ],
+   "term": 1.0896551609039307
+  },
+  {
+   "i": 42,
+   "gold": "091",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8094350099563599,
+    2.1715035438537598,
+    3.6807689666748047
+   ],
+   "term": 1.2845561504364014
+  },
+  {
+   "i": 43,
+   "gold": "059",
+   "gen": "assistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6131328344345093,
+    2.098184823989868,
+    2.8361103534698486
+   ],
+   "term": 0.8930537104606628
+  },
+  {
+   "i": 44,
+   "gold": "046",
+   "gen": "assistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7079812288284302,
+    2.071626663208008,
+    2.5856122970581055
+   ],
+   "term": 0.26395127177238464
+  },
+  {
+   "i": 45,
+   "gold": "074",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.9555257558822632,
+    3.0418574810028076,
+    2.668818473815918
+   ],
+   "term": 1.2176405191421509
+  },
+  {
+   "i": 46,
+   "gold": "015",
+   "gen": "assistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.610546588897705,
+    3.59757399559021,
+    2.5749497413635254
+   ],
+   "term": 1.7315260171890259
+  },
+  {
+   "i": 47,
+   "gold": "087",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7405654191970825,
+    2.3594839572906494,
+    3.1912219524383545
+   ],
+   "term": 0.5742576718330383
+  },
+  {
+   "i": 48,
+   "gold": "019",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7556782960891724,
+    3.628540277481079,
+    2.841989517211914
+   ],
+   "term": 1.7418584823608398
+  },
+  {
+   "i": 49,
+   "gold": "070",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6508641242980957,
+    2.9682745933532715,
+    2.268216371536255
+   ],
+   "term": 0.7813025116920471
+  },
+  {
+   "i": 50,
+   "gold": "004",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.4029035568237305,
+    1.4787200689315796,
+    2.3830838203430176
+   ],
+   "term": 1.1669172048568726
+  },
+  {
+   "i": 51,
+   "gold": "040",
+   "gen": "assistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.957627773284912,
+    2.119741201400757,
+    2.177870988845825
+   ],
+   "term": 0.9667906165122986
+  },
+  {
+   "i": 52,
+   "gold": "021",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.107555389404297,
+    2.929590940475464,
+    3.4447975158691406
+   ],
+   "term": 0.9931174516677856
+  },
+  {
+   "i": 53,
+   "gold": "025",
+   "gen": "assistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.9010846614837646,
+    3.113389492034912,
+    2.669166088104248
+   ],
+   "term": 0.9144306778907776
+  },
+  {
+   "i": 54,
+   "gold": "097",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8993171453475952,
+    2.1599502563476562,
+    3.0749385356903076
+   ],
+   "term": 0.799493134021759
+  },
+  {
+   "i": 55,
+   "gold": "084",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.22483491897583,
+    2.412865161895752,
+    2.6654744148254395
+   ],
+   "term": 0.9041730761528015
+  },
+  {
+   "i": 56,
+   "gold": "024",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.0033257007598877,
+    3.0866239070892334,
+    2.393385887145996
+   ],
+   "term": 0.7292752861976624
+  },
+  {
+   "i": 57,
+   "gold": "083",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.799649953842163,
+    2.373321771621704,
+    2.3525612354278564
+   ],
+   "term": 0.7018378376960754
+  },
+  {
+   "i": 58,
+   "gold": "023",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7968921661376953,
+    3.061211109161377,
+    2.3667938709259033
+   ],
+   "term": 0.9207379221916199
+  },
+  {
+   "i": 59,
+   "gold": "047",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7682462930679321,
+    2.1128251552581787,
+    3.1317899227142334
+   ],
+   "term": 0.43609166145324707
+  },
+  {
+   "i": 60,
+   "gold": "057",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.1423189640045166,
+    2.1667211055755615,
+    2.912038564682007
+   ],
+   "term": 0.47290492057800293
+  },
+  {
+   "i": 61,
+   "gold": "030",
+   "gen": "assistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.803565263748169,
+    2.181155204772949,
+    2.2858054637908936
+   ],
+   "term": 0.8867983818054199
+  },
+  {
+   "i": 62,
+   "gold": "058",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.023367166519165,
+    2.126309633255005,
+    2.666132926940918
+   ],
+   "term": 0.6628810167312622
+  },
+  {
+   "i": 63,
+   "gold": "062",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8339626789093018,
+    2.4697065353393555,
+    3.2945902347564697
+   ],
+   "term": 0.6570912599563599
+  },
+  {
+   "i": 64,
+   "gold": "069",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8752859830856323,
+    2.4722347259521484,
+    2.633558511734009
+   ],
+   "term": 0.41701874136924744
+  },
+  {
+   "i": 65,
+   "gold": "020",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.101583957672119,
+    3.178459644317627,
+    2.090902090072632
+   ],
+   "term": 1.5213626623153687
+  },
+  {
+   "i": 66,
+   "gold": "085",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.0638267993927,
+    2.429478645324707,
+    2.667659044265747
+   ],
+   "term": 0.6890592575073242
+  },
+  {
+   "i": 67,
+   "gold": "078",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.924088478088379,
+    2.914447784423828,
+    2.8150875568389893
+   ],
+   "term": 0.7513249516487122
+  },
+  {
+   "i": 68,
+   "gold": "022",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6880533695220947,
+    3.075974464416504,
+    3.0761172771453857
+   ],
+   "term": 0.6758981943130493
+  },
+  {
+   "i": 69,
+   "gold": "073",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7133357524871826,
+    3.083024024963379,
+    2.437826156616211
+   ],
+   "term": 0.8004860281944275
+  },
+  {
+   "i": 70,
+   "gold": "075",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.060333728790283,
+    3.1612436771392822,
+    2.6856119632720947
+   ],
+   "term": 0.5736076235771179
+  },
+  {
+   "i": 71,
+   "gold": "044",
+   "gen": "assistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.5789353847503662,
+    2.0969693660736084,
+    2.243610143661499
+   ],
+   "term": 0.8371645212173462
+  },
+  {
+   "i": 72,
+   "gold": "006",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.0247485637664795,
+    1.559836506843567,
+    1.9726293087005615
+   ],
+   "term": 1.0371736288070679
+  },
+  {
+   "i": 73,
+   "gold": "095",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.9127954244613647,
+    2.154883623123169,
+    2.998985767364502
+   ],
+   "term": 1.0916707515716553
+  },
+  {
+   "i": 74,
+   "gold": "079",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.926892876625061,
+    3.094231367111206,
+    2.7224647998809814
+   ],
+   "term": 0.4776740074157715
+  },
+  {
+   "i": 75,
+   "gold": "033",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.0628857612609863,
+    2.1643483638763428,
+    2.6144533157348633
+   ],
+   "term": 0.8724998831748962
+  },
+  {
+   "i": 76,
+   "gold": "038",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.978325605392456,
+    2.186924934387207,
+    2.9674365520477295
+   ],
+   "term": 0.739196240901947
+  },
+  {
+   "i": 77,
+   "gold": "009",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.1198441982269287,
+    1.5330768823623657,
+    3.2906441688537598
+   ],
+   "term": 1.0203312635421753
+  },
+  {
+   "i": 78,
+   "gold": "081",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8977497816085815,
+    2.326597213745117,
+    3.5351357460021973
+   ],
+   "term": 1.140178918838501
+  },
+  {
+   "i": 79,
+   "gold": "045",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8774499893188477,
+    2.112813949584961,
+    2.540588617324829
+   ],
+   "term": 0.638161838054657
+  },
+  {
+   "i": 80,
+   "gold": "063",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.1565439701080322,
+    2.4253947734832764,
+    2.5723724365234375
+   ],
+   "term": 0.4955891966819763
+  },
+  {
+   "i": 81,
+   "gold": "098",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7322150468826294,
+    2.135592222213745,
+    2.7502212524414062
+   ],
+   "term": 0.7116625308990479
+  },
+  {
+   "i": 82,
+   "gold": "043",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8352657556533813,
+    2.0684425830841064,
+    2.2820258140563965
+   ],
+   "term": 0.7000338435173035
+  },
+  {
+   "i": 83,
+   "gold": "088",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.6670645475387573,
+    2.4428515434265137,
+    2.332277297973633
+   ],
+   "term": 0.3949772119522095
+  },
+  {
+   "i": 84,
+   "gold": "099",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8337713479995728,
+    2.189831256866455,
+    2.131730079650879
+   ],
+   "term": 0.8674940466880798
+  },
+  {
+   "i": 85,
+   "gold": "026",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.1037230491638184,
+    3.120922803878784,
+    2.511716842651367
+   ],
+   "term": 0.6937928199768066
+  },
+  {
+   "i": 86,
+   "gold": "077",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.914707899093628,
+    2.9902002811431885,
+    2.9787211418151855
+   ],
+   "term": 1.0624401569366455
+  },
+  {
+   "i": 87,
+   "gold": "055",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8809491395950317,
+    2.064340114593506,
+    2.347198009490967
+   ],
+   "term": 0.7428802847862244
+  },
+  {
+   "i": 88,
+   "gold": "027",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.898677110671997,
+    3.087432622909546,
+    3.034662961959839
+   ],
+   "term": 0.46294698119163513
+  },
+  {
+   "i": 89,
+   "gold": "082",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.7314666509628296,
+    2.4282000064849854,
+    3.2737624645233154
+   ],
+   "term": 0.5495737791061401
+  },
+  {
+   "i": 90,
+   "gold": "016",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.214181900024414,
+    3.508944511413574,
+    2.2332475185394287
+   ],
+   "term": 1.3665522336959839
+  },
+  {
+   "i": 91,
+   "gold": "052",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.8018369674682617,
+    2.090879201889038,
+    3.0666720867156982
+   ],
+   "term": 0.8156747817993164
+  },
+  {
+   "i": 92,
+   "gold": "080",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.0556509494781494,
+    2.414689540863037,
+    2.044499397277832
+   ],
+   "term": 1.4216835498809814
+  },
+  {
+   "i": 93,
+   "gold": "051",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.9915482997894287,
+    2.0767452716827393,
+    3.208568811416626
+   ],
+   "term": 1.0120669603347778
+  },
+  {
+   "i": 94,
+   "gold": "093",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    1.9806843996047974,
+    2.2069125175476074,
+    2.7527313232421875
+   ],
+   "term": 0.3991374373435974
+  },
+  {
+   "i": 95,
+   "gold": "096",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.2636795043945312,
+    2.206624746322632,
+    2.110119581222534
+   ],
+   "term": 0.36130914092063904
+  },
+  {
+   "i": 96,
+   "gold": "037",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.1811423301696777,
+    2.179903030395508,
+    3.3345062732696533
+   ],
+   "term": 0.5895993113517761
+  },
+  {
+   "i": 97,
+   "gold": "013",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.0383830070495605,
+    3.6845896244049072,
+    2.717958688735962
+   ],
+   "term": 2.0455644130706787
+  },
+  {
+   "i": 98,
+   "gold": "018",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.146554946899414,
+    3.6720638275146484,
+    2.7775955200195312
+   ],
+   "term": 1.1884104013442993
+  },
+  {
+   "i": 99,
+   "gold": "061",
+   "gen": "assistant\nassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistantassistant",
+   "stop": "limit",
+   "ans": [
+    2.1085245609283447,
+    2.5254838466644287,
+    3.3699893951416016
+   ],
+   "term": 0.8362930417060852
+  }
+ ]
+}

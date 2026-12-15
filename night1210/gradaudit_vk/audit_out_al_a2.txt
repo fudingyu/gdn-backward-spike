@@ -1,0 +1,3 @@
+backend=vk adapter=out_al_a2.gguf L0=0.494382918
+L20-23 ntens=62 gnorm=24.9569 pred=0.017012 Lp=0.49514702 Lm=0.493352473 cos=0.052744
+rand ntens=372 gnorm=1.04086e+07 pred=0.05 Lp=0.494320095 Lm=0.494320095 cos=0.000000

@@ -1,0 +1,3 @@
+[PASS] sigmoid                  max_rel_err=3.918e-05 
+
+ALL PASS: 0 failure(s)

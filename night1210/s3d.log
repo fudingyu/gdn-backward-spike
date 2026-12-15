@@ -1,0 +1,29 @@
+=== S3d memorisation, full 40 epochs 13:46:45 ===
+start memo-prod 13:46:45
+end   memo-prod 15:30:11 rc=0
+per-epoch loss:
+    33	  0.61973±0.01174
+    34	  0.54742±0.01057
+    35	  0.54740±0.00897
+    36	  0.53645±0.00922
+    37	  0.53329±0.00841
+    38	  0.55111±0.00854
+    39	  0.51440±0.00782
+    40	  0.52913±0.00801
+best ckpt: iter=3675 ema=0.462003 raw=0.402003
+MEMO[prod] exact-match 0.000 (0/36)
+   cont  0/12 = 0.00 {'bad_op_shape': 11, 'no_json': 1}
+   grid  0/12 = 0.00 {'mismatch': 12}
+   prog  0/12 = 0.00 {'no_value': 12}
+prod exact-match = 0.0
+>> prod did NOT memorise -> running the raised-cap arm
+start memo-wide 15:35:28
+end   memo-wide 15:37:15 rc=1
+per-epoch loss:
+best ckpt: iter=81 ema=1.496315 raw=1.595886
+MEMO[wide] exact-match 0.000 (0/36)
+   cont  0/12 = 0.00 {'no_json': 12}
+   grid  0/12 = 0.00 {'no_moves': 12}
+   prog  0/12 = 0.00 {'no_value': 12}
+=== S3d done 15:38:52 ===
+S3D_EXIT=0 

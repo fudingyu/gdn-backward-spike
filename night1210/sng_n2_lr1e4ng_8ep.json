@@ -1,0 +1,132 @@
+{
+ "summary": [
+  {
+   "tag": "n2_lr1e4ng_8ep",
+   "label": "single record",
+   "n": 12,
+   "exact": 0,
+   "baseline": 0,
+   "ans_nll": 12.495036602020264,
+   "term_nll": 0.25917065143585205,
+   "per_pos": [
+    3.117453098297119,
+    4.61602783203125,
+    4.7615556716918945
+   ],
+   "forced_ok": 1
+  },
+  {
+   "tag": "n2_lr1e4ng_8ep",
+   "label": "one record before it",
+   "n": 12,
+   "exact": null,
+   "baseline": null,
+   "ans_nll": 0.0,
+   "term_nll": 0.0,
+   "per_pos": [],
+   "forced_ok": 0
+  }
+ ],
+ "rows": [
+  {
+   "i": 0,
+   "gold": "060",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 1,
+   "gold": "066",
+   "gen": "",
+   "stop": "eos",
+   "ans": [
+    3.117453098297119,
+    4.61602783203125,
+    4.7615556716918945
+   ],
+   "term": 0.25917065143585205
+  },
+  {
+   "i": 2,
+   "gold": "060",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 3,
+   "gold": "066",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 4,
+   "gold": "060",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 5,
+   "gold": "066",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 6,
+   "gold": "060",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 7,
+   "gold": "066",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 8,
+   "gold": "060",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 9,
+   "gold": "066",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 10,
+   "gold": "060",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  },
+  {
+   "i": 11,
+   "gold": "066",
+   "gen": "",
+   "stop": "error:HTTPError",
+   "ans": null,
+   "term": 0.0
+  }
+ ]
+}

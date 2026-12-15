@@ -1,0 +1,109 @@
+###### CHAIN START 2026-12-10 23:27:06 ######
+
+======== s1_format  23:27:06 ========
+=== S1 format/content control 23:27:06 ===
+start nll-base_real 23:27:06
+nll-base_real rc=0 loss=1.57483±0.02026 acc=nan±nan% t=00:02:53 ETA=00:00:00 
+end   nll-base_real 23:30:04
+start nll-base_shuf 23:30:04
+nll-base_shuf rc=0 loss=1.58686±0.02040 acc=nan±nan% t=00:02:47 ETA=00:00:00 
+end   nll-base_shuf 23:32:55
+start nll-dbest_real 23:32:55
+nll-dbest_real rc=0 loss=0.69488±0.00928 acc=nan±nan% t=00:03:04 ETA=00:00:00 
+end   nll-dbest_real 23:36:03
+start nll-dbest_shuf 23:36:03
+nll-dbest_shuf rc=0 loss=0.69443±0.00867 acc=nan±nan% t=00:03:03 ETA=00:00:00 
+end   nll-dbest_shuf 23:39:09
+start nll-d7best_real 23:39:09
+nll-d7best_real rc=0 loss=0.52763±0.00729 acc=nan±nan% t=00:03:02 ETA=00:00:00 
+end   nll-d7best_real 23:42:14
+start nll-d7best_shuf 23:42:15
+nll-d7best_shuf rc=0 loss=0.53072±0.00747 acc=nan±nan% t=00:02:57 ETA=00:00:00 
+end   nll-d7best_shuf 23:45:15
+start nll-e5best_real 23:45:15
+nll-e5best_real rc=0 loss=0.51220±0.00825 acc=nan±nan% t=00:03:00 ETA=00:00:00 
+end   nll-e5best_real 23:48:19
+start nll-e5best_shuf 23:48:19
+nll-e5best_shuf rc=0 loss=0.51354±0.00812 acc=nan±nan% t=00:03:01 ETA=00:00:00 
+end   nll-e5best_shuf 23:51:23
+=== S1 done 23:51:23 ===
+adapter        real     shuf   delta%
+base        1.57483  1.58686    0.76%
+dbest       0.69488  0.69443   -0.06%
+d7best      0.52763  0.53072    0.59%
+e5best      0.51220  0.51354    0.26%
+-------- s1_format exit=0 elapsed=24min 23:51:24 --------
+
+======== s1b_ppl  23:51:24 ========
+=== S1b PPL matrix 23:51:24 ===
+ppl-base_holdout20 1.36.019.329 I Final estimate: PPL = 3.0387 +/- 0.02480
+ppl-dbest_holdout20 2.10.649.441 I Final estimate: PPL = 1.6479 +/- 0.00695
+ppl-d7best_holdout20 2.09.861.048 I Final estimate: PPL = 1.5461 +/- 0.00573
+ppl-e5best_holdout20 2.09.437.746 I Final estimate: PPL = 1.5480 +/- 0.00566
+ppl-base_indist 1.28.496.562 I Final estimate: PPL = 5.6263 +/- 0.05750
+ppl-base_ood 1.52.385.367 I Final estimate: PPL = 4.9412 +/- 0.04306
+ppl-e5best_indist 2.00.551.307 I Final estimate: PPL = 1.8841 +/- 0.01074
+ppl-e5best_ood 2.32.622.761 I Final estimate: PPL = 2.0735 +/- 0.01140
+=== S1b done 00:07:28 ===
+-------- s1b_ppl exit=0 elapsed=40min 00:07:28 --------
+
+======== s2_disc  00:07:28 ========
+=== S2 discriminative matrix 00:07:28 ===
+start disc-base 00:07:28
+  30/36 316s
+=== base discriminative eval (K=4) ===
+  cont  n= 12  top1=0.167 (chance 0.250)  mean rank 2.42  prompt-swap gap -0.0042
+  grid  n= 12  top1=0.083 (chance 0.250)  mean rank 2.83  prompt-swap gap +0.0461
+  prog  n= 12  top1=0.583 (chance 0.250)  mean rank 1.92  prompt-swap gap +0.1283
+  ALL   n= 36  top1=0.278 (chance 0.250)  mean rank 2.39  prompt-swap gap +0.0571
+end   disc-base 00:13:05
+start disc-dbest 00:13:05
+  30/36 413s
+=== dbest discriminative eval (K=4) ===
+  cont  n= 12  top1=0.250 (chance 0.250)  mean rank 2.50  prompt-swap gap -0.0022
+  grid  n= 12  top1=0.333 (chance 0.250)  mean rank 2.08  prompt-swap gap +0.0832
+  prog  n= 12  top1=0.250 (chance 0.250)  mean rank 2.50  prompt-swap gap -0.0018
+  ALL   n= 36  top1=0.278 (chance 0.250)  mean rank 2.36  prompt-swap gap +0.0248
+end   disc-dbest 00:20:24
+start disc-d7best 00:20:24
+  30/36 417s
+=== d7best discriminative eval (K=4) ===
+  cont  n= 12  top1=0.250 (chance 0.250)  mean rank 2.50  prompt-swap gap +0.0003
+  grid  n= 12  top1=0.333 (chance 0.250)  mean rank 2.50  prompt-swap gap +0.0275
+  prog  n= 12  top1=0.500 (chance 0.250)  mean rank 2.00  prompt-swap gap +0.0200
+  ALL   n= 36  top1=0.361 (chance 0.250)  mean rank 2.33  prompt-swap gap +0.0156
+end   disc-d7best 00:27:47
+start disc-e5best 00:27:47
+  30/36 408s
+=== e5best discriminative eval (K=4) ===
+  cont  n= 12  top1=0.167 (chance 0.250)  mean rank 2.58  prompt-swap gap -0.0008
+  grid  n= 12  top1=0.250 (chance 0.250)  mean rank 2.25  prompt-swap gap +0.0172
+  prog  n= 12  top1=0.500 (chance 0.250)  mean rank 2.17  prompt-swap gap +0.0425
+  ALL   n= 36  top1=0.306 (chance 0.250)  mean rank 2.33  prompt-swap gap +0.0197
+end   disc-e5best 00:35:00
+=== S2 done 00:35:00 ===
+-------- s2_disc exit=0 elapsed=67min 00:35:01 --------
+
+======== s2b_nll  00:35:01 ========
+=== S2b answer-NLL matrix 00:35:01 ===
+start nllp-base 00:35:01
+  60/60 229.9s
+=== base answer-only NLL (teacher-forced) ===
+  cont  ok=20  tok=799  gold nll/tok=2.0023  ppl=7.406  wrong=2.0295  gap=+0.0272
+  grid  ok=20  tok=1194  gold nll/tok=2.0619  ppl=7.861  wrong=2.0886  gap=+0.0267
+  prog  ok=20  tok=146  gold nll/tok=4.5980  ppl=99.282  wrong=4.7684  gap=+0.1704
+  ALL   tok=2139  gold nll/tok=2.2127  ppl=9.141  wrong=2.2482  gap=+0.0355
+end   nllp-base 00:38:58
+start nllp-e5best 00:38:58
+  60/60 293.2s
+=== e5best answer-only NLL (teacher-forced) ===
+  cont  ok=20  tok=760  gold nll/tok=0.9849  ppl=2.677  wrong=0.9818  gap=-0.0030
+  grid  ok=20  tok=1112  gold nll/tok=0.7532  ppl=2.124  wrong=0.7625  gap=+0.0093
+  prog  ok=20  tok=147  gold nll/tok=4.9658  ppl=143.416  wrong=5.0488  gap=+0.0831
+  ALL   tok=2019  gold nll/tok=1.1471  ppl=3.149  wrong=1.1539  gap=+0.0067
+end   nllp-e5best 00:43:58
+=== S2b done 00:43:58 ===
+-------- s2b_nll exit=0 elapsed=76min 00:43:58 --------
+
+======== s3_memo  00:43:58 ========
+start s3-memo 00:43:58

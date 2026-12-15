@@ -1,0 +1,38 @@
+== round4b start Sat Dec 12 11:21:05     2026 ==
+-- ninja -C /c/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/build-vk llama-finetune (11:21:05)
+ninja: Entering directory `C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/build-vk'
+[0/2] Re-checking globbed directories...
+[1/6] Performing build step for 'vulkan-shaders-gen'
+ninja: no work to do.
+[2/6] Performing install step for 'vulkan-shaders-gen'
+-- Up-to-date: C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/build-vk/Release/vulkan-shaders-gen.exe
+[3/6] Completed 'vulkan-shaders-gen'
+[4/6] Linking CXX static library src\libllama.a
+[5/6] Linking CXX executable bin\llama-finetune.exe
+   rc=0 (11:21:08)
+-- bash night1210/eval_adapter.sh out_al_n2_lr1e4ng_8ep.gguf night1210/ladder_n2.txt n2_lr1e4ng_8ep 12 --ctx (11:21:08)
+== n2_lr1e4ng_8ep [single record] n=12 ==
+  exact-match            0 /  12  (0.0%)
+  constant baseline      0 /  12  (modal output '' x12)
+  answer NLL           12.495 nats/record   per-token 3.12 4.62 4.76   terminator 0.259   (forced ok 1/12)
+  stop types           {'error:HTTPError': 11, 'eos': 1}
+== n2_lr1e4ng_8ep [one record before it] n=12 ==
+  answer NLL           0.000 nats/record   per-token    terminator 0.000   (forced ok 0/12)
+  22s
+   rc=0 (11:21:38)
+-- env GUARDS=0 TOKCE_EVERY=13 bash night1210/run_aligned.sh night1210/digit16.txt 16 1e-4 b16_lr1e4ng_16ep 256 (11:21:38)
+run b16_lr1e4ng_16ep: corpus=night1210/digit16.txt tokens=1600 ctx=256 steps/epoch=10 epochs=16 lr=1e-4 rank=8 guards=0 targets=default mask=0
+run b16_lr1e4ng_16ep: rc=0
+  epoch-end loss: 0.55535 -> 0.51320 -> 0.47738 -> 0.53636 -> 0.65106 -> 0.70504 -> 1.16712 -> 1.58043 -> 2.28187 -> 1.30697 -> 2.74277 -> 2.10362 -> 6.30989 -> 3.96371 -> 4.43676 -> 7.13460
+      1 train: [▊       ] data=0000001/0000010 loss=6.21352±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=4.99965±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=4.46148±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=3.78931±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=3.72755±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=2.39887±nan acc=nan±nan% t=00:00:01 ETA=00:00:13 
+      1 train: [▊       ] data=0000001/0000010 loss=2.20584±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=2.07793±nan acc=nan±nan% t=00:00:01 ETA=00:00:15 
+   rc=0 (11:26:11)
+-- bash night1210/eval_adapter.sh out_al_b16_lr1e4ng_16ep.gguf night1210/digit16.txt b16_lr1e4ng_16ep 100 --ctx (11:26:11)
+  25/100  52s
+Terminated

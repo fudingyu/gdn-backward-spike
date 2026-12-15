@@ -1,0 +1,50 @@
+== round4c start Sat Dec 12 11:29:11     2026 ==
+-- env GUARDS=0 TOKCE_EVERY=13 EXTRA=-lr-min 1e-5 -decay-epochs 3 bash night1210/run_aligned.sh night1210/ladder_n2.txt 16 1e-4 n2sched_16ep 256 (11:29:11)
+run n2sched_16ep: corpus=night1210/ladder_n2.txt tokens=1600 ctx=256 steps/epoch=10 epochs=16 lr=1e-4 rank=8 guards=0 targets=default mask=0 extra=-lr-min 1e-5 -decay-epochs 3
+run n2sched_16ep: rc=0
+  epoch-end loss: 0.35433 -> 0.29721 -> 0.25342 -> 0.20910 -> 0.17334 -> 0.15137 -> 0.14511 -> 0.13979 -> 0.12215 -> 0.10839 -> 0.09669 -> 0.08658 -> 0.08036 -> 0.06946 -> 0.06063 -> 0.05456
+      1 train: [▊       ] data=0000001/0000010 loss=0.73406±nan acc=88.67±1.98% t=00:00:03 ETA=00:00:35 
+      1 train: [▊       ] data=0000001/0000010 loss=0.30860±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=0.26975±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=0.22478±nan acc=nan±nan% t=00:00:01 ETA=00:00:15 
+      1 train: [▊       ] data=0000001/0000010 loss=0.18832±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=0.15836±nan acc=nan±nan% t=00:00:02 ETA=00:00:19 
+      1 train: [▊       ] data=0000001/0000010 loss=0.14580±nan acc=nan±nan% t=00:00:01 ETA=00:00:13 
+      1 train: [▊       ] data=0000001/0000010 loss=0.14465±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+   rc=0 (11:33:47)
+-- bash night1210/eval_adapter.sh out_al_n2sched_16ep.gguf night1210/ladder_n2.txt n2sched_16ep 12 --ctx (11:33:47)
+== n2sched_16ep [single record] n=12 ==
+  exact-match            0 /  12  (0.0%)
+  constant baseline      0 /  12  (modal output '0666' x6)
+  answer NLL           1.576 nats/record   per-token 0.01 0.59 0.98   terminator 0.832   (forced ok 12/12)
+  stop types           {'eos': 12}
+== n2sched_16ep [one record before it] n=12 ==
+  answer NLL           2.489 nats/record   per-token 0.01 0.39 2.09   terminator 0.258   (forced ok 12/12)
+  12s
+   rc=0 (11:34:07)
+-- env GUARDS=0 TOKCE_EVERY=13 EXTRA=-lr-min 1e-5 -decay-epochs 3 bash night1210/run_aligned.sh night1210/digit16.txt 16 1e-4 b16sched_16ep 256 (11:34:07)
+run b16sched_16ep: corpus=night1210/digit16.txt tokens=1600 ctx=256 steps/epoch=10 epochs=16 lr=1e-4 rank=8 guards=0 targets=default mask=0 extra=-lr-min 1e-5 -decay-epochs 3
+run b16sched_16ep: rc=0
+  epoch-end loss: 0.55535 -> 0.50001 -> 0.46600 -> 0.42899 -> 0.40721 -> 0.39664 -> 0.39243 -> 0.39175 -> 0.40160 -> 0.39329 -> 0.37162 -> 0.37586 -> 0.38430 -> 0.37598 -> 0.36512 -> 0.36024
+      1 train: [▊       ] data=0000001/0000010 loss=0.76249±nan acc=76.95±2.64% t=00:00:02 ETA=00:00:24 
+      1 train: [▊       ] data=0000001/0000010 loss=0.53186±nan acc=nan±nan% t=00:00:01 ETA=00:00:13 
+      1 train: [▊       ] data=0000001/0000010 loss=0.46814±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=0.43219±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=0.42938±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+      1 train: [▊       ] data=0000001/0000010 loss=0.41322±nan acc=nan±nan% t=00:00:01 ETA=00:00:13 
+      1 train: [▊       ] data=0000001/0000010 loss=0.41304±nan acc=nan±nan% t=00:00:01 ETA=00:00:13 
+      1 train: [▊       ] data=0000001/0000010 loss=0.39035±nan acc=nan±nan% t=00:00:01 ETA=00:00:14 
+   rc=0 (11:38:26)
+-- bash night1210/eval_adapter.sh out_al_b16sched_16ep.gguf night1210/digit16.txt b16sched_16ep 100 --ctx (11:38:27)
+  25/100  43s
+  50/100  88s
+  75/100  133s
+  100/100  182s
+== b16sched_16ep [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output 'assistant\nassistantassistantassistantass' x92)
+  answer NLL           7.065 nats/record   per-token 1.84 2.44 2.79   terminator 0.824   (forced ok 100/100)
+  stop types           {'limit': 100}
+== b16sched_16ep [one record before it] n=100 ==
+  answer NLL           5.598 nats/record   per-token 0.71 2.40 2.49   terminator 0.135   (forced ok 100/100)
+  182s

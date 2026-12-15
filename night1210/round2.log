@@ -1,0 +1,76 @@
+== round2 start Sat Dec 12 10:21:56     2026 ==
+a2 wait done (10:27:42)
+-- bash night1210/eval_adapter.sh out_al_a2.gguf night1210/digit16.txt a2 100 --ctx (10:27:42)
+  25/100  26s
+  50/100  48s
+  75/100  67s
+  100/100  86s
+== a2 [single record] n=100 ==
+  exact-match            1 / 100  (1.0%)
+  constant baseline      1 / 100  (modal output '066' x16)
+  answer NLL           4.737 nats/record   per-token 0.00 2.31 2.42   terminator 0.000   (forced ok 100/100)
+  stop types           {'eos': 100}
+== a2 [one record before it] n=100 ==
+  answer NLL           4.762 nats/record   per-token 0.00 2.38 2.38   terminator 0.000   (forced ok 100/100)
+  86s
+   rc=0 (10:29:15)
+-- bash night1210/eval_adapter.sh out_n1210_digit_ps.gguf night1210/memo100_digit.txt packed_ps 100 --ctx (10:29:15)
+GPU busy - another llama process is running (count=1)
+   rc=3 (10:29:15)
+-- bash night1210/eval_adapter.sh  night1210/digit16.txt base 100 --ctx (10:29:15)
+GPU busy - another llama process is running (count=1)
+   rc=3 (10:29:16)
+-- bash night1210/eval_adapter.sh out_al_a1.gguf night1210/digit16.txt a1 100 --ctx (10:29:16)
+  25/100  48s
+  50/100  93s
+  75/100  148s
+  100/100  205s
+== a1 [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '00000000000000000000000000000000' x91)
+  answer NLL           6.278 nats/record   per-token 0.59 2.69 3.01   terminator 2.357   (forced ok 100/100)
+  stop types           {'limit': 91, 'eos': 9}
+== a1 [one record before it] n=100 ==
+  answer NLL           6.309 nats/record   per-token 0.22 3.48 2.61   terminator 0.260   (forced ok 100/100)
+  205s
+night1210/eval_adapter.sh: line 37: unexpected EOF while looking for matching `"'
+   rc=2 (10:32:48)
+-- bash night1210/run_aligned.sh night1210/digit16.txt 1 1e-4 lr1e4_1ep (10:32:48)
+run lr1e4_1ep: corpus=night1210/digit16.txt tokens=1600 ctx=32 steps/epoch=97 epochs=1 lr=1e-4 rank=8 guards=1 targets=default mask=0
+run lr1e4_1ep: rc=0
+  epoch-end loss: 1.36562
+      1 train: [        ] data=0000001/0000097 loss=2.20782±nan acc=59.38±8.82% t=00:00:01 ETA=00:02:46 
+      1 REVERT iter=81 restored 372 params (best=1.06022 ema=1.06022 tol=0.1), reverts=1
+   rc=0 (10:33:45)
+-- bash night1210/eval_adapter.sh out_al_lr1e4_1ep.gguf night1210/digit16.txt lr1e4_1ep 100 --ctx (10:33:45)
+  25/100  29s
+  50/100  52s
+  75/100  71s
+  100/100  96s
+== lr1e4_1ep [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      1 / 100  (modal output '088' x74)
+  answer NLL           4.992 nats/record   per-token 0.00 2.37 2.62   terminator 0.278   (forced ok 100/100)
+  stop types           {'eos': 100}
+== lr1e4_1ep [one record before it] n=100 ==
+  answer NLL           5.186 nats/record   per-token 0.00 2.63 2.55   terminator 0.015   (forced ok 100/100)
+  96s
+   rc=0 (10:35:30)
+-- env GUARDS=0 bash night1210/run_aligned.sh night1210/digit16.txt 1 1e-4 lr1e4ng_1ep (10:35:30)
+run lr1e4ng_1ep: corpus=night1210/digit16.txt tokens=1600 ctx=32 steps/epoch=97 epochs=1 lr=1e-4 rank=8 guards=0 targets=default mask=0
+run lr1e4ng_1ep: rc=127
+  (no progress lines)
+   rc=127 (10:36:13)
+-- bash night1210/eval_adapter.sh out_al_lr1e4ng_1ep.gguf night1210/digit16.txt lr1e4ng_1ep 100 --ctx (10:36:13)
+  25/100  67s
+  50/100  103s
+  75/100  127s
+  100/100  153s
+== lr1e4ng_1ep [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '' x71)
+  answer NLL           5.011 nats/record   per-token 0.00 2.48 2.53   terminator 2.660   (forced ok 29/100)
+  stop types           {'eos': 6, 'limit': 23, 'error:ConnectionResetError': 2, 'error:URLError': 69}
+== lr1e4ng_1ep [one record before it] n=100 ==
+  answer NLL           5.034 nats/record   per-token 0.00 2.51 2.53   terminator 0.328   (forced ok 27/100)
+  153s

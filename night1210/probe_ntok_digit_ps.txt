@@ -1,0 +1,18 @@
+== /tokenize variants ==
+  '060' -> 3 tokens [15, 21, 15]
+  ' 060' -> 4 tokens [220, 15, 21, 15]
+  '\n060' -> 4 tokens [198, 15, 21, 15]
+== prompt tokens ==
+  prompt -> 10 tokens [248045, 846, 198, 96040, 15, 248046, 198, 248045, 74455, 198]
+== forced (grammar) completion ==
+  content='060' stop_type=eos n_steps=4
+  step 0: tok='0' id=None logprob=-2.171858549118042 prob=None rank=None
+  step 1: tok='6' id=None logprob=-5.0889129638671875 prob=None rank=None
+  step 2: tok='0' id=None logprob=-1.968449354171753 prob=None rank=None
+  step 3: tok='' id=None logprob=-1.8688403367996216 prob=None rank=None
+  sum logprob = -11.0981 over 4 tokens -> -2.7745/token
+== unforced greedy continuation (what the argmax path does) ==
+  content='题0' stop_type=eos
+  step 0: tok='题' logprob=-0.5678814053535461
+  step 1: tok='0' logprob=-0.07610911875963211
+  step 2: tok='' logprob=-0.4453548491001129

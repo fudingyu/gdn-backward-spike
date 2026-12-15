@@ -1,0 +1,1236 @@
+{
+ "summary": [
+  {
+   "tag": "sched128_32ep",
+   "label": "single record",
+   "n": 100,
+   "exact": 0,
+   "baseline": 0,
+   "ans_nll": 12.513035284280777,
+   "term_nll": 0.004464693011395866,
+   "per_pos": [
+    6.718960280418396,
+    2.4864590668678286,
+    3.307615936994553
+   ],
+   "forced_ok": 100
+  },
+  {
+   "tag": "sched128_32ep",
+   "label": "one record before it",
+   "n": 100,
+   "exact": null,
+   "baseline": null,
+   "ans_nll": 10.478516529798508,
+   "term_nll": 0.01030470859070192,
+   "per_pos": [
+    5.296434192657471,
+    2.4164165592193605,
+    2.7656657779216767
+   ],
+   "forced_ok": 100
+  }
+ ],
+ "rows": [
+  {
+   "i": 0,
+   "gold": "060",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.911311149597168,
+    2.4737627506256104,
+    6.053523063659668
+   ],
+   "term": 0.0018073549726977944
+  },
+  {
+   "i": 1,
+   "gold": "066",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.519574165344238,
+    3.2700905799865723,
+    7.300470352172852
+   ],
+   "term": 0.0005852504400536418
+  },
+  {
+   "i": 2,
+   "gold": "076",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.9611921310424805,
+    2.643545627593994,
+    8.55733585357666
+   ],
+   "term": 0.0004965107073076069
+  },
+  {
+   "i": 3,
+   "gold": "065",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.858562469482422,
+    2.428389549255371,
+    7.176350116729736
+   ],
+   "term": 0.0002822678361553699
+  },
+  {
+   "i": 4,
+   "gold": "090",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.794281482696533,
+    2.690155267715454,
+    6.1289825439453125
+   ],
+   "term": 0.0035326220095157623
+  },
+  {
+   "i": 5,
+   "gold": "010",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.811173439025879,
+    3.2691688537597656,
+    5.864594459533691
+   ],
+   "term": 0.00567241944372654
+  },
+  {
+   "i": 6,
+   "gold": "001",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.864949703216553,
+    3.197817802429199,
+    5.097774028778076
+   ],
+   "term": 0.002346763852983713
+  },
+  {
+   "i": 7,
+   "gold": "071",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.910671710968018,
+    1.8840352296829224,
+    10.711414337158203
+   ],
+   "term": 0.009000691585242748
+  },
+  {
+   "i": 8,
+   "gold": "036",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.675832271575928,
+    3.0428807735443115,
+    6.97012186050415
+   ],
+   "term": 0.00033205299405381083
+  },
+  {
+   "i": 9,
+   "gold": "012",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.708412170410156,
+    2.115502119064331,
+    5.724952220916748
+   ],
+   "term": 0.001610980019904673
+  },
+  {
+   "i": 10,
+   "gold": "032",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.822776794433594,
+    3.1519484519958496,
+    2.585946798324585
+   ],
+   "term": 0.0005829841247759759
+  },
+  {
+   "i": 11,
+   "gold": "003",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.846404552459717,
+    2.975445508956909,
+    3.5205612182617188
+   ],
+   "term": 0.010137991048395634
+  },
+  {
+   "i": 12,
+   "gold": "092",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.97827672958374,
+    2.00899076461792,
+    2.259347677230835
+   ],
+   "term": 0.0007563112303614616
+  },
+  {
+   "i": 13,
+   "gold": "011",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.900054931640625,
+    3.383547782897949,
+    4.245237827301025
+   ],
+   "term": 0.0020459347870200872
+  },
+  {
+   "i": 14,
+   "gold": "007",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.737095832824707,
+    2.8994102478027344,
+    3.035228967666626
+   ],
+   "term": 0.0023309316020458937
+  },
+  {
+   "i": 15,
+   "gold": "041",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.857943058013916,
+    2.0194551944732666,
+    4.076334476470947
+   ],
+   "term": 0.0022417381405830383
+  },
+  {
+   "i": 16,
+   "gold": "086",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.735349655151367,
+    1.9550633430480957,
+    2.4273462295532227
+   ],
+   "term": 0.0004461210628505796
+  },
+  {
+   "i": 17,
+   "gold": "008",
+   "gen": "user\nuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.903721809387207,
+    2.7919962406158447,
+    2.642086982727051
+   ],
+   "term": 0.011952197179198265
+  },
+  {
+   "i": 18,
+   "gold": "028",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.657832622528076,
+    2.4947967529296875,
+    1.8875337839126587
+   ],
+   "term": 0.00032251313677988946
+  },
+  {
+   "i": 19,
+   "gold": "094",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.700571537017822,
+    2.5570578575134277,
+    2.259977340698242
+   ],
+   "term": 0.0006148320389911532
+  },
+  {
+   "i": 20,
+   "gold": "049",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.758378505706787,
+    2.2115025520324707,
+    2.7993509769439697
+   ],
+   "term": 0.00035840735654346645
+  },
+  {
+   "i": 21,
+   "gold": "002",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.849338531494141,
+    3.0637874603271484,
+    2.82814359664917
+   ],
+   "term": 0.2781902849674225
+  },
+  {
+   "i": 22,
+   "gold": "039",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.996266841888428,
+    2.878450870513916,
+    3.0116405487060547
+   ],
+   "term": 0.00023683729523327202
+  },
+  {
+   "i": 23,
+   "gold": "089",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.976227760314941,
+    1.9552831649780273,
+    2.1211884021759033
+   ],
+   "term": 0.00026390457060188055
+  },
+  {
+   "i": 24,
+   "gold": "050",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.895359992980957,
+    1.5877765417099,
+    3.820060968399048
+   ],
+   "term": 0.0007980072987265885
+  },
+  {
+   "i": 25,
+   "gold": "056",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    7.025949954986572,
+    2.2657713890075684,
+    2.2878847122192383
+   ],
+   "term": 0.00023218704154714942
+  },
+  {
+   "i": 26,
+   "gold": "035",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.884636402130127,
+    3.0649969577789307,
+    2.2648050785064697
+   ],
+   "term": 0.00022312506916932762
+  },
+  {
+   "i": 27,
+   "gold": "072",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    7.067534923553467,
+    3.3140861988067627,
+    1.8017927408218384
+   ],
+   "term": 0.0007010771078057587
+  },
+  {
+   "i": 28,
+   "gold": "031",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.894594192504883,
+    2.8348143100738525,
+    2.691851854324341
+   ],
+   "term": 0.0003798729449044913
+  },
+  {
+   "i": 29,
+   "gold": "064",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.845192909240723,
+    2.0319724082946777,
+    2.9231743812561035
+   ],
+   "term": 0.00034791321377269924
+  },
+  {
+   "i": 30,
+   "gold": "034",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.941363334655762,
+    3.2035577297210693,
+    3.433492422103882
+   ],
+   "term": 0.0004221495764795691
+  },
+  {
+   "i": 31,
+   "gold": "042",
+   "gen": "user\nuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.71875524520874,
+    2.099881172180176,
+    2.533278465270996
+   ],
+   "term": 0.0006807975005358458
+  },
+  {
+   "i": 32,
+   "gold": "053",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    7.012523651123047,
+    1.879976511001587,
+    3.9932785034179688
+   ],
+   "term": 0.0007572656613774598
+  },
+  {
+   "i": 33,
+   "gold": "048",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.90474271774292,
+    2.0363335609436035,
+    2.4519431591033936
+   ],
+   "term": 0.0005281770136207342
+  },
+  {
+   "i": 34,
+   "gold": "029",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.819947242736816,
+    2.7695975303649902,
+    2.585838794708252
+   ],
+   "term": 0.0003243018581997603
+  },
+  {
+   "i": 35,
+   "gold": "014",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    7.1236796379089355,
+    3.0426440238952637,
+    2.705486297607422
+   ],
+   "term": 0.0009707154240459204
+  },
+  {
+   "i": 36,
+   "gold": "000",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    7.060290336608887,
+    2.832723379135132,
+    2.899153232574463
+   ],
+   "term": 0.0048877643421292305
+  },
+  {
+   "i": 37,
+   "gold": "054",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.986021518707275,
+    2.0167715549468994,
+    2.487187147140503
+   ],
+   "term": 0.00028632208704948425
+  },
+  {
+   "i": 38,
+   "gold": "068",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.778292179107666,
+    2.090510606765747,
+    3.0635058879852295
+   ],
+   "term": 0.00025460385950282216
+  },
+  {
+   "i": 39,
+   "gold": "067",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.827284812927246,
+    1.8979170322418213,
+    3.611706018447876
+   ],
+   "term": 0.0003191741998307407
+  },
+  {
+   "i": 40,
+   "gold": "005",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.732141494750977,
+    2.9429380893707275,
+    2.5103566646575928
+   ],
+   "term": 0.0036522005684673786
+  },
+  {
+   "i": 41,
+   "gold": "017",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.572256088256836,
+    4.250059127807617,
+    3.766213893890381
+   ],
+   "term": 0.001030498999170959
+  },
+  {
+   "i": 42,
+   "gold": "091",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.797793388366699,
+    1.983223795890808,
+    3.808445453643799
+   ],
+   "term": 0.0007263078587129712
+  },
+  {
+   "i": 43,
+   "gold": "059",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.5019025802612305,
+    1.8027780055999756,
+    2.6259279251098633
+   ],
+   "term": 0.00027344387490302324
+  },
+  {
+   "i": 44,
+   "gold": "046",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.537093162536621,
+    2.5675323009490967,
+    2.3308615684509277
+   ],
+   "term": 0.00017662416212260723
+  },
+  {
+   "i": 45,
+   "gold": "074",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.670984268188477,
+    2.5538578033447266,
+    2.162336587905884
+   ],
+   "term": 0.0007882840000092983
+  },
+  {
+   "i": 46,
+   "gold": "015",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.666172027587891,
+    3.231280565261841,
+    2.7117562294006348
+   ],
+   "term": 0.0008307569078169763
+  },
+  {
+   "i": 47,
+   "gold": "087",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.703334331512451,
+    1.7852591276168823,
+    2.7806460857391357
+   ],
+   "term": 0.00038356982986442745
+  },
+  {
+   "i": 48,
+   "gold": "019",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.616207599639893,
+    2.9202401638031006,
+    3.0273303985595703
+   ],
+   "term": 0.000823180831503123
+  },
+  {
+   "i": 49,
+   "gold": "070",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.423192977905273,
+    2.7618563175201416,
+    2.7296018600463867
+   ],
+   "term": 0.00044254318345338106
+  },
+  {
+   "i": 50,
+   "gold": "004",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.70765495300293,
+    2.928215265274048,
+    3.0197460651397705
+   ],
+   "term": 0.021740209311246872
+  },
+  {
+   "i": 51,
+   "gold": "040",
+   "gen": "user\nuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.467482566833496,
+    1.987357497215271,
+    3.6526472568511963
+   ],
+   "term": 0.0018095046980306506
+  },
+  {
+   "i": 52,
+   "gold": "021",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.414316654205322,
+    3.4572083950042725,
+    4.696128845214844
+   ],
+   "term": 0.0002740400959737599
+  },
+  {
+   "i": 53,
+   "gold": "025",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.46121883392334,
+    2.8225462436676025,
+    1.8649654388427734
+   ],
+   "term": 0.0004596574290189892
+  },
+  {
+   "i": 54,
+   "gold": "097",
+   "gen": "user\nuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.238505840301514,
+    2.0234553813934326,
+    3.2546274662017822
+   ],
+   "term": 0.00044564399286173284
+  },
+  {
+   "i": 55,
+   "gold": "084",
+   "gen": "user\nuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.739001750946045,
+    1.9570211172103882,
+    2.137115955352783
+   ],
+   "term": 0.0005149975186213851
+  },
+  {
+   "i": 56,
+   "gold": "024",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.461765766143799,
+    2.494349718093872,
+    1.9573644399642944
+   ],
+   "term": 0.0006589079857803881
+  },
+  {
+   "i": 57,
+   "gold": "083",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.575850963592529,
+    1.861343264579773,
+    3.3582112789154053
+   ],
+   "term": 0.00038166175363585353
+  },
+  {
+   "i": 58,
+   "gold": "023",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.3867034912109375,
+    2.49328875541687,
+    2.924593210220337
+   ],
+   "term": 0.000274874793831259
+  },
+  {
+   "i": 59,
+   "gold": "047",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.360598087310791,
+    1.9798548221588135,
+    3.154259204864502
+   ],
+   "term": 0.000258300278801471
+  },
+  {
+   "i": 60,
+   "gold": "057",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.777702331542969,
+    1.7938481569290161,
+    3.6419551372528076
+   ],
+   "term": 0.000335630465997383
+  },
+  {
+   "i": 61,
+   "gold": "030",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.409180641174316,
+    3.030235767364502,
+    3.3537096977233887
+   ],
+   "term": 0.0005123735754750669
+  },
+  {
+   "i": 62,
+   "gold": "058",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.573864459991455,
+    1.8025360107421875,
+    2.5386104583740234
+   ],
+   "term": 0.00020261670579202473
+  },
+  {
+   "i": 63,
+   "gold": "062",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.592921733856201,
+    1.85672926902771,
+    3.011225938796997
+   ],
+   "term": 0.0004609693423844874
+  },
+  {
+   "i": 64,
+   "gold": "069",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.579422950744629,
+    1.6970207691192627,
+    2.9748127460479736
+   ],
+   "term": 0.00014222679601516575
+  },
+  {
+   "i": 65,
+   "gold": "020",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.7047858238220215,
+    2.7771365642547607,
+    3.214404344558716
+   ],
+   "term": 0.0005503618740476668
+  },
+  {
+   "i": 66,
+   "gold": "085",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.5498480796813965,
+    1.8419479131698608,
+    2.0915608406066895
+   ],
+   "term": 0.00016023011994548142
+  },
+  {
+   "i": 67,
+   "gold": "078",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.461573600769043,
+    3.519357681274414,
+    1.4746763706207275
+   ],
+   "term": 0.00022276736854109913
+  },
+  {
+   "i": 68,
+   "gold": "022",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.517779350280762,
+    2.509291648864746,
+    2.2135074138641357
+   ],
+   "term": 0.00029884272953495383
+  },
+  {
+   "i": 69,
+   "gold": "073",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.512706279754639,
+    3.033339023590088,
+    3.3015716075897217
+   ],
+   "term": 0.0002782135852612555
+  },
+  {
+   "i": 70,
+   "gold": "075",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.847840785980225,
+    2.742220640182495,
+    2.924184560775757
+   ],
+   "term": 0.00016488003893755376
+  },
+  {
+   "i": 71,
+   "gold": "044",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.516537666320801,
+    1.978144884109497,
+    2.329681158065796
+   ],
+   "term": 0.00039841720717959106
+  },
+  {
+   "i": 72,
+   "gold": "006",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.719430446624756,
+    3.0558876991271973,
+    2.4742181301116943
+   ],
+   "term": 0.012847041711211205
+  },
+  {
+   "i": 73,
+   "gold": "095",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.62404727935791,
+    2.0246310234069824,
+    1.6633747816085815
+   ],
+   "term": 0.0002487611200194806
+  },
+  {
+   "i": 74,
+   "gold": "079",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.374592304229736,
+    2.5616273880004883,
+    3.7147130966186523
+   ],
+   "term": 0.00035101373214274645
+  },
+  {
+   "i": 75,
+   "gold": "033",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.6866583824157715,
+    3.169161796569824,
+    3.9102277755737305
+   ],
+   "term": 0.0003372999490238726
+  },
+  {
+   "i": 76,
+   "gold": "038",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.44665002822876,
+    3.007856607437134,
+    2.103809356689453
+   ],
+   "term": 0.00026712409453466535
+  },
+  {
+   "i": 77,
+   "gold": "009",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.720759391784668,
+    2.8965206146240234,
+    2.9997358322143555
+   ],
+   "term": 0.03205293416976929
+  },
+  {
+   "i": 78,
+   "gold": "081",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.509497165679932,
+    2.862983465194702,
+    3.1915812492370605
+   ],
+   "term": 0.0007416971493512392
+  },
+  {
+   "i": 79,
+   "gold": "045",
+   "gen": "user\nuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.63584041595459,
+    1.9816569089889526,
+    2.0200517177581787
+   ],
+   "term": 0.00015987243386916816
+  },
+  {
+   "i": 80,
+   "gold": "063",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.960348606109619,
+    1.8434574604034424,
+    4.394572734832764
+   ],
+   "term": 0.0004663362633436918
+  },
+  {
+   "i": 81,
+   "gold": "098",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.687611103057861,
+    2.109450340270996,
+    2.798016309738159
+   ],
+   "term": 0.0017239401349797845
+  },
+  {
+   "i": 82,
+   "gold": "043",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.748990058898926,
+    1.9711371660232544,
+    2.9707157611846924
+   ],
+   "term": 0.0002876337675843388
+  },
+  {
+   "i": 83,
+   "gold": "088",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.712751388549805,
+    2.1192119121551514,
+    3.4562339782714844
+   ],
+   "term": 0.0003351534833200276
+  },
+  {
+   "i": 84,
+   "gold": "099",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.818356990814209,
+    2.0309770107269287,
+    2.477055311203003
+   ],
+   "term": 0.0007137818611226976
+  },
+  {
+   "i": 85,
+   "gold": "026",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.707055568695068,
+    2.744999408721924,
+    1.9455499649047852
+   ],
+   "term": 0.0003774878568947315
+  },
+  {
+   "i": 86,
+   "gold": "077",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.607997894287109,
+    2.3354642391204834,
+    2.3110313415527344
+   ],
+   "term": 0.00026223520399071276
+  },
+  {
+   "i": 87,
+   "gold": "055",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.694703102111816,
+    1.8888734579086304,
+    2.646221876144409
+   ],
+   "term": 0.00018079722940456122
+  },
+  {
+   "i": 88,
+   "gold": "027",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.6138505935668945,
+    2.483492374420166,
+    2.9009482860565186
+   ],
+   "term": 0.0004247732867952436
+  },
+  {
+   "i": 89,
+   "gold": "082",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.523047924041748,
+    2.313103199005127,
+    1.9330718517303467
+   ],
+   "term": 0.00025090741110034287
+  },
+  {
+   "i": 90,
+   "gold": "016",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.827688217163086,
+    2.977074384689331,
+    3.8374929428100586
+   ],
+   "term": 0.0009402282885275781
+  },
+  {
+   "i": 91,
+   "gold": "052",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.713461875915527,
+    1.7679202556610107,
+    2.7172882556915283
+   ],
+   "term": 0.0001393653656123206
+  },
+  {
+   "i": 92,
+   "gold": "080",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.825545310974121,
+    1.9888759851455688,
+    3.5467846393585205
+   ],
+   "term": 0.0006920109153725207
+  },
+  {
+   "i": 93,
+   "gold": "051",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.782051086425781,
+    1.7044557332992554,
+    4.512481689453125
+   ],
+   "term": 0.0004696756659541279
+  },
+  {
+   "i": 94,
+   "gold": "093",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.650792121887207,
+    2.159580945968628,
+    4.1251397132873535
+   ],
+   "term": 0.0005037861410528421
+  },
+  {
+   "i": 95,
+   "gold": "096",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.838664531707764,
+    2.135934591293335,
+    1.4789191484451294
+   ],
+   "term": 0.000356499309418723
+  },
+  {
+   "i": 96,
+   "gold": "037",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.67405891418457,
+    3.0759832859039307,
+    2.048013687133789
+   ],
+   "term": 0.00032883326639421284
+  },
+  {
+   "i": 97,
+   "gold": "013",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.9701409339904785,
+    3.0466177463531494,
+    4.3331804275512695
+   ],
+   "term": 0.0019406421342864633
+  },
+  {
+   "i": 98,
+   "gold": "018",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.735378742218018,
+    2.8673794269561768,
+    3.5235650539398193
+   ],
+   "term": 0.0006037388229742646
+  },
+  {
+   "i": 99,
+   "gold": "061",
+   "gen": "user\nassistantuseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    6.485348224639893,
+    1.8047025203704834,
+    4.344679355621338
+   ],
+   "term": 0.0005316358874551952
+  }
+ ]
+}

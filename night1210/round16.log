@@ -1,0 +1,48 @@
+== round16 start Mon Dec 14 00:01:06     2026 ==
+-- env GUARDS=1 TOKCE=0 LLAMA_TRAIN_INIT_LORA=out_al_n20tail2_160ep.gguf LLAMA_TRAIN_TOKEN_WT=night1210/wt_memft_n20.bin EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/dose20.txt 96 2e-5 n20memft_96ep 32 (00:01:06)
+run n20memft_96ep: corpus=night1210/dose20.txt tokens=320 ctx=32 steps/epoch=17 epochs=96 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run n20memft_96ep: rc=0
+  epoch-end loss: 0.18436 -> 0.19927 -> 0.24881 -> 0.46917 -> 0.71826 -> 0.36465 -> 0.27215 -> 0.31623 -> 0.45445 -> 0.37105 -> 0.24078 -> 0.25208 -> 0.27633 -> 0.31119 -> 0.37618 -> 0.28132 -> 0.23931 -> 0.23816 -> 0.24231 -> 0.25171 -> 0.26282 -> 0.24005 -> 0.23886 -> 0.25095 -> 0.26801 -> 0.24434 -> 0.24123 -> 0.24977 -> 0.27246 -> 0.29666 -> 0.29749 -> 0.24700 -> 0.26255 -> 0.30382 -> 0.32254 -> 0.28679 -> 0.30260 -> 0.30016 -> 0.37363 -> 0.36102 -> 0.32480 -> 0.31198 -> 0.33636 -> 0.41995 -> 0.29582 -> 0.30531 -> 0.28089 -> 0.32856 -> 0.37333 -> 0.29955 -> 0.37303 -> 0.28969 -> 0.33923 -> 0.32483 -> 0.30642 -> 0.35869 -> 0.33954 -> 0.29573 -> 0.34839 -> 0.28334 -> 0.33005 -> 0.37483 -> 0.41660 -> 0.29347 -> 0.33223 -> 0.38792 -> 0.35290 -> 0.32635 -> 0.38635 -> 0.35351 -> 0.32431 -> 0.37308 -> 0.32564 -> 0.32237 -> 0.36708 -> 0.39845 -> 0.42795 -> 0.31096 -> 0.31866 -> 0.30651 -> 0.33436 -> 0.30039 -> 0.31192 -> 0.34283 -> 0.29081 -> 0.31467 -> 0.33485 -> 0.35220 -> 0.31872 -> 0.30417 -> 0.32088 -> 0.31468 -> 0.29190 -> 0.30548 -> 0.29698 -> 0.29301
+      1 train: [▍       ] data=0000001/0000017 loss=0.96858±nan acc=12.50±5.94% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.90303±nan acc=6.25±4.35% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.56365±nan acc=6.25±4.35% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.54831±nan acc=6.25±4.35% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.53873±nan acc=9.38±5.24% t=00:00:00 ETA=00:00:06 
+      1 train: [▍       ] data=0000001/0000017 loss=0.52239±nan acc=12.50±5.94% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.50500±nan acc=6.25±4.35% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.49888±nan acc=12.50±5.94% t=00:00:00 ETA=00:00:05 
+   rc=0 (00:11:06)
+-- bash night1210/eval_adapter.sh out_al_n20memft_96ep.gguf night1210/dose20.txt n20memft_96ep 20 --ctx (00:11:06)
+== n20memft_96ep [single record] n=20 ==
+  exact-match            0 /  20  (0.0%)
+  constant baseline      0 /  20  (modal output ' #66 Linear Algebra #05 ·题别06 ·题别06 ·题别0' x1)
+  answer NLL           11.676 nats/record   per-token 8.24 1.76 1.67   terminator 9.410   (forced ok 20/20)
+  stop types           {'limit': 20}
+== n20memft_96ep [one record before it] n=20 ==
+  answer NLL           15.779 nats/record   per-token 12.92 1.88 0.98   terminator 11.016   (forced ok 20/20)
+  25s
+   rc=0 (00:11:35)
+-- env GUARDS=1 TOKCE=0 LLAMA_TRAIN_INIT_LORA=out_al_n20tail2_160ep.gguf LLAMA_TRAIN_TOKEN_WT=night1210/wt_ones.bin EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/dose20.txt 96 2e-5 n20memftctl_96ep 32 (00:11:35)
+run n20memftctl_96ep: corpus=night1210/dose20.txt tokens=320 ctx=32 steps/epoch=17 epochs=96 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run n20memftctl_96ep: rc=0
+  epoch-end loss: 0.26874 -> 0.31072 -> 0.39634 -> 0.31246 -> 0.33410 -> 0.41462 -> 0.32206 -> 0.31509 -> 0.32089 -> 0.31520 -> 0.26774 -> 0.25121 -> 0.19343 -> 0.20312 -> 0.22690 -> 0.25483 -> 0.27165 -> 0.25415 -> 0.22907 -> 0.21641 -> 0.22584 -> 0.23330 -> 0.22062 -> 0.20385 -> 0.19799 -> 0.19487 -> 0.19244 -> 0.18815 -> 0.18271 -> 0.17717 -> 0.17181 -> 0.16893 -> 0.16624 -> 0.16652 -> 0.16856 -> 0.17023 -> 0.17272 -> 0.17266 -> 0.17142 -> 0.16986 -> 0.16580 -> 0.16129 -> 0.15794 -> 0.15390 -> 0.15187 -> 0.14902 -> 0.14662 -> 0.14656 -> 0.14678 -> 0.14722 -> 0.14755 -> 0.14786 -> 0.14861 -> 0.14743 -> 0.14665 -> 0.14452 -> 0.14320 -> 0.14019 -> 0.13824 -> 0.13800 -> 0.13794 -> 0.13961 -> 0.14321 -> 0.14796 -> 0.15213 -> 0.15502 -> 0.15655 -> 0.15693 -> 0.15436 -> 0.15095 -> 0.14730 -> 0.14414 -> 0.14118 -> 0.13949 -> 0.14028 -> 0.13947 -> 0.14013 -> 0.13854 -> 0.13723 -> 0.13529 -> 0.13387 -> 0.13277 -> 0.13243 -> 0.13286 -> 0.13297 -> 0.13342 -> 0.13469 -> 0.13552 -> 0.13700 -> 0.13757 -> 0.13875 -> 0.13951 -> 0.14003 -> 0.13901 -> 0.13757 -> 0.13400
+      1 train: [▍       ] data=0000001/0000017 loss=0.55694±nan acc=75.00±7.78% t=00:00:00 ETA=00:00:04 
+      1 train: [▍       ] data=0000001/0000017 loss=0.48406±nan acc=78.12±7.42% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.40527±nan acc=81.25±7.01% t=00:00:00 ETA=00:00:04 
+      1 train: [▍       ] data=0000001/0000017 loss=0.35551±nan acc=90.62±5.24% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.31819±nan acc=84.38±6.52% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.30893±nan acc=90.62±5.24% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.28469±nan acc=84.38±6.52% t=00:00:00 ETA=00:00:05 
+      1 train: [▍       ] data=0000001/0000017 loss=0.27671±nan acc=93.75±4.35% t=00:00:00 ETA=00:00:05 
+   rc=0 (00:20:29)
+-- bash night1210/eval_adapter.sh out_al_n20memftctl_96ep.gguf night1210/dose20.txt n20memftctl_96ep 20 --ctx (00:20:29)
+== n20memftctl_96ep [single record] n=20 ==
+  exact-match           11 /  20  (55.0%)
+  constant baseline      1 /  20  (modal output '086' x3)
+  answer NLL           2.614 nats/record   per-token 0.00 1.31 1.31   terminator 0.000   (forced ok 20/20)
+  stop types           {'eos': 20}
+== n20memftctl_96ep [one record before it] n=20 ==
+  answer NLL           2.259 nats/record   per-token 0.00 1.27 0.99   terminator 0.000   (forced ok 20/20)
+  9s
+   rc=0 (00:20:45)
+== round16 end Mon Dec 14 00:20:45     2026 ==

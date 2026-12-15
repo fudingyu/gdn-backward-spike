@@ -1,0 +1,13 @@
+{
+  "jsonl": "night1210/gen_memo_idx.jsonl",
+  "n": 12,
+  "ok": 0,
+  "acc": 0.0,
+  "families": {
+    "other": {
+      "ok": 0,
+      "n": 12,
+      "acc": 0.0
+    }
+  }
+}

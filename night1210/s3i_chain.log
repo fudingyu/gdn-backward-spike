@@ -1,0 +1,41 @@
+###### S3i CHAIN START 2026-12-11 20:21:38 ######
+
+== A. rank64, no revert, 4 ep ==
+  start rank64 20:21:38
+  rc=0 train: [â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–‰] data=0000138/0000138 loss=2.71741Â±0.05698 acc=42.18Â±0.26% t=00:03:33 ETA=00:00:00 
+  epoch ends: 1.07310 1.35998 2.75217 2.71741
+  end   rank64 20:35:48
+
+== B. rank32, lr 3e-6, full guard, 12 ep ==
+  start r32slow 20:35:48
+  rc=0 train: [â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–‰] data=0000138/0000138 loss=0.53617Â±0.00950 acc=nanÂ±nan% t=00:02:47 ETA=00:00:00 
+  epoch ends: 1.42451 1.00285 0.77253 0.62925 0.55947 0.52168 0.55864 0.51899 0.55345 0.52790 0.58119 0.53617
+  end   r32slow 21:10:08
+  EXACT-STRING memorisation: 0.028 (1/36)
+    ÓïÒåÆÀ·Ö acc=0.028 (1/36)
+
+== C. digit: index prompt + 100 arbitrary 3-digit answers, 8 ep ==
+  start digit 21:14:06
+  rc=0 train: [â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–‰] data=0000026/0000026 loss=0.21307Â±0.00377 acc=nanÂ±nan% t=00:00:28 ETA=00:00:00 
+  epoch ends: 0.50907 0.43375 0.35688 0.29848 0.26797 0.24814 0.22520 0.21307
+  end   digit 21:18:12
+  EXACT-STRING memorisation: 0.000 (0/30)
+    ÓïÒåÆÀ·Ö acc=0.000 (0/30)
+
+== D. prog100: 100 program records (short answers), 8 ep ==
+  start prog100 21:18:47
+  rc=0 train: [â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–‰] data=0000069/0000069 loss=0.62911Â±0.00684 acc=nanÂ±nan% t=00:01:18 ETA=00:00:00 
+  epoch ends: 0.98526 0.71546 0.57486 0.51557 0.49145 0.54712 0.73127 0.62911
+  end   prog100 21:29:31
+  EXACT-STRING memorisation: 0.100 (3/30)
+    ÓïÒåÆÀ·Ö acc=0.100 (3/30)
+
+== E. grid100: 100 grid records (long answers), 8 ep ==
+  start grid100 21:30:02
+  rc=0 train: [â–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–ˆâ–‰] data=0000126/0000126 loss=0.55972Â±0.01120 acc=nanÂ±nan% t=00:02:26 ETA=00:00:00 
+  epoch ends: 1.19247 0.60726 0.43227 0.56992 0.60818 0.46181 0.52153 0.55972
+  end   grid100 21:49:41
+  EXACT-STRING memorisation: 0.000 (0/30)
+    ÓïÒåÆÀ·Ö acc=0.000 (0/30)
+
+###### S3i CHAIN DONE 2026-12-11 21:54:43 total=93min ######

@@ -1,0 +1,501 @@
+{
+ "summary": [
+  {
+   "tag": "lr1e4ng_2ep",
+   "label": "single record",
+   "n": 40,
+   "exact": 0,
+   "baseline": 0,
+   "ans_nll": 18.19858106970787,
+   "term_nll": 26.57116813659668,
+   "per_pos": [
+    2.345678228139877,
+    7.926591092348099,
+    7.926311749219894
+   ],
+   "forced_ok": 40
+  }
+ ],
+ "rows": [
+  {
+   "i": 0,
+   "gold": "060",
+   "gen": "user题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.798234462738037,
+    11.086771011352539,
+    3.328695058822632
+   ],
+   "term": 26.430944442749023
+  },
+  {
+   "i": 1,
+   "gold": "066",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.461670398712158,
+    12.10358715057373,
+    12.686699867248535
+   ],
+   "term": 26.782758712768555
+  },
+  {
+   "i": 2,
+   "gold": "076",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3352885246276855,
+    11.51865005493164,
+    11.530840873718262
+   ],
+   "term": 26.801498413085938
+  },
+  {
+   "i": 3,
+   "gold": "065",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.319399356842041,
+    11.763434410095215,
+    11.065482139587402
+   ],
+   "term": 26.53529930114746
+  },
+  {
+   "i": 4,
+   "gold": "090",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3061704635620117,
+    10.426644325256348,
+    3.113190174102783
+   ],
+   "term": 26.928272247314453
+  },
+  {
+   "i": 5,
+   "gold": "010",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.2161645889282227,
+    7.504008769989014,
+    3.6186437606811523
+   ],
+   "term": 27.017385482788086
+  },
+  {
+   "i": 6,
+   "gold": "001",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.165696382522583,
+    4.011754989624023,
+    8.481398582458496
+   ],
+   "term": 26.008756637573242
+  },
+  {
+   "i": 7,
+   "gold": "071",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.1118929386138916,
+    11.602155685424805,
+    6.712540149688721
+   ],
+   "term": 26.662757873535156
+  },
+  {
+   "i": 8,
+   "gold": "036",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.1110732555389404,
+    6.470837593078613,
+    11.90927505493164
+   ],
+   "term": 26.749216079711914
+  },
+  {
+   "i": 9,
+   "gold": "012",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.1674182415008545,
+    7.806718826293945,
+    6.883180141448975
+   ],
+   "term": 27.48365020751953
+  },
+  {
+   "i": 10,
+   "gold": "032",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.42577862739563,
+    6.097928524017334,
+    6.497555255889893
+   ],
+   "term": 27.04193878173828
+  },
+  {
+   "i": 11,
+   "gold": "003",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.397569417953491,
+    3.8213608264923096,
+    6.862776756286621
+   ],
+   "term": 26.247962951660156
+  },
+  {
+   "i": 12,
+   "gold": "092",
+   "gen": "useruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.31374454498291,
+    10.755049705505371,
+    6.3956756591796875
+   ],
+   "term": 26.87997055053711
+  },
+  {
+   "i": 13,
+   "gold": "011",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.3490748405456543,
+    7.624438762664795,
+    7.989020824432373
+   ],
+   "term": 27.00004768371582
+  },
+  {
+   "i": 14,
+   "gold": "007",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.4011754989624023,
+    3.913963556289673,
+    12.007880210876465
+   ],
+   "term": 25.893417358398438
+  },
+  {
+   "i": 15,
+   "gold": "041",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.337981700897217,
+    6.319451808929443,
+    7.219274997711182
+   ],
+   "term": 26.078073501586914
+  },
+  {
+   "i": 16,
+   "gold": "086",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.3367724418640137,
+    8.157995223999023,
+    11.586094856262207
+   ],
+   "term": 26.834856033325195
+  },
+  {
+   "i": 17,
+   "gold": "008",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.425630569458008,
+    3.8374788761138916,
+    8.68129825592041
+   ],
+   "term": 26.18159294128418
+  },
+  {
+   "i": 18,
+   "gold": "028",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.4164748191833496,
+    6.522668838500977,
+    8.001891136169434
+   ],
+   "term": 26.809207916259766
+  },
+  {
+   "i": 19,
+   "gold": "094",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.3579046726226807,
+    10.515522003173828,
+    6.432168960571289
+   ],
+   "term": 26.8709716796875
+  },
+  {
+   "i": 20,
+   "gold": "049",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.4018197059631348,
+    6.17189884185791,
+    10.140063285827637
+   ],
+   "term": 26.61542320251465
+  },
+  {
+   "i": 21,
+   "gold": "002",
+   "gen": "useruseruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.3238236904144287,
+    3.838439702987671,
+    7.019549369812012
+   ],
+   "term": 26.067806243896484
+  },
+  {
+   "i": 22,
+   "gold": "039",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3827381134033203,
+    6.012789249420166,
+    10.279756546020508
+   ],
+   "term": 26.1838436126709
+  },
+  {
+   "i": 23,
+   "gold": "089",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.391975164413452,
+    7.813394069671631,
+    10.108285903930664
+   ],
+   "term": 25.976160049438477
+  },
+  {
+   "i": 24,
+   "gold": "050",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.411916732788086,
+    9.988389015197754,
+    3.736095905303955
+   ],
+   "term": 27.098939895629883
+  },
+  {
+   "i": 25,
+   "gold": "056",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3801767826080322,
+    9.922910690307617,
+    11.448515892028809
+   ],
+   "term": 26.898344039916992
+  },
+  {
+   "i": 26,
+   "gold": "035",
+   "gen": "useruseruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.3441760540008545,
+    6.128837585449219,
+    10.08913516998291
+   ],
+   "term": 26.96261978149414
+  },
+  {
+   "i": 27,
+   "gold": "072",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.367919921875,
+    10.838845252990723,
+    5.981127738952637
+   ],
+   "term": 26.351181030273438
+  },
+  {
+   "i": 28,
+   "gold": "031",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.443246364593506,
+    5.96815824508667,
+    7.287543773651123
+   ],
+   "term": 26.456953048706055
+  },
+  {
+   "i": 29,
+   "gold": "064",
+   "gen": "useruseruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.391073226928711,
+    11.271787643432617,
+    6.850735664367676
+   ],
+   "term": 26.750123977661133
+  },
+  {
+   "i": 30,
+   "gold": "034",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3357784748077393,
+    5.840500354766846,
+    6.414934158325195
+   ],
+   "term": 26.810443878173828
+  },
+  {
+   "i": 31,
+   "gold": "042",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3181204795837402,
+    6.189026355743408,
+    6.257940292358398
+   ],
+   "term": 26.345600128173828
+  },
+  {
+   "i": 32,
+   "gold": "053",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.336041212081909,
+    10.041868209838867,
+    6.357685089111328
+   ],
+   "term": 26.276504516601562
+  },
+  {
+   "i": 33,
+   "gold": "048",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.313035488128662,
+    6.1324543952941895,
+    7.603315353393555
+   ],
+   "term": 26.754650115966797
+  },
+  {
+   "i": 34,
+   "gold": "029",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3358492851257324,
+    6.134932994842529,
+    10.28120231628418
+   ],
+   "term": 26.486927032470703
+  },
+  {
+   "i": 35,
+   "gold": "014",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.364370584487915,
+    6.986454010009766,
+    6.352872848510742
+   ],
+   "term": 27.000761032104492
+  },
+  {
+   "i": 36,
+   "gold": "000",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3132574558258057,
+    3.699774980545044,
+    3.841954231262207
+   ],
+   "term": 26.357099533081055
+  },
+  {
+   "i": 37,
+   "gold": "054",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3109371662139893,
+    9.884286880493164,
+    6.555910110473633
+   ],
+   "term": 25.72212028503418
+  },
+  {
+   "i": 38,
+   "gold": "068",
+   "gen": "useruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruseruser",
+   "stop": "limit",
+   "ans": [
+    2.3350119590759277,
+    11.085230827331543,
+    8.014379501342773
+   ],
+   "term": 26.290390014648438
+  },
+  {
+   "i": 39,
+   "gold": "067",
+   "gen": "useruseruser题题题题题题题题题题题题题题题题题题题题题题题题题题题题题",
+   "stop": "limit",
+   "ans": [
+    2.2707455158233643,
+    11.253243446350098,
+    11.427884101867676
+   ],
+   "term": 26.202255249023438
+  }
+ ]
+}

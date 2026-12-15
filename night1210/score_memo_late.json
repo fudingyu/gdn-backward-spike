@@ -1,0 +1,39 @@
+{
+  "jsonl": "night1210/gen_memo_late.jsonl",
+  "n": 100,
+  "ok": 0,
+  "acc": 0.0,
+  "families": {
+    "grid": {
+      "n": 40,
+      "ok": 0,
+      "acc": 0.0,
+      "reasons": {
+        "mismatch": 12,
+        "no_moves": 28
+      },
+      "legal": 0,
+      "optimal": 0
+    },
+    "cont": {
+      "n": 30,
+      "ok": 0,
+      "acc": 0.0,
+      "reasons": {
+        "no_json": 30
+      },
+      "legal": 0,
+      "optimal": 0
+    },
+    "prog": {
+      "n": 30,
+      "ok": 0,
+      "acc": 0.0,
+      "reasons": {
+        "no_value": 30
+      },
+      "legal": 0,
+      "optimal": 0
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "jsonl": "night1210/gen_prog100.jsonl",
+  "n": 30,
+  "ok": 3,
+  "acc": 0.1,
+  "families": {
+    "prog": {
+      "n": 30,
+      "ok": 3,
+      "acc": 0.1,
+      "reasons": {
+        "mismatch": 27,
+        "match": 3
+      },
+      "legal": 0,
+      "optimal": 0
+    }
+  }
+}

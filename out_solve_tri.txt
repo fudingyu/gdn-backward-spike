@@ -1,0 +1,1 @@
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/ggml/src/ggml.c:6464: GGML_ASSERT(a->ne[1] == b->ne[1]) failed

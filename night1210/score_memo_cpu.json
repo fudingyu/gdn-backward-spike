@@ -1,0 +1,43 @@
+{
+  "jsonl": "night1210/gen_memo_cpu.jsonl",
+  "n": 36,
+  "ok": 1,
+  "acc": 0.027777777777777776,
+  "families": {
+    "grid": {
+      "n": 12,
+      "ok": 0,
+      "acc": 0.0,
+      "reasons": {
+        "mismatch": 12
+      },
+      "legal": 0,
+      "optimal": 0
+    },
+    "cont": {
+      "n": 12,
+      "ok": 0,
+      "acc": 0.0,
+      "reasons": {
+        "threshold": 2,
+        "source_negative": 2,
+        "overflow": 1,
+        "no_json": 4,
+        "edge": 3
+      },
+      "legal": 0,
+      "optimal": 0
+    },
+    "prog": {
+      "n": 12,
+      "ok": 1,
+      "acc": 0.08333333333333333,
+      "reasons": {
+        "mismatch": 11,
+        "match": 1
+      },
+      "legal": 0,
+      "optimal": 0
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "jsonl": "night1210/gen_grid100.jsonl",
+  "n": 30,
+  "ok": 0,
+  "acc": 0.0,
+  "families": {
+    "grid": {
+      "ok": 0,
+      "n": 30,
+      "acc": 0.0
+    }
+  }
+}

@@ -1,0 +1,36 @@
+=== S3c guard-free memorization 11:23:23 ===
+start memo-r8_nog 11:23:23
+end   memo-r8_nog 12:20:46 rc=0
+final: train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:41 ETA=00:00:00 
+per-epoch:
+train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:51 ETA=00:00:00 
+train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:44 ETA=00:00:00 
+train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:43 ETA=00:00:00 
+train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:41 ETA=00:00:00 
+iter=195 ema=1.019776 raw=0.908094
+  10/36  96.0s elapsed  9.6s/item
+  20/36  192.2s elapsed  9.6s/item
+  30/36  280.3s elapsed  9.3s/item
+memo_r8_nog: wrote 36 rows -> night1210/gen_memo_r8_nog.jsonl in 338s
+MEMO[r8_nog] exact-match 0.000 (0/36)
+   cont  0/12 = 0.00 {'no_json': 12}
+   grid  0/12 = 0.00 {'no_moves': 12}
+   prog  0/12 = 0.00 {'no_value': 12}
+start memo-r32_nog 12:26:30
+end   memo-r32_nog 13:20:48 rc=0
+final: train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:41 ETA=00:00:00 
+per-epoch:
+train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:42 ETA=00:00:00 
+train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:41 ETA=00:00:00 
+train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:41 ETA=00:00:00 
+train: [███████▉] data=0000138/0000138 loss=nan±nan acc=nan±nan% t=00:02:41 ETA=00:00:00 
+iter=60 ema=1.272264 raw=1.220129
+  10/36  95.2s elapsed  9.5s/item
+  20/36  190.2s elapsed  9.5s/item
+  30/36  285.0s elapsed  9.5s/item
+memo_r32_nog: wrote 36 rows -> night1210/gen_memo_r32_nog.jsonl in 342s
+MEMO[r32_nog] exact-match 0.000 (0/36)
+   cont  0/12 = 0.00 {'no_json': 12}
+   grid  0/12 = 0.00 {'no_moves': 8, 'mismatch': 4}
+   prog  0/12 = 0.00 {'no_value': 12}
+=== S3c done 13:26:37 ===

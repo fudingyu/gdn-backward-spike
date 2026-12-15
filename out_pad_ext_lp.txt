@@ -1,0 +1,3 @@
+[FAIL] pad_ext_lp               max_rel_err=7.442e+00 elem 3: analytic=-0.688011 numeric=-0.081502 err=7.4417
+
+FAILURES: 1 failure(s)

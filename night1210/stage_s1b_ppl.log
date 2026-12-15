@@ -1,0 +1,10 @@
+=== S1b PPL matrix 23:51:24 ===
+ppl-base_holdout20 1.36.019.329 I Final estimate: PPL = 3.0387 +/- 0.02480
+ppl-dbest_holdout20 2.10.649.441 I Final estimate: PPL = 1.6479 +/- 0.00695
+ppl-d7best_holdout20 2.09.861.048 I Final estimate: PPL = 1.5461 +/- 0.00573
+ppl-e5best_holdout20 2.09.437.746 I Final estimate: PPL = 1.5480 +/- 0.00566
+ppl-base_indist 1.28.496.562 I Final estimate: PPL = 5.6263 +/- 0.05750
+ppl-base_ood 1.52.385.367 I Final estimate: PPL = 4.9412 +/- 0.04306
+ppl-e5best_indist 2.00.551.307 I Final estimate: PPL = 1.8841 +/- 0.01074
+ppl-e5best_ood 2.32.622.761 I Final estimate: PPL = 2.0735 +/- 0.01140
+=== S1b done 00:07:28 ===
