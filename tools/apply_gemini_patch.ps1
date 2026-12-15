@@ -37,6 +37,7 @@ if (-not $Branch) {
 }
 
 $origBranch = (git -C $RepoRoot rev-parse --abbrev-ref HEAD).Trim()
+$baseSha = (git -C $RepoRoot rev-parse --short HEAD).Trim()
 
 # 1. Dry-run check before touching branches or files
 $useThreeWay = $false
@@ -102,6 +103,8 @@ git -C $RepoRoot add -- @touched
 if ($LASTEXITCODE -ne 0) { throw "git add failed" }
 git -C $RepoRoot commit -m "fix(gemini): apply $stem"
 if ($LASTEXITCODE -ne 0) { throw "git commit failed" }
+$commitSha = (git -C $RepoRoot rev-parse --short HEAD).Trim()
+$mergeSha = ""
 
 # 6. Optionally merge back to main and refresh Drive snapshot
 if ($MergeToMain) {
@@ -109,10 +112,24 @@ if ($MergeToMain) {
     if ($LASTEXITCODE -ne 0) { throw "Failed to checkout main" }
     git -C $RepoRoot merge --no-ff $Branch -m "merge: $Branch"
     if ($LASTEXITCODE -ne 0) { throw "git merge --no-ff $Branch failed" }
+    $mergeSha = (git -C $RepoRoot rev-parse --short HEAD).Trim()
     & powershell -ExecutionPolicy Bypass -File (Join-Path $PSScriptRoot "sync_gemini_snapshot.ps1")
 } else {
-    Write-Output "Committed on branch '$Branch' (originally '$origBranch'). If C++/shader files changed, rebuild llama.cpp and run probes/1-epoch regression before merging to main."
+    Write-Output "Committed on branch '$Branch' @ $commitSha (from $origBranch @ $baseSha). If C++/shader files changed, rebuild llama.cpp and run probes/1-epoch regression before merging to main."
 }
+
+# 6b. Append audit record to Drive reports/SYNC_HISTORY.md
+$ReportsDir = "G:\我的云端硬盘\ai-sync\gdn-backward\reports"
+if (-not (Test-Path -LiteralPath $ReportsDir)) { New-Item -ItemType Directory -Path $ReportsDir -Force | Out-Null }
+$HistFile = Join-Path $ReportsDir "SYNC_HISTORY.md"
+if (-not (Test-Path -LiteralPath $HistFile)) {
+    [System.IO.File]::WriteAllText($HistFile, "# gdn-backward-spike Sync & Patch History`n`n", [System.Text.UTF8Encoding]::new($false))
+}
+$patchName = [System.IO.Path]::GetFileName($PatchPath)
+$checkNote = if ($SkipChecks) { "skipped" } else { "syntax_checks=PASS" }
+$mergeNote = if ($mergeSha) { " | merged_main=``$mergeSha`` (revert: ``git revert -m 1 $mergeSha``)" } else { " (revert: ``git revert $commitSha``)" }
+$entry = "- [$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')] **APPLY_PATCH** | patch=``$patchName`` | branch=``$Branch`` | base=``$baseSha`` -> commit=``$commitSha``$mergeNote | checks=$checkNote | files=$($touched -join ', ')`n"
+[System.IO.File]::AppendAllText($HistFile, $entry, [System.Text.UTF8Encoding]::new($false))
 
 # 7. Archive processed patch out of inbox
 if (-not $KeepPatchInInbox) {
