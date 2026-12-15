@@ -46,6 +46,7 @@
   - 今后修改本仓库内脚本或源码，直接建分支 + `git commit`，不再靠手动建 `recover/state-xxxx/` 或 `.before-*` / `.pre*` 副本留底；
   - 若在 `llama.cpp` 仓库修改了 C++ / `.comp` 着色器：同步在 `llama.cpp` 的本地分支（如 `gdn-dev` / `fix/*`）提交，在 `docs/TASK-LEDGER.md` 与 `docs/SFT-ROUND-RESULTS-*.md` 中同时记录两边 commit hash。
 - **Commit 溯源**：每轮正式实验（`round*.log` / `sng_*.json` / `docs/SFT-ROUND-RESULTS-*.md`）应记录 `git rev-parse --short HEAD`（及 `llama.cpp` commit hash）。
+- **收尾提交门禁（每次改完必 commit）**：任何 Agent 修改代码、脚本或文档后、结束交付前，必须：① `git status --short` 核对并**仅暂存自己本轮改动的文件**（禁止盲目 `git add -A` 误带其他会话草稿）；② 做对应语法/回归检查；③ 在当前工作分支执行 `git commit`（未 commit 不算收尾）；④ 若需同步给 Gemini Web，再执行 `tools\sync_gemini_snapshot.ps1`。
 
 ---
 
