@@ -33,14 +33,18 @@ git -C /c/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp diff > "/g/我�
 
 ## 3. 与在线 Gemini 协作（通过 `G:\我的云端硬盘\ai-sync\gdn-backward\`）
 
-```bash
-# 1) 打包当前 HEAD 纯代码与报告给 Gemini（不含大文件与未跟踪临时文件）
-git archive -o "/g/我的云端硬盘/ai-sync/gdn-backward/snapshots/code_$(git rev-parse --short HEAD).zip" HEAD
+> Gemini Web 不支持直接读取 `.zip`，全仓审计请使用展开的纯代码目录 `snapshots\latest\`。
 
-# 2) 仅导出当前实验分支相对 main 的改动
+```powershell
+# 1) 将当前 HEAD 纯代码树增量同步到 G:\我的云端硬盘\ai-sync\gdn-backward\snapshots\latest\
+powershell -ExecutionPolicy Bypass -File tools\sync_gemini_snapshot.ps1
+```
+
+```bash
+# 2) 仅导出相对基线的增量 .patch（纯文本，Gemini Web 可直接读取）
 git diff main...HEAD > "/g/我的云端硬盘/ai-sync/gdn-backward/patches/branch_$(git rev-parse --short HEAD).patch"
 
-# 3) 安全验证并应用 Gemini 放在 patches/ 里的 .patch
+# 3) 合入 Gemini 放在 patches/ 里的 .patch
 git checkout -b gemini/fixes
 git apply --check "/g/我的云端硬盘/ai-sync/gdn-backward/patches/<name>.patch"
 git apply "/g/我的云端硬盘/ai-sync/gdn-backward/patches/<name>.patch"
