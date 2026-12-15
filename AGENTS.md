@@ -61,8 +61,13 @@
      powershell -ExecutionPolicy Bypass -File tools\sync_gemini_snapshot.ps1
      ```
      或仅导出增量补丁给 Gemini：`git diff <base>..HEAD > "/g/我的云端硬盘/ai-sync/gdn-backward/patches/diff_$(git rev-parse --short HEAD).patch"`。
-- **合入 Gemini 补丁时**：
-  1. 从 `G:\我的云端硬盘\ai-sync\gdn-backward\patches\` 读取 Gemini 写入的 `.patch` 文件；
-  2. 先切新分支（如 `git checkout -b gemini/<topic>`）；
-  3. 必须先执行 `git apply --check <patch>` 校验是否与当前版本冲突（必要时用 `--3way`），**禁止整包覆盖源文件**；
-  4. 合入后按既有流程构建 `llama.cpp`（如 `build-vk` / `build-cpu`）并跑探针及 1-epoch 回归，全部通过后再 `git commit` 并合并回 `main`。
+- **处理从 Web Gemini 返回的数据**（位于 `G:\我的云端硬盘\ai-sync\gdn-backward\`）：
+  1. **`patches\*.patch`（代码/文档补丁）**：
+     - 优先使用一键脚本：`powershell -ExecutionPolicy Bypass -File tools\apply_gemini_patch.ps1`（自动校验冲突、切 `gemini/*` 分支、做 `.py`/`.sh` 语法检查并提交；若含 C++/shader 改动请先不加 `-MergeToMain`，待重建 `llama.cpp` 并跑探针/1-epoch 回归后再合并回 `main` 并刷新 `snapshots\latest\`）；
+     - 手动操作时：先切新分支（如 `git checkout -b gemini/<topic>`）→ 必须先执行 `git apply --check <patch>`（必要时 `--3way`），**禁止整包覆盖源文件** → 按既有流程构建 `llama.cpp`（如 `build-vk` / `build-cpu`）并跑探针及 1-epoch 回归，全通后再仅暂存补丁改动文件 `git commit` 并合并回 `main`。
+  2. **`reports\*.md` 与 `reports\*.gdoc`（设计/审计报告）**：
+     - 普通 `.md` 可直接读取，先核对文首 `Based on commit:` 与本地当前 `HEAD` 是否一致，再对照本地真实代码验证；
+     - **若遇到 `.gdoc`（如 `xxx.md.gdoc`）**：这是 Web Gemini 误用 Google Docs 生成的网页快捷方式，本地 Agent 无法读取正文。有 `gdrive` CLI 权限时先 `gdrive readonly ls 1lE6TUlneGyfhBgHdaLYqs2gi8OVKjYmA` 查到 ID 再执行 `gdrive readonly export <FILE_ID> "<reports目录>\xxx.md" --format md` 导出后读取；无 `gdrive` 权限时**立刻提示用户**在浏览器点「文件 → 下载 → Markdown (.md)」存回同目录或请 Antigravity 导出，**严禁猜测 `.gdoc` 内容**。
+  3. **`reports\SYNC_HISTORY.md` 与 `snapshots\`**：
+     - `SYNC_HISTORY.md` 由 `sync_gemini_snapshot.ps1` / `apply_gemini_patch.ps1` 自动追加（只增不删，用于核对提交版本和回滚点）；
+     - `snapshots\latest\`（以及旧 Drive 镜像 `../gdn-backward-spike-gemini`）仅作单向镜像，禁止反向拷回本仓库覆盖源文件。
