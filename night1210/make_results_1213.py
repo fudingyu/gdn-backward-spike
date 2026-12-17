@@ -67,6 +67,16 @@ RUNS = [
     ('n200uniq_192ep',              'n=200，192 ep，题号=400 个互不重复字符',          'round25 容量'),
     ('prog100_al_96ep',             'prog100 真任务，对齐填充 L=96/ctx=192，96 ep',    'round25 真实题面'),
     ('grid100_al_48ep',             'grid100 真任务，对齐填充 L=192/ctx=384，48 ep',   'round25 真实题面'),
+    ('grid100_al_48ep_mask',        'grid100 同上 + wt_flat_grid + RESET_T=1，48 ep',  'round28 掩码'),
+    ('grid100_al_48ep_mask_prompt', 'grid100 同上 + MASK=1（不监督题面），48 ep',       'round29'),
+    ('prog100_al_96ep_mask_prompt', 'prog100 + MASK=1，96 ep',                        'round28'),
+    ('prog100_unseen_mask_prompt',  'prog100 未见 100 题（混合控制流）@ 上一行适配器',   'round28 未见'),
+    ('prog100_unseen_100',          'prog100 未见 100 题 @ prog100_al_96ep_mask_r3',    'round27 未见'),
+    ('r28_prog100_unseen_sl',       'prog 纯直线同分布未见 100 题 @ prog100_al_96ep_mask_prompt', 'round30 step1'),
+    ('prog1000_sl_10ep_unseen_sl',  'prog 纯直线同分布未见 100 题 @ prog1000_sl_10ep_mask_prompt', 'round30a 未见'),
+    ('prog1000_sl_10ep_train100',   'prog1000_sl 训练前 100 题 @ prog1000_sl_10ep_mask_prompt', 'round30a 训练'),
+    ('prog1000_sl_trace_10ep_unseen_sl', 'prog 纯直线同分布未见 100 题（trace）@ prog1000_sl_trace_10ep_mask_prompt', 'round30b 未见'),
+    ('prog1000_sl_trace_10ep_train100',  'prog1000_sl_trace 训练前 100 题 @ prog1000_sl_trace_10ep_mask_prompt',  'round30b 训练'),
 ]
 
 
@@ -312,6 +322,22 @@ def main():
       '`grid100_al_48ep_mask`（wt_flat_grid 24.7% 零 + RESET_T=1，48 ep）：exact 0/100；训练 loss 0.809→0.302（ep48）；'
       '守卫 B 37481 / A 0 / DW 0 / REVERT 52；stop=limit 100。⇒ 与 prog 不同，掩掉 `的` padding 没有让 grid 学出东西。'
       '（对照：grid100_al 48ep 不掩码 0/100。）')
+    A('31. **【2026-12-17】Round 29：grid100 + `MASK=1` 48ep → exact 2/100（基线 0/100）—— 掩掉题面让 grid 不再塌缩，但仍不会规划** —— '
+      '`grid100_al_48ep_mask_prompt`：exact 2/100；模态输出 ×12（不掩码时 ×100 塌缩成一句）；100/100 输出为 `路径 ; 坐标` 格式、'
+      '60 种不同输出；answer NLL 12.28 nats/record（新 token-level 口径，per-token 1.00 1.27 1.87 1.62 … 0.02–0.5）；'
+      'eos 90 / limit 10；loss 0.1598→0.0615（ep48）；守卫 B 65206 / A 2 / DW 2841 / REVERT 43。'
+      '⇒ 单 token ~0.25 nats，但答案 ~50 token 连乘 → 整条概率极低；格式学会、路径仍错。grid 机制线已移交 harp-llm Stage 1（见账本）。')
+    A('32. **【2026-12-17】Round 30：prog 纯直线同分布基线 + 1000 题扩量 vs 显式 trace —— 两者都没有超过 100 题×96ep** —— '
+      'Step 1：Round 28 适配器（prog100 × 96ep）在纯直线同分布未见 100 题上 exact **45/100**（旧混合控制流集 23/100；'
+      '其中抄初值题 33/46、必须真算题 12/54；数字位 NLL 3.89）。'
+      '30a（1000 题 × 10ep，仅最终答案，`ABS_TOL=0.002`）：未见 **29/100**（真算题 6/54）、训练前 100 题 **30/100**（真算题 3/47）；'
+      '守卫 B 79089 / A 0 / DW 945 / REVERT 107。'
+      '30b（同 1000 题 × 10ep，答案带逐步状态快照，`ABS_TOL=0.005`）：未见 `final_value_exact` **33/100**（真算题 7/54）、'
+      '`full_trace_exact` **2/100**；训练前 100 题 27/100、`full_trace_exact` **0/100**；中间快照第 1/2/3/4 个分别对 20/100、10/100、4/65、1/29；'
+      '守卫 B 117340 / **A 60709** / **DW 28842** / REVERT 65。'
+      '⇒ 同样 10 遍曝光下，训练题都只有约三成（100 题×96ep 是 98/100）；显式 trace 在冻结基座 + r=8 LoRA + 现行守卫下没有帮助，'
+      '模型写出的最终值与自己最后一步快照只有 62/100 自洽（并未在执行程序）。回滚是否压制了 30a/30b 的学习、以及冻结基座是否是瓶颈，'
+      '都需要单变量对照（见未结案）。')
     A('')
     A('## 3. 未结案')
     A('')
