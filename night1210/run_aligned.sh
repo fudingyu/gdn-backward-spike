@@ -88,5 +88,9 @@ rows = re.findall(r'data=0*(\d+)/0*(\d+) loss=([-\d.naN]+)', txt)
 ep = [l for n, d, l in rows if n == d]
 print('  epoch-end loss: ' + ' -> '.join(ep) if ep else '  (no progress lines)')
 PY
-tr '\r' '\n' < "$LOG" | grep -E "REVERT|DW_RENORM|B_RENORM|A_RENORM|nan|rror" | sort | uniq -c | sort -rn | head -8
+# guard counters: the old `grep|sort|uniq -c|head -8` summary was useless (each guard line has a
+# different iter so uniq is 1, and the many `train: ... acc=nan ...` lines crowded out the head).
+for k in B_RENORM A_RENORM DW_RENORM REVERT; do
+    printf '  %-9s %s\n' "$k" "$(grep -ac "$k" "$LOG")"
+done
 exit $rc

@@ -1,0 +1,46 @@
+== round28 start Thu Dec 17 00:35:48     2026 ==
+-- env GUARDS=1 TOKCE=0 RECLEN=192 CTX_PAD=128 LLAMA_TRAIN_TOKEN_WT_FLAT=night1210/wt_flat_grid100_al.bin GGML_OPT_REVERT_RESET_T=1 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/grid100_al.txt 48 2e-5 grid100_al_48ep_mask 384 (00:35:48)
+run grid100_al_48ep_mask: corpus=night1210/grid100_al.txt tokens=19776 ctx=384 steps/epoch=100 epochs=48 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run grid100_al_48ep_mask: rc=0
+  epoch-end loss: 0.80891 -> 0.38695 -> 0.30195 -> 0.30556 -> 0.33822 -> 0.32936 -> 0.23959 -> 0.24506 -> 0.27505 -> 0.32081 -> 0.28857 -> 0.27218 -> 0.30614 -> 0.27429 -> 0.28507 -> 0.29414 -> 0.30342 -> 0.30314 -> 0.30657 -> 0.30460 -> 0.30981 -> 0.30722 -> 0.30979 -> 0.30396 -> 0.30986 -> 0.30697 -> 0.30619 -> 0.31076 -> 0.30968 -> 0.30644 -> 0.30741 -> 0.30835 -> 0.31129 -> 0.30733 -> 0.30718 -> 0.30580 -> 0.30506 -> 0.30552 -> 0.30391 -> 0.30456 -> 0.30336 -> 0.30288 -> 0.30253 -> 0.30217 -> 0.30057 -> 0.30033 -> 0.30007 -> 0.30013
+  B_RENORM  37481
+  A_RENORM  0
+  DW_RENORM 0
+  REVERT    52
+   rc=0 (03:00:37)
+-- env NPRED=128 bash night1210/eval_adapter.sh out_al_grid100_al_48ep_mask.gguf night1210/grid100_al.txt grid100_al_48ep_mask 100 (03:00:37)
+  25/100  347s
+  50/100  639s
+  75/100  964s
+  100/100  1260s
+== grid100_al_48ep_mask [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output 'DDDDDDRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR' x100)
+  answer NLL           432.264 nats/record   per-token 4.82 13.06 7.80 9.10 7.09 8.87 11.00 12.78 11.70 14.44 13.08 9.32 8.02 5.88 3.62 5.88 3.75 2.87 3.73 4.00 5.99 8.61 5.88 5.20 6.41 5.24 6.96 9.55 6.27 5.59 6.86 5.55 6.65 9.84 6.34 5.45 7.13 5.82 6.39 8.71 5.55 4.89 6.27 4.62 5.20 8.47 5.80 5.17 6.33 4.68 3.00 5.28 6.92 6.77 8.06 5.91 2.88 2.92 2.50 7.83 10.85 7.89 3.92 2.66 0.15 4.51 12.06 9.77 4.80 3.55 0.14 0.01 6.65 13.57 8.04 6.07 0.30 0.01 0.19 4.49 15.71 14.89 0.35 0.10 0.08 0.00 11.07 21.41 1.26 0.00 0.35 0.01   terminator 17.728   (forced ok 100/100)
+  stop types           {'limit': 100}
+  1260s
+   rc=0 (03:21:45)
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 LLAMA_TRAIN_TOKEN_WT_FLAT=night1210/wt_flat_prog100_al.bin GGML_OPT_REVERT_RESET_T=1 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/prog100_al.txt 96 2e-5 prog100_al_96ep_mask_prompt 192 (03:21:45)
+run prog100_al_96ep_mask_prompt: corpus=night1210/prog100_al.txt tokens=9888 ctx=192 steps/epoch=100 epochs=96 lr=2e-5 rank=8 guards=1 targets=default mask=1 extra=-lr-min 2e-6 -decay-epochs 16
+run prog100_al_96ep_mask_prompt: rc=0
+  epoch-end loss: 0.05595 -> 0.02150 -> 0.01833 -> 0.01823 -> 0.02483 -> 0.01977 -> 0.01464 -> 0.01186 -> 0.01031 -> 0.00915 -> 0.00817 -> 0.00725 -> 0.00693 -> 0.00606 -> 0.00585 -> 0.00544 -> 0.00525 -> 0.00492 -> 0.00484 -> 0.00471 -> 0.00443 -> 0.00412 -> 0.00399 -> 0.00372 -> 0.00361 -> 0.00338 -> 0.00330 -> 0.00319 -> 0.00298 -> 0.00280 -> 0.00278 -> 0.00271 -> 0.00269 -> 0.00259 -> 0.00254 -> 0.00247 -> 0.00244 -> 0.00243 -> 0.00237 -> 0.00233 -> 0.00232 -> 0.00229 -> 0.00225 -> 0.00218 -> 0.00215 -> 0.00214 -> 0.00212 -> 0.00213 -> 0.00207 -> 0.00206 -> 0.00200 -> 0.00197 -> 0.00198 -> 0.00197 -> 0.00195 -> 0.00194 -> 0.00193 -> 0.00194 -> 0.00191 -> 0.00190 -> 0.00185 -> 0.00184 -> 0.00184 -> 0.00181 -> 0.00179 -> 0.00178 -> 0.00180 -> 0.00177 -> 0.00177 -> 0.00176 -> 0.00177 -> 0.00173 -> 0.00167 -> 0.00167 -> 0.00168 -> 0.00167 -> 0.00166 -> 0.00167 -> 0.00167 -> 0.00167 -> 0.00165 -> 0.00167 -> 0.00167 -> 0.00166 -> 0.00167 -> 0.00168 -> 0.00164 -> 0.00167 -> 0.00165 -> 0.00162 -> 0.00162 -> 0.00157 -> 0.00159 -> 0.00156 -> 0.00156 -> 0.00155
+  B_RENORM  92470
+  A_RENORM  0
+  DW_RENORM 0
+  REVERT    227
+   rc=0 (05:38:19)
+-- bash night1210/eval_adapter.sh out_al_prog100_al_96ep_mask_prompt.gguf night1210/prog100_al.txt prog100_al_96ep_mask_prompt 100 --ctx (05:38:19)
+  25/100  95s
+  50/100  178s
+  75/100  272s
+  100/100  355s
+== prog100_al_96ep_mask_prompt [single record] n=100 ==
+  exact-match           98 / 100  (98.0%)
+  constant baseline      9 / 100  (modal output '{"value": 6}' x9)
+  answer NLL           196.177 nats/record   per-token 14.57 18.11 25.30 25.65 27.96 25.76 22.45 6.88 25.10 1.10 3.28 0.01 0.00 0.00   terminator 23.217   (forced ok 100/100)
+  stop types           {'eos': 100}
+== prog100_al_96ep_mask_prompt [one record before it] n=100 ==
+  answer NLL           203.762 nats/record   per-token 11.67 23.20 25.54 25.55 26.38 25.36 24.22 9.24 25.69 0.79 6.07 0.04 0.00 0.00   terminator 23.207   (forced ok 100/100)
+  355s
+   rc=0 (05:44:21)
+== round28 end Thu Dec 17 05:44:21     2026 ==

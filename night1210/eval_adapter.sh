@@ -37,8 +37,21 @@ SRVLOG=night1210/srv_$TAG.log
 trap 'srv_kill' EXIT
 srv_start "$AD" "$SRVLOG" || { echo "server did not come up:" >&2; tail -n 5 "$SRVLOG" >&2; exit 5; }
 
-python -I night1210/eval_sng.py --corpus "$CORPUS" --n "$N" --tag "$TAG" --workers "$SRV_NP" \
-    --n-predict "${NPRED:-32}" \
-    --out "night1210/sng_$TAG.json" $CTX ${THINK:+--think}
-rc=$?
+# device-lost resilience: eval_sng exits 2 after --max-fail consecutive failed records; we
+# restart the server and resume from the partial output (sng_$TAG.json, written with partial=true)
+TRIES=${EVAL_TRIES:-4}
+rc=1
+for attempt in $(seq 1 "$TRIES"); do
+    RES=""
+    [ "$attempt" -gt 1 ] && RES="--resume"
+    python -I night1210/eval_sng.py --corpus "$CORPUS" --n "$N" --tag "$TAG" --workers "$SRV_NP" \
+        --n-predict "${NPRED:-32}" $RES \
+        --out "night1210/sng_$TAG.json" $CTX ${THINK:+--think}
+    rc=$?
+    [ "$rc" -eq 0 ] && break
+    echo "eval_sng rc=$rc (attempt $attempt/$TRIES) -> restart server and resume" >&2
+    srv_kill >/dev/null 2>&1 || true
+    sleep 2
+    if ! srv_start "$AD" "$SRVLOG"; then echo "server restart failed" >&2; break; fi
+done
 exit $rc

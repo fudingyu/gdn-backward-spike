@@ -1,13 +1,96 @@
 # 任务账本（gdn-backward-spike）
 
 > 跨压缩持久账本。规则见 `AGENTS.md` §5：todo 是当前工作区，本文件是总账；只增不删，已完成项保留结论。
-> 最近更新：2026-12-15 13:10（Round 25a 完成：n100uniq 剂量 128ep 5/100 → 192ep 44/100 → 384ep 97/100；
-> Round 25b 因 GGML_PAD 非 2 的幂断言失败 → 加 CTX_PAD 修复；Round 25c 13:08 起：prog100_al → n200uniq → grid100_al）
+> 最近更新：2026-12-15 22:15（Round 25c 全部结束：prog100_al 4/100、n200uniq_192ep 11%、grid100_al 0/100；
+> 重建 + 1-epoch 回归 `1.86282` 通过（含 Gemini 4 处小修）。当前无实验在跑，等用户/Gemini 讨论下一步）
 >
 > 结果文档 `docs/SFT-ROUND-RESULTS-2026-12-13.md`（脚本生成，舍 §5 复核读数与 §6 手工复核）；
 > 给 Gemini 的更新 `FOR-GEMINI-HYDROGEN-2026-12-15.md`；最终报告 `REPORT-SFT-FINAL.md` §10
 
 ## 进行中
+
+- [completed] **12-17 17:2x 复核 Gemini 4 Neon 的 Round 30 方案（4 份文件）并跑 Step 0（0 GPU）** —
+  ✅ 复核结论：方案本身无阻塞 Bug，数字闸门全部实测吻合；发现并修复 1 个真 Bug（我自己 13:10 重写
+  `eval_sng.py` 时在 105 行引入的零宽空格 `'<\u200b|im_end|>'`，HEAD 无此字符；已替换为 `'<|im_end|>'`
+  并 LF 归一，`py_compile` 过；对 Round 29 结果无影响——grammar 完成后仍强制吐终止符，forced ok 100/100、term 0.051）。
+  · 分布错位指控核实为真：`prog100_al.txt` 100/100 纯直线；`prog100_unseen.txt` 48 repeat / 26 ifelse / 32 straight
+    ⇒ Round 28 的 23/100 混入 74% 控制流 OOD，不是同分布泛化基线。
+  · Step 0 已执行（`python -I night1210/make_prog1000.py`）：`prog100_unseen_sl.txt` 100 条 +
+    `prog100_unseen_sl_trace.txt` 100 条（prompt 逐条相同，0 repeat/ifelse，与 prog100_al / prog100_unseen / 1000 训练
+    严格互斥；copy-queried-init 基线 **46/100**，手册预期 30–40 略高但非 bug）；
+    `prog1000_sl_al.txt` 1003 条（1000+3 tail）总 token 96288，RECLEN=96，MASK=1 监督 **7111=7.4%**；
+    `prog1000_sl_trace_al.txt` 1003 条 总 token 128384，RECLEN=128，raw max 121 ≤ 128（无需改 160），
+    MASK=1 监督 **27630=21.5%**（手册写 ~25–30%，略低；ABS_TOL=0.005 折 0.023 nats/监督 token，仍在 prog 0.0135–0.027
+    / grid 0.0185–0.037 区间内，不改）。
+  · 其他核查：`count_mask_prompt_supervised` 与 common.cpp 状态机逐行等价，prog100_al 复算 **730/9888=7.38%**
+    （= 复核者 730；账本旧写 731 系旧模拟差 1）；token ID 248045/74455/248046 实测与 common.cpp 默认一致；
+    SPE：30a (96288-192-1)//96=**1000 steps/ep**、30b (128384-256-1)//128=**1000**，10ep=10000 步 ≈ Round 28 9600 步；
+    `-decay-epochs 2` ≈ 2000 步 vs 原 16×100=1600 步；trace 答案 token max 44 < NPRED=64；`score_prog_trace.py`
+    合成样本测试通过；Step 1 适配器 `out_al_prog100_al_96ep_mask_prompt.gguf` 存在；GPU 空闲。
+  · 待用户点头即可按手册跑 Step 1（~3 min）→ 30a（~2.8h）→ 30b（~3.6h）。
+- [completed] **12-17 11:59 Round 29：`grid100_al_48ep_mask_prompt`（11:58:59→14:48:00；日志 `night1210/round29.log`）** —
+  ✅ 48 ep、`MASK=1`（只监督答案+终止符；不用 wt_flat，mask 已涵盖 padding）、RECLEN=192 CTX_PAD=128、
+  RESET_T=1、RTOL=0.10（与 prog100 可比）；eval NPRED=128。
+  **结果：exact 2/100（2.0%）；常数基线 0/100；模态输出 `DDDDRRRU ; (0,0) (1,0) …` ×12；stop eos 90 / limit 10；
+  answer NLL 12.280 nats/record（per-token 1.00 1.27 1.87 1.62 0.71 0.26 …，forced ok 100/100）；term 0.051。**
+  · loss 0.1598(ep1)→0.0615(ep48)，ep10 后平台 ~0.060–0.062；守卫 B_RENORM 65206 / A_RENORM 2 / DW_RENORM 2841 / REVERT 43。
+  · 输出结构：100/100 有 `路径 ; 坐标` 格式，88/100 坐标串格式合法，路径字符位命中 58.1%，100 条里 60 种不同输出
+    （不掩码 48ep 是 0/100 且模态 ×100 退化成一条）→ **掩码对 grid 有帮助但远不足：格式学会、路径仍错**。
+  · eval 耗时 323s（原 ~20 min）：新版 eval_sng `forced()` 单请求 token-level 实测通过（forced ok 100/100，
+    JSON 含 `rows_ctx`/`partial` 键，partial=false）。
+  · 起因：Round 28 证明 prog 的 48→98 来自 MASK=1；监督 token 占比 prog 731/9888=7.4%、grid 5349/19776=27.0%。
+  · 13:0x 源补丁（当时未重建）：`GGML_OPT_REVERT_ABS_TOL`（默认 0 = 旧行为）——
+    绝对容差下限：`rv_ema > rv_best*(1+rv_tol) + rv_abs_tol` 才判坏。防低 loss 下误回滚
+    （prog mask_prompt best=0.00026/ema=0.00060，tol=0.1 时阈值仅 2.86e-4 → 227 次回滚）。
+    量纲口径：prog 建议 0.001–0.002、grid 0.005–0.01（loss 分母是整窗 token 数）。
+  · 13:10 零 GPU 冲突改动（Round 29 eval 实跑验证通过）：
+    `eval_sng.py` ① `forced()` 快路径现接受任意 tokenization（`''.join(texts)==answer` 即可，
+    修掉 prog/grid 答案被逐字符强迫导致的假 NLL）；② 新增 `--max-fail`（默认 8，连续失败→退出码 2）与
+    `--resume`（复用 `--out` 里 partial=true 的已完成行，输出 JSON 增 `rows_ctx`/`partial` 键）。
+    `eval_adapter.sh` ③ 重试环（`EVAL_TRIES=4`）：rc≠0 → 杀 server → 重启 → `--resume`。
+  · 14:50 重建 build-vk rc=0 / build-cpu rc=0（只重编 ggml-opt.cpp + 链接）→ 1-epoch 回归 `regfix_1ep`：
+    **`epoch-end loss: 1.86282`**（= 原值，逐位不变；B/A/DW/REVERT 均 0）→ ABS_TOL 补丁默认路径零影响。
+- [completed] **12-17 00:35 Round 28（完成 05:44:21；日志 `night1210/round28.log`）** —
+  ✅ 1. `grid100_al_48ep_mask`（00:35:48→03:00:37；eval 03:21:45）：exact **0/100**（基线 0/100，模态 `DDDDDDRRRR…` ×100 退化，
+     stop=limit 100）；loss 0.809→0.302（ep48）；守卫 B 37481 / A 0 / DW 0 / REVERT 52 ⇒ **掩码对 grid 无效**（对照 48ep 不掩码 0/100）。
+  ✅ 2. `prog100_al_96ep_mask_prompt`（03:21→05:38:19；eval 05:44:21）：**exact 98/100**（常数基线 9/100，模态 `{"value": 6}` ×9）！
+     loss 0.056(ep1)→0.0215(ep2)→0.00155(ep96)；守卫 B 92470 / A 0 / DW 0 / REVERT 227。
+     未见 100 题（prog100_unseen.txt）重评：**23/100**（基线 1/100）→ 训练 98 vs 未见 23（靠记住题面，泛化仅 21→23）。
+     ⚠ 首轮 unseen eval 遇 Vulkan device lost（4 HTTPError/45 URLError）后重跑 215s 正常。
+     · `MASK=1`（GGML_OPT_MASK_PROMPT）在 `<|im_end|>` 后回 st=0 → padding 也被掩，wt_flat 在这臂里冗余。
+     · ⇒ 掩掉 prompt（只监督答案+终止符）让 prog100 从 48→98（同 epoch）。
+- [completed] **12-16 夜 复核 Round 27 外部分析（属实）+ 未见题泛化评测** —
+  · 外部数字复核：nstmt 2/3/4 → 12/25、18/29、18/46 ✓；目标变量未改写 24/32 vs 改写 24/68（略差于其 24/32 / 24/68 口径）✓；
+    错 52 中 22 条 == 目标初值 ✓。`n200uniq_384ep` old↔new 串线 0、new 百位命中 95/100 亦属实。
+  · **未见题评测**（新文件 `night1210/prog100_unseen.txt`，gen_prog 同参数区间、seed 20261217、去重训练 100 题；
+    脚本 `make_prog_unseen.py`）：`out_al_prog100_al_96ep_mask_r3.gguf` **21/100**（常数基线 6/100，模态 `{"value": 6}` ×15）；
+    未微调基座 **0/100**（stop=limit 100）⇒ 训练 48 → 未见 21：**有可泛化规律，但不是纯记忆**。
+  · 外部建议 96=192 的原因：loss ep48 见底（0.23737）；DW_RENORM 155–171/ep（无掩码 5.9/ep）、REVERT 71–228 ⇒ 回滚平台；
+    注：`RESET_T=1` 在掩码态下未单独测（候选）。
+- [completed] **12-16 11:41 Round 27：拆 prog100_al 48/100 的因子（完成 19:17:54；日志 `night1210/round27.log`）** —
+  ✅ 1. `prog100_al_96ep_mask_r3`（11:41:30→14:19:51；eval 14:26:18）：exact **48/100**（常数基线 6/100，模态 `{"value": -5}` ×10）；
+     loss 序列与 `prog100_al_192ep_mask` 前 96 轮**逐位相同**（ep1 0.87983 … ep96 0.24119）→ 96ep 已平台（192ep 终点 0.23973）。
+     守卫 B 118654 / A 84206 / DW 14849 / REVERT 71。
+     ⇒ 与 192ep 掩码正确集合重叠 45/48；长度 96→192 无增益。
+  ✅ 2. `prog100_al_192ep_nomask_r3`（14:26:18→19:11:20；eval 19:17:54）：exact **2/100**（基线 3/100，模态 `{"value": 1}` ×83）；
+     loss ep96 0.37954 / ep192 0.34822；守卫 B 192426 / A 89363 / DW 1138 / REVERT 37。
+  2×2：96ep 无掩码(reset off) **4**；192ep 无掩码(reset on) **2**；96ep 掩码(reset on) **48**；192ep 掩码(reset on) **48**。
+  ⇒ **掩码是唯一大因子**；长度无增益；RESET_T 单独无效果（2 vs 4 噪声）。
+  · 已修 `run_aligned.sh` 末尾守卫汇总（旧 `uniq -c | sort -rn | head -8` 被 `train ... nan` 行挤掉）→ 改成
+    `for k in B_RENORM A_RENORM DW_RENORM REVERT; do printf '  %-9s %s\n' "$k" "$(grep -ac "$k" "$LOG")"; done`（bash -n 过）。
+
+- [completed] **12-15 23:08 Round 26（完成：n200 06:31、prog mask 11:29；日志 `round26.log` / supervisor `round26b.log`）** —
+  ✅ 1. `n200uniq_384ep`（23:08:30→06:31:26 训练；eval 06:34:33）：exact **153/200（76.5%）**、常数基线 1/200、
+     答案 NLL 1.166（0.18/0.46/0.53）、带上文 0.703、stop eos 200/200；old100 **79/100**（NLL 1.032，百位 0.024）、
+     new100 **74/100**（NLL 1.300，百位 0.328）；loss 0.966(ep192)→0.796(256)→0.688(320)→**0.595(ep384)** 仍在降；
+     守卫 DW 171396 / REVERT 1410。⇒ 比 192ep 的 11% 大幅回升，但同轮数仍低于 n=100 384ep 的 97/100。
+  ✅ 2. `prog100_al_192ep_mask`（06:34:33→11:29:09；192 ep，wt_flat + RESET_T=1）：exact **48/100**、常数基线 6/100
+     （模态 `{"value": 3}` ×12）；loss 0.880(ep1)→0.377(ep2)→0.241(ep96)→0.240(ep192)；守卫 B 222480 / A 166343 /
+     DW 32878 / REVERT 228。⚠ answer NLL 181.5 仍是 eval_sng per-char forcing 假象，勿引用。
+     ⇒ 96ep 未掩码 4/100 → 48/100（组合改动：掩码+192ep+RESET_T）；真实题面首次学出映射。
+  · 06:31:26 n200 完 → supervisor 杀 round26 链 → 重建 build-vk rc=0 06:32:39 → eval n200 → 起 prog；
+    mask 生效验证：ep1 0.87983 vs 未掩码 1.14002、ep2 0.378 vs 0.576（若 wt_flat 被忽略会逐位同 1.14002）。
+  · 重建后补验（GPU 释放后）：default 1ep=**1.86282**；全 1 flat=**1.86282**；全 0 flat=**0.00000**（证 wt_flat 已加载并生效）。
 
 - [completed] **12-15 上午 Round 25a：n100 零共享键剂量-响应**（09:59:05 起，13:03:23 结束；日志 `night1210/round25a.log`）—
   `n100uniq_128ep` exact **5/100**（NLL 4.340，答对 {1,5,51,70,95}，loss@ep128 0.811）→
@@ -15,7 +98,7 @@
   对照 384ep **97/100**（NLL 0.419）⇒ 128→192→384 陡升，与「平台约 ep300–340」一致。
   · 128ep 那次：我在训练进行中改了 run_aligned.sh（RECLEN）⇒ bash 续读偏移错位，步尾 `line 91: unexpected EOF` rc=2、
     epoch-end 打印被跳过；训练已完成、eval 正常（教训：不改正在跑的脚本）。
-- [in_progress] **12-15 13:08 Round 25c（修复 CTX_PAD 后重启；日志 `night1210/round25c.log`）** —
+- [completed] **12-15 Round 25c（完成，22:08:55 `== round25c end`；日志 `night1210/round25c.log`）** —
   · **Round 25b 失败（13:03–13:06）原因**：`GGML_PAD(x,n)` 是 2 的幂取整宏 `((x)+(n)-1) & ~((n)-1)`；
     传 LLAMA_CTX_PAD=192（非 2 的幂）时 GGML_PAD(192,192)=**320** 而非 192 ⇒ n_ctx=320、n_batch=192
     ⇒ `opt_init` 断言 `n_ctx_train % n_batch == 0` 失败（rc=127? 实际 assert abort）。ctx=32 能工作是因 32 是 2 的幂。
@@ -28,8 +111,16 @@
        训练 loss 1.14→0.38（ep16 0.41 → ep96 0.385 平台）；B 125022 / A 85422 / DW 3844 / REVERT 56。
        ⚠ sng 的答案 NLL 126.3 是 eval_sng per-char forcing 对此答案（`{"value": 4}` 合并为 6 token）不适用的假象，勿引用；以 exact 为准。
        ⇒ 96 ep aligned 下「格式学会、映射没学出」（旧 S3i packed 8ep 也是 3/30≈chance）。
-    2 ⏳ `n200uniq_192ep`（15:57:59 起，192 ep，~3.8h）→ eval --ctx (n=200)
-    3 `grid100_al_48ep`（ctx=384,CTX_PAD=128）→ eval（NPRED=128）
+    2 ✅ `n200uniq_192ep`（15:57:59→19:23:07；eval 19:24:56 完）：exact **22/200（11%）**、常数基线 1/200、
+       NLL 4.316（0.81/1.70/1.80）、带上文 3.869、stop eos 200/200；老 100 条 14/100、新 100 条 8/100；
+       loss@ep192 0.966（n=100 同轮 0.33）；守卫 B 177461 / A 330535 / DW 102059 / REVERT 605
+       （n=100 192ep：127451 / 138035 / 13627 / 13 ⇒ 每步 REVERT 率高 ~22×）⇒ n=200 同轮数远差于 n=100（44/100）。
+    3 ✅ `grid100_al_48ep`（19:24:56→21:51:04；eval 22:08:55 完）：exact **0/100**（基线 0/100）、模态输出
+       `DDDDDRRU ; (0,0) ...` 9/100、stop eos 95 / limit 5；loss 0.9865→0.306（ep16）→0.287（ep48）；
+       B 51799 / A 28749 / DW 6 / REVERT 25。⚠ sng 的 NLL 280.9 同为 per-char forcing 假象，勿引用。
+       ⇒ 真实题面两条（prog 4/100、grid 0/100）在 96/48 ep 预算下都没学出。
+  · 队列结束（22:08:55）后：重建 build-vk / build-cpu（含 Gemini 4 处小修，22:09–22:10 完成）；
+    1-epoch 回归 `regfix2_1ep`：**`epoch-end loss: 1.86282`**（= 原值，逐位不变）→ 4 处小修不影响默认路径。
   · 语料：`prog100_al.txt` / `grid100_al.txt`（各 103 条 = 100 真 + 3 尾部 dummy，填充 `的`，逐条 token 长度已验）；
     `digit16_uniq200.txt`（203 条 = 100 旧 + 100 新 + 3 filler；400 个互不重复单 token 汉字，逐条 16 token 已验）。
     `run_aligned.sh` 新增 RECLEN / CTX_PAD；`eval_adapter.sh` 新增 NPRED（默认 32）。
@@ -158,6 +249,28 @@
 - [搁置] 旧消融"仅回滚 vs 全栈" — 理由:loss 已证伪为格式指标，按 loss 做的消融无意义 — 重启条件:判别力指标下重新定义消融
 
 ## 已完成
+- [completed] **12-16 01:1x 修正 wt_flat 的索引/尺寸 bug + Bug3 边界保护（外部复核指正；build-cpu 已重建，build-vk 待 n200 结束）** —
+  · 23:06 的 wt_flat 有两处错：① `sz == tokens.size()*4` 里 `tokens` 是**窗口缓冲**（n_ctx=192 → 768B）≠ 全语料 39552B
+    ⇒ 文件被静默忽略（`al_regflat_1ep.log` 有 `size 1280 != tokens.size()*4 = 128, ignored`；故 regflat_1ep 的 1.86282 **不算**验证）；
+    ② `gt = pos_ctx+pos_batch+pos_ubatch` 是窗口内局部偏移（0..191），不是语料绝对位置 ⇒ 每窗只读前 192 项。
+  · 修法（外部 agent 已落源，01:07）：`ggml_opt_dataset_shard_index(dataset, ishard)` 新 API 返回 `permutation[ishard]`；
+    `opt_epoch_iter` 加 `ctx_offset`，opt_epoch 里 `ctx_offset = ishard * (n_ctx/2)`（与 finetune 的 stride 一致、随 SHUFFLE 走）；
+    wt_flat 加载改 `sz>0 && sz%4==0` 全量读入，索引 `wt_flat[ctx_offset + pos_ctx + pos_batch + pos_ubatch]`。
+  · Bug3 边界：`rv_bc_off` 在 `ggml_opt_reset`(1084) 与 `mv_reset_check`(1433) 归零；`bc_iter = max(1, iter - rv_bc_off)`(1857)。
+  · build-cpu 01:10 已重建；build-vk 仍 23:06 旧（n200 在跑不能覆盖）。
+  · 01:14 起 `round26_supervisor.sh`（bg task）守候：等 `run n200uniq_384ep: rc=` → 杀 round26 链（防用旧二进制起 prog）
+    → 重建 build-vk → eval n200 → 跑 `prog100_al_192ep_mask`（wt_flat+RESET_T，须打 9888 entries）→ eval。
+  · ⚠ 待补验：重建后重跑 全1 flat 1-epoch=1.86282（要 confirm loaded）与 mask vs no-mask 1ep loss 差异。
+- [completed] **12-15 23:05 复核 Round 25c 外部分析（n200 值域混杂属实）+ 实现 Bug3 env 开关 + wt_flat 泛化 + 重建** —
+  · 复核数字属实：old100（000–099 百位恒 0）14/100 NLL 3.679（0.093/1.756/1.830）、错 86/86 落回 old；
+    new100（106–999）8/100 NLL 4.953（1.526/1.650/1.777）、百位命中 43/100、错向 OOV 55 → n=200 混入「值域翻倍」，非纯容量对照（结论 22 已改写）。
+  · Bug3 env 开关 `GGML_OPT_REVERT_RESET_T=1`（ggml-opt.cpp）：新增 `rv_bc_off`；回滚后 `rv_bc_off = iter−1`，
+    AdamW 的 β1h/β2h 改用 `bc_iter = iter − rv_bc_off`（下一步 effective iter=1）；不动全局 `opt_ctx->iter`；
+    顺手把 `rv_ema = rv_best` 挪到 fprintf 后（打印真实 pre-revert ema）。默认关 → 逐位不变。
+  · Bug4→泛化 `LLAMA_TRAIN_TOKEN_WT_FLAT=<raw f32 tokens.size()>`（llama-context.cpp）：按绝对位置给 label 权重（与 100×16 表并存）。
+    生成 `wt_flat_prog100_al.bin`（9888 项，2450 个 0 = 24.8%，遮 '的' padding）。
+  · 重建 build-vk/build-cpu（23:07）→ 回归：`regfix3_1ep`=**1.86282**、全 1 flat `regflat_1ep`=**1.86282**。
+  · 备份 `recover/state-1215-before-bug3-wtflat/`；脚本 `_patch_bug3_wtflat.py`（add）、`make_wt_flat_prog.py`。
 - [completed] **12-15 下午复核 Gemini 的「gdn-backward 完整修复」→ 不能整包覆盖，已摘 4 处小修（源，未重建）** —
   详见 `docs/REVIEW-GEMINI-OPERATOR-FIXES-2026-12-15.md`。
   · Gemini 基于旧快照（`recover/state-1214-before-bugfix` 01:15 + `recover/guard` 11-21）；整包覆盖会：

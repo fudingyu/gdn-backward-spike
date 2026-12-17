@@ -1,0 +1,211 @@
+== round26b supervisor start Wed Dec 16 01:14:18     2026 ==
+n200uniq_384ep finished at 06:31:26; stopping round26 before its prog step
+round26 pids: 16984
+14988
+22300
+33660
+38464
+== rebuilding build-vk with the wt_flat fix ==
+   rebuild rc=0 (06:32:39)
+== n200uniq_384ep eval ==
+-- bash night1210/eval_adapter.sh out_al_n200uniq_384ep.gguf night1210/digit16_uniq200.txt n200uniq_384ep 200 --ctx (06:32:39)
+  25/200  13s
+  50/200  25s
+  75/200  43s
+  100/200  55s
+  125/200  68s
+  150/200  80s
+  175/200  93s
+  200/200  105s
+== n200uniq_384ep [single record] n=200 ==
+  exact-match          153 / 200  (76.5%)
+  constant baseline      1 / 200  (modal output '076' x3)
+  answer NLL           1.166 nats/record   per-token 0.18 0.46 0.53   terminator 0.002   (forced ok 200/200)
+  stop types           {'eos': 200}
+== n200uniq_384ep [one record before it] n=200 ==
+  answer NLL           0.703 nats/record   per-token 0.14 0.27 0.29   terminator 0.003   (forced ok 200/200)
+  105s
+   rc=0 (06:34:33)
+== prog100_al_192ep_mask (masked + GGML_OPT_REVERT_RESET_T=1) ==
+-- env GUARDS=1 TOKCE=0 RECLEN=96 CTX_PAD=64 LLAMA_TRAIN_TOKEN_WT_FLAT=night1210/wt_flat_prog100_al.bin GGML_OPT_REVERT_RESET_T=1 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/prog100_al.txt 192 2e-5 prog100_al_192ep_mask 192 (06:34:33)
+run prog100_al_192ep_mask: corpus=night1210/prog100_al.txt tokens=9888 ctx=192 steps/epoch=100 epochs=192 lr=2e-5 rank=8 guards=1 targets=default mask=0 extra=-lr-min 2e-6 -decay-epochs 16
+run prog100_al_192ep_mask: rc=0
+  epoch-end loss: 0.87983 -> 0.37793 -> 0.36628 -> 0.35998 -> 0.35759 -> 0.35060 -> 0.30876 -> 0.28845 -> 0.30106 -> 0.29236 -> 0.29121 -> 0.28156 -> 0.27064 -> 0.27236 -> 0.25944 -> 0.26546 -> 0.25475 -> 0.25936 -> 0.26258 -> 0.25655 -> 0.24660 -> 0.25052 -> 0.24933 -> 0.24410 -> 0.24505 -> 0.24356 -> 0.24638 -> 0.24162 -> 0.24026 -> 0.23948 -> 0.23968 -> 0.23874 -> 0.23875 -> 0.23819 -> 0.23940 -> 0.24068 -> 0.23815 -> 0.23663 -> 0.23652 -> 0.23686 -> 0.23702 -> 0.23668 -> 0.23787 -> 0.23675 -> 0.23621 -> 0.23717 -> 0.24114 -> 0.23737 -> 0.24905 -> 0.24264 -> 0.23601 -> 0.23660 -> 0.24320 -> 0.23602 -> 0.23626 -> 0.23671 -> 0.23650 -> 0.23817 -> 0.23898 -> 0.23837 -> 0.23715 -> 0.23800 -> 0.23773 -> 0.23962 -> 0.23948 -> 0.23883 -> 0.23931 -> 0.23879 -> 0.23782 -> 0.24000 -> 0.23944 -> 0.23921 -> 0.23925 -> 0.23960 -> 0.24077 -> 0.23882 -> 0.23876 -> 0.23870 -> 0.24071 -> 0.23792 -> 0.23899 -> 0.23826 -> 0.23942 -> 0.23843 -> 0.23923 -> 0.23850 -> 0.24042 -> 0.24006 -> 0.23987 -> 0.24090 -> 0.24135 -> 0.24217 -> 0.24063 -> 0.24005 -> 0.24118 -> 0.24119 -> 0.23970 -> 0.23891 -> 0.23986 -> 0.23979 -> 0.24202 -> 0.24338 -> 0.23982 -> 0.23919 -> 0.23925 -> 0.24007 -> 0.24096 -> 0.24076 -> 0.23933 -> 0.24098 -> 0.24138 -> 0.23939 -> 0.23933 -> 0.23966 -> 0.23924 -> 0.24031 -> 0.23909 -> 0.23965 -> 0.24145 -> 0.24045 -> 0.24019 -> 0.24099 -> 0.24003 -> 0.24008 -> 0.23957 -> 0.24029 -> 0.24084 -> 0.24132 -> 0.24268 -> 0.24298 -> 0.24177 -> 0.24058 -> 0.24291 -> 0.24147 -> 0.24083 -> 0.24266 -> 0.24136 -> 0.24344 -> 0.24232 -> 0.24276 -> 0.24526 -> 0.24257 -> 0.24281 -> 0.24234 -> 0.24191 -> 0.24210 -> 0.24150 -> 0.24207 -> 0.24148 -> 0.24204 -> 0.24157 -> 0.24114 -> 0.24135 -> 0.24123 -> 0.24102 -> 0.24133 -> 0.24134 -> 0.24152 -> 0.24108 -> 0.24156 -> 0.24083 -> 0.24116 -> 0.24115 -> 0.24146 -> 0.24096 -> 0.24062 -> 0.24058 -> 0.24067 -> 0.24063 -> 0.24057 -> 0.24058 -> 0.24068 -> 0.24038 -> 0.24070 -> 0.24065 -> 0.24054 -> 0.24025 -> 0.24022 -> 0.24011 -> 0.24004 -> 0.24020 -> 0.24006 -> 0.24015 -> 0.24000 -> 0.24032 -> 0.24039 -> 0.23997 -> 0.24001 -> 0.23976 -> 0.23981 -> 0.23977 -> 0.23973
+      2 train: [█████▊  ] data=0000072/0000100 loss=0.23647±0.00455 acc=nan±nan% t=00:01:03 ETA=00:00:24 
+      2 train: [██████▋ ] data=0000083/0000100 loss=0.23678±0.00437 acc=nan±nan% t=00:01:12 ETA=00:00:14 
+      2 train: [███████▌] data=0000095/0000100 loss=0.23845±0.00394 acc=nan±nan% t=00:01:23 ETA=00:00:04 
+      2 train: [███████▌] data=0000094/0000100 loss=0.23929±0.00401 acc=nan±nan% t=00:01:22 ETA=00:00:05 
+      2 train: [███████▉] data=0000099/0000100 loss=0.24071±0.00398 acc=nan±nan% t=00:01:31 ETA=00:00:00 
+      2 train: [        ] data=0000001/0000100 loss=0.18780±nan acc=nan±nan% t=00:00:00 ETA=00:01:30 
+      1 train: [▏       ] data=0000003/0000100 loss=1.36692±0.03465 acc=nan±nan% t=00:00:03 ETA=00:02:02 
+      1 train: [▏       ] data=0000003/0000100 loss=0.45464±0.00735 acc=nan±nan% t=00:00:02 ETA=00:01:23 
+   rc=0 (11:22:27)
+  wt_flat load line (must say 9888 entries):
+-- bash night1210/eval_adapter.sh out_al_prog100_al_192ep_mask.gguf night1210/prog100_al.txt prog100_al_192ep_mask 100 --ctx (11:22:42)
+  25/100  107s
+  50/100  197s
+  75/100  292s
+  100/100  382s
+== prog100_al_192ep_mask [single record] n=100 ==
+  exact-match           48 / 100  (48.0%)
+  constant baseline      6 / 100  (modal output '{"value": 3}' x12)
+  answer NLL           181.476 nats/record   per-token 8.69 19.39 19.60 37.05 22.07 26.89 15.04 8.71 15.02 0.71 7.80 0.49 0.01 0.01   terminator 18.584   (forced ok 100/100)
+  stop types           {'eos': 100}
+== prog100_al_192ep_mask [one record before it] n=100 ==
+  answer NLL           150.305 nats/record   per-token 8.60 11.32 15.88 25.66 18.20 20.44 11.54 12.87 16.98 0.59 7.71 0.51 0.01 0.00   terminator 19.101   (forced ok 100/100)
+  382s
+   rc=0 (11:29:09)
+== round26b end Wed Dec 16 11:29:09     2026 ==
+ding CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid.cpp.obj
+[32/95] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-iswa.cpp.obj
+[33/95] Building CXX object src/CMakeFiles/llama.dir/llama-graph.cpp.obj
+[34/95] Building CXX object src/CMakeFiles/llama.dir/llama-moe-cache.cpp.obj
+[35/95] Building CXX object src/CMakeFiles/llama.dir/llama-memory-recurrent.cpp.obj
+[36/95] Building CXX object src/CMakeFiles/llama.dir/llama-grammar.cpp.obj
+[37/95] Building CXX object src/CMakeFiles/llama.dir/llama-model-saver.cpp.obj
+[38/95] Building CXX object src/CMakeFiles/llama.dir/llama-memory-hybrid-idx.cpp.obj
+[39/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/parsers.cpp.obj
+[40/95] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache-dsv4.cpp.obj
+[41/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/cohere2moe.cpp.obj
+[42/95] Building CXX object src/CMakeFiles/llama.dir/llama-kv-cache.cpp.obj
+[43/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/functionary-v3-2.cpp.obj
+[44/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gigachat-v3.cpp.obj
+[45/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gemma4.cpp.obj
+[46/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/gpt-oss.cpp.obj
+[47/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/deepseek.cpp.obj
+[48/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/k2-horizon.cpp.obj
+[49/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/harmony-xml.cpp.obj
+[50/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k3.cpp.obj
+[51/95] Building CXX object src/CMakeFiles/llama.dir/llama-quant.cpp.obj
+[52/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/kimi-k2.cpp.obj
+[53/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/lfm2.cpp.obj
+[54/95] Building CXX object src/CMakeFiles/llama.dir/llama-model-loader.cpp.obj
+[55/95] Building CXX object src/CMakeFiles/llama.dir/llama-vocab.cpp.obj
+[56/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ling3.cpp.obj
+[57/95] Building CXX object src/CMakeFiles/llama.dir/llama-sampler.cpp.obj
+[58/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/llm-jp-harmony.cpp.obj
+[59/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minicpm5.cpp.obj
+[60/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/ministral3.cpp.obj
+[61/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-glimmer.cpp.obj
+[62/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/minimax-m3.cpp.obj
+[63/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/translate-gemma.cpp.obj
+[64/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/muse-spark.cpp.obj
+[65/95] Building CXX object common/CMakeFiles/llama-common.dir/parsers/qwen3-coder.cpp.obj
+[66/95] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-helpers.cpp.obj
+[67/95] Building CXX object common/CMakeFiles/llama-common.dir/chat-auto-parser-generator.cpp.obj
+[68/95] Building CXX object common/CMakeFiles/llama-common.dir/llguidance.cpp.obj
+[69/95] Building CXX object common/CMakeFiles/llama-common.dir/imatrix-loader.cpp.obj
+[70/95] Building CXX object src/CMakeFiles/llama.dir/llama-model.cpp.obj
+[71/95] Linking CXX static library src\libllama.a
+[72/95] Building CXX object common/CMakeFiles/llama-common.dir/console.cpp.obj
+[73/95] Building CXX object common/CMakeFiles/llama-common.dir/log.cpp.obj
+[74/95] Building CXX object common/CMakeFiles/llama-common.dir/chat-peg-parser.cpp.obj
+[75/95] Building CXX object common/CMakeFiles/llama-common.dir/ngram-cache.cpp.obj
+[76/95] Building CXX object common/CMakeFiles/llama-common.dir/debug.cpp.obj
+[77/95] Building CXX object common/CMakeFiles/llama-common.dir/ngram-map.cpp.obj
+[78/95] Building CXX object common/CMakeFiles/llama-common.dir/json-schema.cpp.obj
+[79/95] Building CXX object common/CMakeFiles/llama-common.dir/reasoning-budget.cpp.obj
+[80/95] Building CXX object common/CMakeFiles/llama-common.dir/chat-diff-analyzer.cpp.obj
+[81/95] Building CXX object common/CMakeFiles/llama-common.dir/fit.cpp.obj
+[82/95] Building CXX object examples/training/CMakeFiles/llama-finetune.dir/finetune.cpp.obj
+[83/95] Building CXX object common/CMakeFiles/llama-common.dir/chat.cpp.obj
+[84/95] Building CXX object common/CMakeFiles/llama-common.dir/hf-cache.cpp.obj
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/hf-cache.cpp: In function 'std::string hf_cache::get_repo_commit(const std::string&, const std::string&)':
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/hf-cache.cpp:245:50: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+  245 |             const fs::path candidate = fs::u8path(_name);
+      |                                        ~~~~~~~~~~^~~~~~~
+In file included from C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/filesystem:55,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.h:20,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/hf-cache.cpp:4:
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/hf-cache.cpp: In function 'hf_cache::hf_files hf_cache::get_repo_files(const std::string&, const std::string&)':
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/hf-cache.cpp:320:48: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+  320 |             const fs::path subpath = fs::u8path(file.path);
+      |                                      ~~~~~~~~~~^~~~~~~~~~~
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/hf-cache.cpp: In function 'std::string hf_cache::finalize_file(const hf_file&, const std::function<bool()>&)':
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/hf-cache.cpp:453:37: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+  453 |     fs::path local_path = fs::u8path(file.local_path);
+      |                           ~~~~~~~~~~^~~~~~~~~~~~~~~~~
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/hf-cache.cpp:454:37: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+  454 |     fs::path final_path = fs::u8path(file.final_path);
+      |                           ~~~~~~~~~~^~~~~~~~~~~~~~~~~
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+[85/95] Building CXX object common/CMakeFiles/llama-common.dir/sampling.cpp.obj
+[86/95] Building CXX object common/CMakeFiles/llama-common.dir/json-schema-to-grammar.cpp.obj
+[87/95] Building CXX object common/CMakeFiles/llama-common.dir/common.cpp.obj
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.cpp: In function 'std::filesystem::__cxx11::path fs_get_cache_file(const std::string&)':
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.cpp:1056:53: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+ 1056 |     return cache_directory / std::filesystem::u8path(filename);
+      |                              ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+In file included from C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/filesystem:55,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.h:20,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.cpp:6:
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+[88/95] Building CXX object common/CMakeFiles/llama-common.dir/peg-parser.cpp.obj
+[89/95] Building CXX object common/CMakeFiles/llama-common.dir/speculative.cpp.obj
+[90/95] Building CXX object common/CMakeFiles/llama-common.dir/preset.cpp.obj
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/preset.cpp: In member function 'common_presets common_preset_context::load_from_models_dir(const std::string&) const':
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/preset.cpp:388:62: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+  388 |     const std::filesystem::path dir = std::filesystem::u8path(models_dir);
+      |                                       ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/filesystem:55,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.h:20,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/arg.h:3,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/preset.cpp:1:
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+[91/95] Building CXX object common/CMakeFiles/llama-common.dir/download.cpp.obj
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp: In function 'void write_etag(const std::string&, const std::string&)':
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp:48:44: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+   48 |     fs_write_atomic(std::filesystem::u8path(etag_path), etag);
+      |                     ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+In file included from C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/filesystem:55,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/common.h:20,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/arg.h:3,
+                 from C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp:1:
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp: In lambda function:
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp:296:63: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+  296 |         return std::filesystem::exists(std::filesystem::u8path(path)) ||
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp:297:85: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+  297 |                (!alt_path.empty() && std::filesystem::exists(std::filesystem::u8path(alt_path)));
+      |                                                              ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp: In function 'int common_download_file_single(const std::string&, const std::string&, const common_download_opts&, bool, const std::string&, const std::string&)':
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp:514:57: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+  514 |     if (!std::filesystem::exists(std::filesystem::u8path(path))) {
+      |                                  ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp: In function 'bool common_download_remove_sidecars(const std::string&, const common_download_opts&)':
+C:/MyData/Development/QoderTest/lsa_stage2_gpu/llama.cpp/common/download.cpp:1215:59: warning: 'std::filesystem::__cxx11::path std::filesystem::__cxx11::u8path(const _Source&) [with _Source = std::__cxx11::basic_string<char>; _Require = path; _CharT = char]' is deprecated: use 'path((const char8_t*)&*source)' instead [-Wdeprecated-declarations]
+ 1215 |             to_remove.emplace_back(std::filesystem::u8path(f.local_path));
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~
+C:/winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3/mingw64/include/c++/16.2.0/bits/fs_path.h:847:5: note: declared here
+  847 |     u8path(const _Source& __source)
+      |     ^~~~~~
+[92/95] Building CXX object common/CMakeFiles/llama-common.dir/arg.cpp.obj
+[93/95] Linking CXX static library common\libllama-common.a
+[94/95] Linking CXX executable bin\llama-finetune.exe

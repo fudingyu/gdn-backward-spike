@@ -1,0 +1,23 @@
+== round29 start Thu Dec 17 11:58:59     2026 ==
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=192 CTX_PAD=128 GGML_OPT_REVERT_RESET_T=1 EXTRA=-lr-min 2e-6 -decay-epochs 16 bash night1210/run_aligned.sh night1210/grid100_al.txt 48 2e-5 grid100_al_48ep_mask_prompt 384 (11:58:59)
+run grid100_al_48ep_mask_prompt: corpus=night1210/grid100_al.txt tokens=19776 ctx=384 steps/epoch=100 epochs=48 lr=2e-5 rank=8 guards=1 targets=default mask=1 extra=-lr-min 2e-6 -decay-epochs 16
+run grid100_al_48ep_mask_prompt: rc=0
+  epoch-end loss: 0.15980 -> 0.09991 -> 0.10350 -> 0.10330 -> 0.10815 -> 0.08059 -> 0.08629 -> 0.07716 -> 0.07468 -> 0.07107 -> 0.06542 -> 0.06538 -> 0.06412 -> 0.06557 -> 0.06507 -> 0.05979 -> 0.06168 -> 0.06032 -> 0.05965 -> 0.05950 -> 0.06001 -> 0.06098 -> 0.05963 -> 0.05972 -> 0.05960 -> 0.06090 -> 0.05995 -> 0.05995 -> 0.06190 -> 0.06061 -> 0.06106 -> 0.05986 -> 0.06081 -> 0.06065 -> 0.06143 -> 0.06023 -> 0.06027 -> 0.06088 -> 0.06125 -> 0.06131 -> 0.06056 -> 0.06195 -> 0.06106 -> 0.06083 -> 0.06212 -> 0.06111 -> 0.06196 -> 0.06155
+  B_RENORM  65206
+  A_RENORM  2
+  DW_RENORM 2841
+  REVERT    43
+   rc=0 (14:42:30)
+-- env NPRED=128 bash night1210/eval_adapter.sh out_al_grid100_al_48ep_mask_prompt.gguf night1210/grid100_al.txt grid100_al_48ep_mask_prompt 100 (14:42:30)
+  25/100  91s
+  50/100  165s
+  75/100  245s
+  100/100  323s
+== grid100_al_48ep_mask_prompt [single record] n=100 ==
+  exact-match            2 / 100  (2.0%)
+  constant baseline      0 / 100  (modal output 'DDDDRRRU ; (0,0) (1,0) (2,0) (3,0) (4,0)' x12)
+  answer NLL           12.280 nats/record   per-token 1.00 1.27 1.87 1.62 0.71 0.26 0.05 0.06 0.03 0.04 0.16 0.18 0.16 0.08 0.02 0.15 0.17 0.16 0.09 0.02 0.15 0.14 0.16 0.09 0.03 0.11 0.19 0.17 0.09 0.03 0.17 0.13 0.16 0.09 0.04 0.20 0.17 0.24 0.11 0.04 0.05 0.27 0.22 0.11 0.05 0.03 0.19 0.31 0.17 0.07 0.07 0.03 0.46 0.18 0.08 0.07 0.01 0.34 0.26 0.13 0.12 0.02 0.03 0.51 0.11 0.13 0.01 0.08 0.56 0.06 0.21 0.06 0.00   terminator 0.051   (forced ok 100/100)
+  stop types           {'limit': 10, 'eos': 90}
+  323s
+   rc=0 (14:48:00)
+== round29 end Thu Dec 17 14:48:00     2026 ==

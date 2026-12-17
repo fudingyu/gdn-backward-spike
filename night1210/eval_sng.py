@@ -89,13 +89,16 @@ def forced_canonical(url, prompt, answer):
 
 
 def forced(url, prompt, answer):
-    """Teacher-forced NLL on the canonical token path (one token per answer character).
+    """Teacher-forced NLL over the tokenization the model itself picks for the answer.
 
-    Fast path: force the whole answer with one grammar and read the sampled tokens. That is the
-    canonical path only while the sampler takes one-character tokens; whenever the model prefers
-    a merged token ("06", "060") the per-token logprobs are not per-digit quantities and the
-    following steps are conditioned on a different tokenization - seen on the n=2 adapter with
-    context (0.62 / 1.46). Such records fall back to per-character forcing."""
+    Fast path: force the whole answer with one grammar (one request) and read the sampled
+    tokens + their logprobs.  This works for ANY answer text now: accept the token sequence
+    whenever its concatenated text equals the answer (merged tokens such as `{"value": 4}` ->
+    `{"`, `value`, `": `, `4`, `}` are fine).  Only when even that fails (no terminator seen,
+    text mismatch) do we fall back to per-character forcing.
+
+    NOTE: the per-token list length is the number of tokens of this record's answer (not a
+    fixed number of digits); summarize()'s per-position averages are over token index."""
     r = post(url + '/completion', {
         'prompt': prompt, 'n_predict': len(answer) + 8,
         'temperature': 0.0, 'top_k': 1, 'top_p': 1.0, 'min_p': 0.0, 'repeat_penalty': 1.0,
@@ -109,7 +112,7 @@ def forced(url, prompt, answer):
     else:
         term = None
     texts = [p.get('token') or '' for p in toks]
-    if term is not None and texts == list(answer):
+    if term is not None and ''.join(texts) == answer:
         return [-p['logprob'] for p in toks], term
     return forced_canonical(url, prompt, answer)
 
@@ -166,15 +169,37 @@ def main():
     ap.add_argument('--think', action='store_true',
                     help="use the template's thinking-disabled assistant prefix instead of the "
                          'corpus format (a base-model probe: is the clean-start penalty the '
-                         'missing empty <think> block?)')
+                         'missing empty thinking block?)')
     ap.add_argument('--workers', type=int, default=int(os.environ.get('SRV_NP', '1')),
                     help='parallel requests (must not exceed the server slot count)')
+    ap.add_argument('--max-fail', type=int, default=8,
+                    help='abort with exit code 2 after this many consecutive failed records '
+                         '(server died); eval_adapter.sh restarts the server and resumes')
+    ap.add_argument('--resume', action='store_true',
+                    help='reuse completed rows from an existing --out file')
     args = ap.parse_args()
     sys.path.insert(0, __file__.rsplit('\\', 1)[0].rsplit('/', 1)[0])
     from corpus_model import read_corpus
 
     recs = read_corpus(args.corpus)[:args.n]
     t0 = time.time()
+
+    done, done_c = {}, {}
+    if args.resume and args.out and os.path.exists(args.out):
+        try:
+            old = json.load(open(args.out, encoding='utf-8'))
+            if not old.get('partial'):
+                print('resume: %s is already complete' % args.out)
+                return
+            for r in old.get('rows') or []:
+                if (r is not None and r.get('ans') is not None
+                        and not str(r.get('stop', '')).startswith('error:')):
+                    done[r['i']] = r
+            for r in old.get('rows_ctx') or []:
+                if r is not None and r.get('ans') is not None:
+                    done_c[r['i']] = r
+        except (ValueError, KeyError, OSError) as e:
+            print('resume: ignoring unreadable %s (%s)' % (args.out, e))
 
     def one(i):
         """both passes for record i; independent requests, safe to run on a thread pool."""
@@ -183,7 +208,7 @@ def main():
         try:
             gen, stop = greedy(args.url, prompt, args.n_predict)
             f = forced(args.url, prompt, a)
-        except (urllib.error.URLError, TimeoutError, OSError) as e:
+        except Exception as e:
             gen, stop, f = '', 'error:%s' % type(e).__name__, None
         row = dict(i=i, gold=a, gen=gen, stop=stop, ans=f[0] if f else None, term=f[1] if f else 0.0)
         row_c = None
@@ -193,28 +218,62 @@ def main():
                         USER_PREFIX + p + (ASSISTANT_PREFIX_NOTHINK if args.think else ASSISTANT_PREFIX))
             try:
                 fc = forced(args.url, prompt_c, a)
-            except (urllib.error.URLError, TimeoutError, OSError):
+            except Exception:
                 fc = None
             row_c = dict(i=i, gold=a, gen=None, stop='n/a', ans=fc[0] if fc else None,
                          term=fc[1] if fc else 0.0)
         return row, row_c
 
-    rows, rows_c = [], []
-    # one request at a time when workers == 1 (the original, serialised protocol)
-    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
-        for k, (row, row_c) in enumerate(ex.map(one, range(len(recs)))):
-            rows.append(row)
+    pending = [i for i in range(len(recs)) if i not in done or (args.ctx and i not in done_c)]
+    rows = [done.get(i) for i in range(len(recs))]
+    rows_c = [done_c.get(i) for i in range(len(recs))] if args.ctx else []
+    if not pending:
+        print('  all %d records already done' % len(recs))
+
+    n_fail = 0
+    aborted = False
+    ex = concurrent.futures.ThreadPoolExecutor(max_workers=max(1, args.workers))
+    futs = [ex.submit(one, i) for i in pending]
+    try:
+        for k, fut in enumerate(concurrent.futures.as_completed(futs)):
+            try:
+                row, row_c = fut.result()
+            except Exception as e:
+                print('  worker raised: %r' % (e,))
+                n_fail += 1
+                if n_fail >= args.max_fail:
+                    aborted = True
+                    break
+                continue
+            i = row['i']
+            rows[i] = row
             if args.ctx:
-                rows_c.append(row_c)
+                rows_c[i] = row_c
+            bad = str(row.get('stop', '')).startswith('error:') or row.get('ans') is None
+            n_fail = n_fail + 1 if bad else 0
             if (k + 1) % 25 == 0:
-                print('  %d/%d  %.0fs' % (k + 1, len(recs), time.time() - t0), flush=True)
-    res = [summarize(args.tag or args.corpus, recs, rows, 'single record')]
-    if args.ctx:
-        res.append(summarize(args.tag or args.corpus, recs, rows_c, 'one record before it'))
+                print('  %d/%d  %.0fs' % (k + 1, len(pending), time.time() - t0), flush=True)
+            if n_fail >= args.max_fail:
+                print('  aborted: %d consecutive failures (server gone?)' % n_fail, flush=True)
+                aborted = True
+                break
+    finally:
+        ex.shutdown(wait=False, cancel_futures=True)
+
+    have_rows = [r for r in rows if r is not None]
+    res = []
+    if have_rows:
+        res = [summarize(args.tag or args.corpus, recs, have_rows, 'single record')]
+        if args.ctx:
+            have_c = [r for r in rows_c if r is not None]
+            res.append(summarize(args.tag or args.corpus, recs, have_c, 'one record before it'))
     if args.out:
         with open(args.out, 'w', encoding='utf-8') as fo:
-            json.dump(dict(summary=res, rows=rows), fo, ensure_ascii=False, indent=1)
+            json.dump(dict(summary=res, rows=rows, rows_ctx=(rows_c if args.ctx else None),
+                           partial=aborted), fo, ensure_ascii=False, indent=1)
     print('  %.0fs' % (time.time() - t0))
+    if aborted:
+        sys.exit(2)
 
 
 if __name__ == '__main__':
