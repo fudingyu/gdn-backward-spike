@@ -1,11 +1,13 @@
 # 任务账本（gdn-backward-spike）
 
 > 跨压缩持久账本。规则见 `AGENTS.md` §5：todo 是当前工作区，本文件是总账；只增不删，已完成项保留结论。
-> 最近更新：2026-12-15 22:15（Round 25c 全部结束：prog100_al 4/100、n200uniq_192ep 11%、grid100_al 0/100；
-> 重建 + 1-epoch 回归 `1.86282` 通过（含 Gemini 4 处小修）。当前无实验在跑，等用户/Gemini 讨论下一步）
+> 最近更新：**2026-12-19 12:0x 归因收口完成**（Round 30–37 全部结束：本地训不动 prog1000 的根因 =
+> Vulkan `RMS_NORM_BACK` 忽略 src[1] 非连续步长，修复后 **35a 配方 未见 87/100**（真算 41/54）；守卫退役
+> 与图内 clip 均负结果，守卫保留；归因文档 `docs/ATTRIBUTION-CLOSURE-2026-12-19.md`；提交
+> 39af358 / e94ab19 / 76589d3；1-ep 回归新锚点 **1.42034**）。当前无实验在跑，GPU 空闲。
 >
-> 结果文档 `docs/SFT-ROUND-RESULTS-2026-12-13.md`（脚本生成，舍 §5 复核读数与 §6 手工复核）；
-> 给 Gemini 的更新 `FOR-GEMINI-HYDROGEN-2026-12-15.md`；最终报告 `REPORT-SFT-FINAL.md` §10
+> 结果文档 `docs/SFT-ROUND-RESULTS-2026-12-13.md`（脚本生成）；给 Gemini 的更新
+> `FOR-GEMINI-HYDROGEN-2026-12-15.md`；最终报告 `REPORT-SFT-FINAL.md` §10
 
 ## 进行中
 
