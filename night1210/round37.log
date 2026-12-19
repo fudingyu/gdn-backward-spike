@@ -1,0 +1,35 @@
+== round37 start Sat Dec 19 08:40:47     2026 HEAD=f9ce58c ==
+-- env GUARDS=0 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 TARGETS=attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_ GGML_OPT_ADAMW_BETA2=0.95 GGML_OPT_GRAD_CLIP_NORM=1.0 EXTRA=-lr-min 2e-6 -decay-epochs 2 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_tgt132_b2_ng_clip1 192 (08:40:47)
+run prog1000_sl_10ep_mask_prompt_tgt132_b2_ng_clip1: corpus=night1210/prog1000_sl_al.txt tokens=96288 ctx=192 steps/epoch=1000 epochs=10 lr=2e-5 rank=8 guards=0 targets=attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_ mask=1 extra=-lr-min 2e-6 -decay-epochs 2
+run prog1000_sl_10ep_mask_prompt_tgt132_b2_ng_clip1: rc=0
+  epoch-end loss: 0.02816 -> 0.03502 -> 0.03263 -> 0.03355 -> 0.03599 -> 0.03827 -> 0.03987 -> 0.03943 -> 0.04089 -> 0.04596
+  B_RENORM  0
+  A_RENORM  0
+  DW_RENORM 0
+  REVERT    0
+   rc=0 (11:24:44)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_b2_ng_clip1.gguf night1210/prog100_unseen_sl.txt prog1000_sl_10ep_tgt132_b2_ng_clip1_unseen_sl 100 (11:24:44)
+  25/100  23s
+  50/100  44s
+  75/100  64s
+  100/100  80s
+== prog1000_sl_10ep_tgt132_b2_ng_clip1_unseen_sl [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '{"value":  -}' x75)
+  answer NLL           5.704 nats/record   per-token 0.02 0.07 0.01 0.79 3.42 1.21 0.61 0.35   terminator 0.002   (forced ok 100/100)
+  stop types           {'eos': 100}
+  80s
+   rc=0 (11:26:13)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_b2_ng_clip1.gguf night1210/prog1000_sl_al.txt prog1000_sl_10ep_tgt132_b2_ng_clip1_train100 100 (11:26:13)
+  25/100  20s
+  50/100  38s
+  75/100  61s
+  100/100  79s
+== prog1000_sl_10ep_tgt132_b2_ng_clip1_train100 [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '{"value":  -}' x76)
+  answer NLL           5.952 nats/record   per-token 0.02 0.07 0.01 0.79 3.48 1.41 0.43 0.43   terminator 0.002   (forced ok 100/100)
+  stop types           {'eos': 100}
+  79s
+   rc=0 (11:27:37)
+== round37 end Sat Dec 19 11:27:37     2026 ==

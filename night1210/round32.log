@@ -1,0 +1,36 @@
+== round32 start Fri Dec 18 06:03:49     2026 HEAD=f9ce58c ==
+-- env GUARDS=0 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 EXTRA=-lr-min 2e-6 -decay-epochs 2 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_noguard 192 (06:03:49)
+run prog1000_sl_10ep_mask_prompt_noguard: corpus=night1210/prog1000_sl_al.txt tokens=96288 ctx=192 steps/epoch=1000 epochs=10 lr=2e-5 rank=8 guards=0 targets=default mask=1 extra=-lr-min 2e-6 -decay-epochs 2
+run prog1000_sl_10ep_mask_prompt_noguard: rc=0
+  epoch-end loss: 0.13354 -> 0.26749 -> 0.19383 -> 0.11661 -> 0.10697 -> 0.08607 -> 0.08565 -> 0.07651 -> 0.07245 -> 0.20681
+  B_RENORM  0
+  A_RENORM  0
+  DW_RENORM 0
+  REVERT    0
+   rc=0 (08:20:37)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_noguard.gguf night1210/prog100_unseen_sl.txt prog1000_sl_10ep_noguard_unseen_sl 100 (08:20:37)
+  25/100  41s
+  50/100  82s
+  75/100  124s
+  100/100  171s
+== prog1000_sl_10ep_noguard_unseen_sl [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '}}}} }}} }}}}}} }}}}}}}}}}}}}}}}' x9)
+  answer NLL           53.759 nats/record   per-token 21.52 9.51 7.45 2.32 2.14 8.10 2.47 0.57 0.21   terminator 9.972   (forced ok 100/100)
+  stop types           {'limit': 87, 'eos': 13}
+  171s
+   rc=0 (08:23:33)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_noguard.gguf night1210/prog1000_sl_al.txt prog1000_sl_10ep_noguard_train100 100 (08:23:33)
+  25/100  45s
+  50/100  87s
+  75/100  124s
+  100/100  172s
+== prog1000_sl_10ep_noguard_train100 [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '}}}} }}} }}}}}} }}}}}}}}}}}}}}}}' x11)
+  answer NLL           54.246 nats/record   per-token 21.54 9.53 7.46 2.31 2.17 8.24 2.72 0.60 0.15   terminator 10.006   (forced ok 100/100)
+  stop types           {'limit': 86, 'eos': 14}
+  172s
+   rc=0 (08:26:29)
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 B_MAX=0.10 GGML_OPT_REVERT_RESET_T=1 EXTRA=-lr-min 2e-6 -decay-epochs 2 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_bmax10 192 (08:26:29)
+run prog1000_sl_10ep_mask_prompt_bmax10: corpus=night1210/prog1000_sl_al.txt tokens=96288 ctx=192 steps/epoch=1000 epochs=10 lr=2e-5 rank=8 guards=1 targets=default mask=1 extra=-lr-min 2e-6 -decay-epochs 2

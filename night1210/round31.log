@@ -1,0 +1,83 @@
+== round31 start Thu Dec 17 23:56:47     2026 HEAD=f9ce58c ==
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 RTOL=0.5 GGML_OPT_REVERT_RESET_T=1 GGML_OPT_REVERT_ABS_TOL=0.002 EXTRA=-lr-min 2e-6 -decay-epochs 2 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_rtol05 192 (23:56:47)
+run prog1000_sl_10ep_mask_prompt_rtol05: corpus=night1210/prog1000_sl_al.txt tokens=96288 ctx=192 steps/epoch=1000 epochs=10 lr=2e-5 rank=8 guards=1 targets=default mask=1 extra=-lr-min 2e-6 -decay-epochs 2
+run prog1000_sl_10ep_mask_prompt_rtol05: rc=0
+  epoch-end loss: 0.04075 -> 0.03074 -> 0.03084 -> 0.02974 -> 0.03139 -> 0.02696 -> 0.02825 -> 0.03079 -> 0.02884 -> 0.02856
+  B_RENORM  153650
+  A_RENORM  66189
+  DW_RENORM 10917
+  REVERT    5
+   rc=0 (02:47:29)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_rtol05.gguf night1210/prog100_unseen_sl.txt prog1000_sl_10ep_rtol05_unseen_sl 100 (02:47:29)
+  25/100  20s
+  50/100  38s
+  75/100  58s
+  100/100  80s
+== prog1000_sl_10ep_rtol05_unseen_sl [single record] n=100 ==
+  exact-match           21 / 100  (21.0%)
+  constant baseline      6 / 100  (modal output '{"value": 6}' x24)
+  answer NLL           9.267 nats/record   per-token 0.03 0.00 0.00 0.32 7.93 0.92 0.20 0.04   terminator 0.006   (forced ok 100/100)
+  stop types           {'eos': 100}
+  80s
+   rc=0 (02:48:56)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_rtol05.gguf night1210/prog1000_sl_al.txt prog1000_sl_10ep_rtol05_train100 100 (02:48:56)
+  25/100  19s
+  50/100  35s
+  75/100  51s
+  100/100  70s
+== prog1000_sl_10ep_rtol05_train100 [single record] n=100 ==
+  exact-match           28 / 100  (28.0%)
+  constant baseline      5 / 100  (modal output '{"value": 2}' x21)
+  answer NLL           8.983 nats/record   per-token 0.02 0.00 0.00 0.30 7.87 0.71 0.20 0.02   terminator 0.005   (forced ok 100/100)
+  stop types           {'eos': 100}
+  70s
+   rc=0 (02:50:11)
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=128 CTX_PAD=128 RTOL=0.5 A_MAX=0.20 DW_MAX=6.4 GGML_OPT_REVERT_RESET_T=1 GGML_OPT_REVERT_ABS_TOL=0.005 EXTRA=-lr-min 2e-6 -decay-epochs 2 bash night1210/run_aligned.sh night1210/prog1000_sl_trace_al.txt 10 2e-5 prog1000_sl_trace_10ep_mask_prompt_loose 256 (02:50:11)
+run prog1000_sl_trace_10ep_mask_prompt_loose: corpus=night1210/prog1000_sl_trace_al.txt tokens=128384 ctx=256 steps/epoch=1000 epochs=10 lr=2e-5 rank=8 guards=1 targets=default mask=1 extra=-lr-min 2e-6 -decay-epochs 2
+run prog1000_sl_trace_10ep_mask_prompt_loose: rc=0
+  epoch-end loss: 0.22186 -> 0.18454 -> 0.17062 -> 0.15071 -> 0.14902 -> 0.15546 -> 0.15226 -> 0.14156 -> 0.16650 -> 0.14830
+  B_RENORM  114406
+  A_RENORM  0
+  DW_RENORM 0
+  REVERT    8
+   rc=0 (05:55:44)
+-- env NPRED=64 bash night1210/eval_adapter.sh out_al_prog1000_sl_trace_10ep_mask_prompt_loose.gguf night1210/prog100_unseen_sl_trace.txt prog1000_sl_trace_10ep_loose_unseen_sl 100 (05:55:44)
+  25/100  49s
+  50/100  95s
+  75/100  149s
+  100/100  200s
+== prog1000_sl_trace_10ep_loose_unseen_sl [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '[-1,1,1] [1,1,1] [1,1,1] ; {"value": 1}' x4)
+  answer NLL           100.267 nats/record   per-token 0.37 2.00 0.36 9.93 1.71 5.42 3.36 3.02 2.88 5.51 3.14 4.34 4.72 5.58 3.08 2.87 2.86 3.93 4.53 4.17 1.97 4.83 3.42 3.24 3.56 1.97 2.24 4.00 3.72 3.66 2.97 3.34 3.55 1.36 1.21 2.05 0.18 0.21 2.32 5.99 0.41 4.21 9.29 8.36 0.60 0.12   terminator 0.001   (forced ok 100/100)
+  stop types           {'eos': 97, 'limit': 3}
+  200s
+   rc=0 (05:59:10)
+-- env NPRED=64 bash night1210/eval_adapter.sh out_al_prog1000_sl_trace_10ep_mask_prompt_loose.gguf night1210/prog1000_sl_trace_al.txt prog1000_sl_trace_10ep_loose_train100 100 (05:59:10)
+  25/100  50s
+  50/100  99s
+  75/100  147s
+  100/100  197s
+== prog1000_sl_trace_10ep_loose_train100 [single record] n=100 ==
+  exact-match            0 / 100  (0.0%)
+  constant baseline      0 / 100  (modal output '[7,7,7] [7,7,7] [7,7,7] ; {"value": 7}' x2)
+  answer NLL           103.414 nats/record   per-token 0.35 1.50 0.34 11.34 1.73 4.63 5.88 2.28 3.02 3.57 3.84 3.61 4.74 6.11 3.05 3.27 3.32 3.95 3.22 2.59 3.30 5.05 4.11 3.95 2.82 2.04 2.05 2.90 2.50 2.63 5.63 3.07 4.40 2.87 1.29 1.08 1.29 5.80 0.79 0.13 8.74 4.56 0.25 8.38 11.06 1.15 0.26   terminator 0.001   (forced ok 100/100)
+  stop types           {'eos': 99, 'limit': 1}
+  197s
+   rc=0 (06:02:32)
+-- score_prog_trace (06:02:32)
+== trace score: night1210/sng_prog1000_sl_trace_10ep_loose_unseen_sl.json (n=100) ==
+  full_trace_exact        0 / 100  (0.0%)
+  final_value_exact      17 / 100  (17.0%)
+  trace_only_exact        0 / 100  (0.0%)
+  constant_baseline       6 / 100  (modal '{"value": 6}' x14)
+  breakdown             both=0  trace_bad_val_ok=17  trace_ok_val_bad=0  parse_fail=3
+   rc=0
+== trace score: night1210/sng_prog1000_sl_trace_10ep_loose_train100.json (n=100) ==
+  full_trace_exact        0 / 100  (0.0%)
+  final_value_exact      19 / 100  (19.0%)
+  trace_only_exact        0 / 100  (0.0%)
+  constant_baseline       5 / 100  (modal '{"value": 2}' x19)
+  breakdown             both=0  trace_bad_val_ok=19  trace_ok_val_bad=0  parse_fail=1
+   rc=0
+== round31 end Fri Dec 18 06:02:32     2026 ==

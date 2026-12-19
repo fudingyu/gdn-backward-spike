@@ -1,0 +1,26 @@
+== round35 start Fri Dec 18 17:35:01     2026 HEAD=f9ce58c ==
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 TARGETS=attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_ GGML_OPT_ADAMW_BETA2=0.95 GGML_OPT_REVERT_RESET_T=1 GGML_OPT_REVERT_ABS_TOL=0.002 EXTRA=-lr-min 2e-6 -decay-epochs 2 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_tgt132_b2 192 (17:35:01)
+GPU busy - another llama process is running (count=1)
+   rc=3 (17:35:35)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_b2.gguf night1210/prog100_unseen_sl.txt prog1000_sl_10ep_tgt132_b2_unseen_sl 100 (17:35:35)
+GPU busy - another llama process is running (count=1)
+   rc=3 (17:36:08)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_b2.gguf night1210/prog1000_sl_al.txt prog1000_sl_10ep_tgt132_b2_train100 100 (17:36:08)
+srv_start: adapter 'out_al_prog1000_sl_10ep_mask_prompt_tgt132_b2.gguf' does not exist
+server did not come up:
+tail: cannot open 'night1210/srv_prog1000_sl_10ep_tgt132_b2_train100.log' for reading: No such file or directory
+   rc=5 (17:36:32)
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 TARGETS=attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_ -wd 0.01 GGML_OPT_REVERT_RESET_T=1 GGML_OPT_REVERT_ABS_TOL=0.002 EXTRA=-lr-min 2e-6 -decay-epochs 2 -wd 0.01 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_tgt132_wd 192 (17:36:32)
+env: ‘-wd’: No such file or directory
+   rc=127 (17:36:32)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf night1210/prog100_unseen_sl.txt prog1000_sl_10ep_tgt132_wd_unseen_sl 100 (17:36:32)
+srv_start: adapter 'out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf' does not exist
+server did not come up:
+tail: cannot open 'night1210/srv_prog1000_sl_10ep_tgt132_wd_unseen_sl.log' for reading: No such file or directory
+   rc=5 (17:36:33)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf night1210/prog1000_sl_al.txt prog1000_sl_10ep_tgt132_wd_train100 100 (17:36:33)
+srv_start: adapter 'out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf' does not exist
+server did not come up:
+tail: cannot open 'night1210/srv_prog1000_sl_10ep_tgt132_wd_train100.log' for reading: No such file or directory
+   rc=5 (17:36:35)
+== round35 end Fri Dec 18 17:36:35     2026 ==

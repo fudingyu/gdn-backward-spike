@@ -1,0 +1,278 @@
+[
+ {
+  "arm": "S1-attn-ans",
+  "seed": 20261113,
+  "arch": "attn",
+  "lr": 0.0003,
+  "epochs": 50,
+  "params_total": 10931328,
+  "train100": {
+   "n": 100,
+   "exact": 26,
+   "copy_n": 53,
+   "copy_ok": 15,
+   "real_n": 47,
+   "real_ok": 11,
+   "out_is_init": 17
+  },
+  "unseen": {
+   "n": 100,
+   "exact": 3,
+   "copy_n": 46,
+   "copy_ok": 2,
+   "real_n": 54,
+   "real_ok": 1,
+   "out_is_init": 6
+  },
+  "unseen_samples": [
+   "{\"value\": -3}",
+   "{\"value\": 6}",
+   "{\"value\": 8}"
+  ],
+  "seconds": 80.19743800163269
+ },
+ {
+  "arm": "S1-attn-trace",
+  "seed": 20261113,
+  "arch": "attn",
+  "lr": 0.0003,
+  "epochs": 50,
+  "params_total": 10931328,
+  "train100": {
+   "n": 100,
+   "exact": 0,
+   "copy_n": 53,
+   "copy_ok": 22,
+   "real_n": 47,
+   "real_ok": 5,
+   "out_is_init": 38,
+   "full": 0,
+   "final": 27,
+   "snap_ok": [
+    1,
+    3,
+    1,
+    0
+   ],
+   "snap_tot": [
+    100,
+    100,
+    69,
+    33
+   ]
+  },
+  "unseen": {
+   "n": 100,
+   "exact": 0,
+   "copy_n": 46,
+   "copy_ok": 18,
+   "real_n": 54,
+   "real_ok": 3,
+   "out_is_init": 40,
+   "full": 0,
+   "final": 21,
+   "snap_ok": [
+    1,
+    2,
+    3,
+    1
+   ],
+   "snap_tot": [
+    100,
+    100,
+    65,
+    29
+   ]
+  },
+  "unseen_samples": [
+   "[3,6,6,6] [3,6,6,6,6] [6,6,6] [6,6,6] ; {\"value\": 6}",
+   "[-2,0,0,0,0,0,0] [-2,0,0] [-2,0,0,0] [-2,0,0] ; {\"value\": -2}",
+   "[7,7,7] [5,7,7] [7,7,7] [7,7,7] ; {\"value\": 7}"
+  ],
+  "seconds": 250.77608513832092
+ },
+ {
+  "arm": "S1-gdn-ans",
+  "seed": 20261113,
+  "arch": "gdn",
+  "lr": 0.0003,
+  "epochs": 50,
+  "params_total": 11539656,
+  "train100": {
+   "n": 100,
+   "exact": 100,
+   "copy_n": 53,
+   "copy_ok": 53,
+   "real_n": 47,
+   "real_ok": 47,
+   "out_is_init": 53
+  },
+  "unseen": {
+   "n": 100,
+   "exact": 14,
+   "copy_n": 46,
+   "copy_ok": 11,
+   "real_n": 54,
+   "real_ok": 3,
+   "out_is_init": 27
+  },
+  "unseen_samples": [
+   "{\"value\": 3}",
+   "{\"value\": -1}",
+   "{\"value\": 8}"
+  ],
+  "seconds": 249.19235754013062
+ },
+ {
+  "arm": "S1-gdn-trace",
+  "seed": 20261113,
+  "arch": "gdn",
+  "lr": 0.0003,
+  "epochs": 50,
+  "params_total": 11539656,
+  "train100": {
+   "n": 100,
+   "exact": 43,
+   "copy_n": 53,
+   "copy_ok": 39,
+   "real_n": 47,
+   "real_ok": 24,
+   "out_is_init": 46,
+   "full": 43,
+   "final": 63,
+   "snap_ok": [
+    69,
+    52,
+    40,
+    24
+   ],
+   "snap_tot": [
+    100,
+    100,
+    69,
+    35
+   ]
+  },
+  "unseen": {
+   "n": 100,
+   "exact": 2,
+   "copy_n": 46,
+   "copy_ok": 15,
+   "real_n": 54,
+   "real_ok": 5,
+   "out_is_init": 31,
+   "full": 2,
+   "final": 20,
+   "snap_ok": [
+    26,
+    10,
+    4,
+    1
+   ],
+   "snap_tot": [
+    100,
+    100,
+    65,
+    29
+   ]
+  },
+  "unseen_samples": [
+   "[3,6] [3,5] [3,3] [3,3] ; {\"value\": 3}",
+   "[-2,0,0] [-2,0,8] ; {\"value\": -2}",
+   "[5,7,8] [5,7,8] [9,7,8] [9,7,8] ; {\"value\": 8}"
+  ],
+  "seconds": 653.9716985225677
+ },
+ {
+  "arm": "S1-gdn_neg-ans",
+  "seed": 20261113,
+  "arch": "gdn_neg",
+  "lr": 0.0003,
+  "epochs": 50,
+  "params_total": 11539656,
+  "train100": {
+   "n": 100,
+   "exact": 100,
+   "copy_n": 53,
+   "copy_ok": 53,
+   "real_n": 47,
+   "real_ok": 47,
+   "out_is_init": 53
+  },
+  "unseen": {
+   "n": 100,
+   "exact": 15,
+   "copy_n": 46,
+   "copy_ok": 12,
+   "real_n": 54,
+   "real_ok": 3,
+   "out_is_init": 30
+  },
+  "unseen_samples": [
+   "{\"value\": 3}",
+   "{\"value\": -1}",
+   "{\"value\": 7}"
+  ],
+  "seconds": 269.58001828193665
+ },
+ {
+  "arm": "S1-gdn_neg-trace",
+  "seed": 20261113,
+  "arch": "gdn_neg",
+  "lr": 0.0003,
+  "epochs": 50,
+  "params_total": 11539656,
+  "train100": {
+   "n": 100,
+   "exact": 76,
+   "copy_n": 53,
+   "copy_ok": 45,
+   "real_n": 47,
+   "real_ok": 42,
+   "out_is_init": 48,
+   "full": 76,
+   "final": 87,
+   "snap_ok": [
+    90,
+    83,
+    55,
+    28
+   ],
+   "snap_tot": [
+    100,
+    100,
+    69,
+    35
+   ]
+  },
+  "unseen": {
+   "n": 100,
+   "exact": 4,
+   "copy_n": 46,
+   "copy_ok": 16,
+   "real_n": 54,
+   "real_ok": 5,
+   "out_is_init": 33,
+   "full": 4,
+   "final": 21,
+   "snap_ok": [
+    32,
+    17,
+    5,
+    0
+   ],
+   "snap_tot": [
+    100,
+    100,
+    65,
+    29
+   ]
+  },
+  "unseen_samples": [
+   "[3,6] [3,6] [3,6] [3,3] ; {\"value\": 3}",
+   "[-2,0,0] [-2,-1,9] ; {\"value\": -1}",
+   "[5,7,8] [5,7,8] [5,7,8] [5,7,8] ; {\"value\": 8}"
+  ],
+  "seconds": 17850.298115491867
+ }
+]

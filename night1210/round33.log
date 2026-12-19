@@ -1,0 +1,35 @@
+== round33 start Fri Dec 18 08:49:04     2026 HEAD=f9ce58c ==
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 GGML_OPT_REVERT_RESET_T=1 GGML_OPT_REVERT_ABS_TOL=0.002 EXTRA=-lr-min 2e-6 -decay-epochs 10 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_decay10 192 (08:49:05)
+run prog1000_sl_10ep_mask_prompt_decay10: corpus=night1210/prog1000_sl_al.txt tokens=96288 ctx=192 steps/epoch=1000 epochs=10 lr=2e-5 rank=8 guards=1 targets=default mask=1 extra=-lr-min 2e-6 -decay-epochs 10
+run prog1000_sl_10ep_mask_prompt_decay10: rc=0
+  epoch-end loss: 0.03462 -> 0.02822 -> 0.02644 -> 0.02607 -> 0.02634 -> 0.02608 -> 0.02572 -> 0.02581 -> 0.02581 -> 0.02565
+  B_RENORM  141035
+  A_RENORM  0
+  DW_RENORM 2903
+  REVERT    114
+   rc=0 (11:23:18)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_decay10.gguf night1210/prog100_unseen_sl.txt prog1000_sl_10ep_decay10_unseen_sl 100 (11:23:18)
+  25/100  24s
+  50/100  41s
+  75/100  63s
+  100/100  83s
+== prog1000_sl_10ep_decay10_unseen_sl [single record] n=100 ==
+  exact-match           29 / 100  (29.0%)
+  constant baseline      4 / 100  (modal output '{"value": 7}' x14)
+  answer NLL           4.297 nats/record   per-token 0.00 0.02 0.00 0.38 3.41 0.46 0.15 0.00   terminator 0.000   (forced ok 100/100)
+  stop types           {'eos': 100}
+  83s
+   rc=0 (11:24:49)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_decay10.gguf night1210/prog1000_sl_al.txt prog1000_sl_10ep_decay10_train100 100 (11:24:49)
+  25/100  17s
+  50/100  31s
+  75/100  49s
+  100/100  66s
+== prog1000_sl_10ep_decay10_train100 [single record] n=100 ==
+  exact-match           26 / 100  (26.0%)
+  constant baseline      5 / 100  (modal output '{"value": 2}' x14)
+  answer NLL           4.579 nats/record   per-token 0.00 0.01 0.00 0.39 3.68 0.47 0.11 0.00   terminator 0.000   (forced ok 100/100)
+  stop types           {'eos': 100}
+  66s
+   rc=0 (11:25:59)
+== round33 end Fri Dec 18 11:25:59     2026 ==

@@ -633,3 +633,172 @@
 - winlibs 目录**没有 bash.exe**，真 bash = `C:\Program Files\Git\bin\bash.exe`
 - 按 mtime 判断源码新鲜度**不可靠**：11-23 的 `build-vk` 二进制并非当前源码构建（默认路径差 0.015%）→ 跨后端对照必须**同树重建**
 - 进度条 `acc=nan` 是**既有显示问题**，不是回归：`rank64/r32slow/memo_prod/m8/m32` 五个 run 里几乎每行都是 `acc=nan`（loss 完全正常）。判读一律用 `loss` 与外部评测，不要看进度条 acc
+
+## 待补记（2026-12-18 03:5x，待 Round 31/32 出数后并入上文 Round 条目）
+
+- **4090D `24HZXrIa` P-FFT + 消融（00:55→02:53，5 组，结果 `night1210/pfft/out/*.json`，远端备份 `/root/sj-fs/pfft_s1prog/`，机器已关机 03:4x）**
+  同一批 prog1000 纯直线 1000 题 × 10 ep，PyTorch + Qwen3.5-0.8B，无守卫：
+  `P-LORA-ans`（r16 α32 lr1e-4 bs16）：训练 100/100、未见 **97/100**（真算 51/54）
+  `P-FFT-ans`（全参 lr1e-5 bs4）：训练 100/100、未见 **97/100**（真算 51/54）
+  `P-FFT-trace`（全参 + trace）：训练 100/100、未见 **99/100**（真算 54/54，full_trace 99）
+  `A1-bs16-lr2e5-r8`：训练 100/100、未见 **94/100**（真算 48/54）
+  `A2-bs1-lr2e5-r8`（本地 30a 的孪生：同 r/lr/bs/步数，只差守卫与引擎）：训练 100/100、未见 **93/100**（真算 47/54）
+  ⇒ 本地 30a 的 29/100 **不是**模型/秩/学习率/批大小/曝光遍数造成；冻结基座不是瓶颈（全参=LoRA）；
+  嫌疑只剩本地守卫（B/A/DW 封顶、REVERT）与本地数据排布/引擎。
+  · 脚本 `night1210/pfft/pfft.py`；执行单偏差：全参组 bs=4（fp32 master OOM 后改 bf16 + 只对答案位算 logits）、
+    LoRA 组按执行单 lr=1e-4；S1-PROG 6 组小模型按用户决定延后未跑。
+- **本地 Round 31**（23:56 起，`run_round31.sh`）
+  31a（30a 仅 RTOL 0.10→0.5）：训练前 100 **28/100**、未见 **21/100**；守卫 B 153650 / A 66189 / DW 10917 / REVERT 5
+  ⇒ 放宽回滚不改善；回滚减少后压力转到 B/A/DW 封顶（B 触发翻倍、A 0→6.6 万、DW 945→1.1 万）。
+  30a 日志复核：B_RENORM 79089 次全部是 scale≈0.999 的轻缩放（169 个 lora_b 中约 160 个被钉在 amax=0.014）。
+- **本地 Round 32**（已排队，Round 31 结束后自动起，`run_round32.sh`）
+  32a = 30a + `GUARDS=0`（全关，只留 grad sanitize + abs limit）；32b = 30a + `B_MAX=0.10`（B 上限放宽 7×，其余保留）。
+  判读：32a 升到 80–93 ⇒ 守卫是原因；32a 发散 ⇒ 看 32b（同时看其 DW/A/REVERT 计数）；两组都 ≈30 ⇒ 本地数据排布/引擎。
+- **流程事故**：4090D 链 02:53 跑完但未挂自动检查，03:27 用户来问才取结果（空转计费约半小时）。已记忆为规则：
+  启动后台/远端长任务必须同一轮挂"结束即自动读结果"的检查。
+- **Round 31b 完成（05:55:44 训练完，06:02:32 结束）**：`prog1000_sl_trace_10ep_mask_prompt_loose`（30b + RTOL=0.5 + A_MAX=0.20 + DW_MAX=6.4）
+  loss 0.22186(ep1)→0.14830(ep10)（30b 0.196→0.123）；守卫 B 114406 / **A 0** / **DW 0** / REVERT 8。
+  未见：`final_value_exact` **17/100**（真算 4/54、copy-init 13/46），`full_trace_exact` 0/100；
+  训练前 100：`final_value_exact` **19/100**（真算 4/47），`full_trace_exact` 0/100。
+  ⇒ 放宽 A/DW 封顶与回滚后仍无改善（比 30b 的 33/27 更差），中间状态依然 0/100。
+- **Round 32a 完成（08:20:37 训练完）**：`prog1000_sl_10ep_mask_prompt_noguard`（30a + GUARDS=0，四道保护全关）
+  epoch-end loss：0.13354 → 0.26749 → 0.19383 → 0.11661 → 0.10697 → 0.08607 → 0.08565 → 0.07651 → 0.07245 → **0.20681**
+  （ep1 内先降到 0.0346 再反弹到 0.24–0.31，之后缓慢下降，ep10 又弹到 0.207；训练失稳但无 NaN）。
+  守卫 B/A/DW/REVERT 全 0。**未见 0/100、训练前 100 0/100**（answer NLL 53.8 / 54.2；per-token 前两位 21.5/9.5；
+  terminator 9.97——连终止符都丢了）。⇒ **守卫全关 = 发散**（本地守卫确实是必要的稳定器；但 32a 发散也说明
+  "守卫把 B 钉死" 不是 30a 差的唯一解释，还需 32b 判读）。
+- **Round 32b 进行中**（08:20 起，`prog1000_sl_10ep_mask_prompt_bmax10`：30a + B_MAX=0.10，其余保护保留）：
+  08:28 第 1 epoch 第 113 步 loss 0.0528，B/A/DW/REVERT 均 0 次（B 上限未触到）。预计 ~11:30 出数。
+- **12-18 08:4x 静态核对（零 GPU，Neon 建议两项 + 一个新发现）**
+  ① **LoRA 靶点**：本地 adapter GGUF 头实测 **204 个靶点**（408 tensors）：attn_qkv 18、attn_gate 18、ssm_out 18、
+  ssm_alpha 18、ssm_beta 18、ssm_conv1d 18（死张量 36）、attn_q/k/v/o 各 6、ffn_gate/up/down 各 24；
+  4090D `inject_lora` **132 个**：18×(in_proj_qkv, in_proj_z) + 6×(q,k,v,o)_proj + 24×(gate,up,down)_proj。
+  映射（llama.cpp↔HF）：attn_qkv=in_proj_qkv、attn_gate=in_proj_z、ssm_out=out_proj、ssm_alpha=in_proj_a、ssm_beta=in_proj_b、ssm_conv1d=conv1d。
+  ⇒ **本地多挂了 72 个**：ssm_out 18、**ssm_alpha 18、ssm_beta 18（GDN 门控投影，4090D 没挂）**、ssm_conv1d 18（死）。
+  缩放两边都是 α/r=2.0；A 初始化本地 uniform ±1/√k（std≈0.018）vs 4090D N(0,0.01)；B 都 0。
+  ② **梯度裁剪**：本地**没有全局 L2 范数裁剪**，只有逐元素 SANITIZE_GRAD + GRAD_ABS_LIMIT=100（超限元素跳过）；
+  4090D PyTorch 有 `clip_grad_norm_(params, 1.0)`。⇒ 32a 无守卫发散（ep1 0.0346→0.24）与此一致。
+  ③ **新发现：学习率调度两边完全不同**。本地 30a/31a/31b/32a/32b 全部用 `-lr-min 2e-6 -decay-epochs 2`：
+  日志实测 **epoch0 lr=2e-5、epoch1 lr=6.3e-6、epoch2–9 lr=2e-6**（10 个 epoch 里 8 个在 lr 下限）；
+  4090D A2 是 5% warmup + cosine 到 0.1×lr，全程 10 epoch 都在学（均值 ≈1.1e-5）。
+  loss 对照（换同一口径）：本地 30a 整窗 0.0233 ÷ 监督占比 0.0738 = **0.316 nats/答案 token**；
+  4090D A2 ep10 = **0.0002 nats/答案 token**；本地 ep2 起 loss 就平了，正是 lr 掉到 2e-6 的时刻。
+  ⇒ **待验新假设：Round 30 起本地所有轮次 ep2 后几乎停止学习**，下一轮应跑 `-decay-epochs 10`（或 lr_min 提高）对照。
+- **Round 33a 完成（08:49:04→11:25:59；`prog1000_sl_10ep_mask_prompt_decay10`，30a 仅改 `-decay-epochs 2→10`）** —
+  日志确认 lr 全程衰减：ep0 2e-5、ep1 1.6e-5、ep2 1.3e-5、ep3 1e-5、ep4 8e-6、ep5 6.3e-6、ep6 5e-6、ep7 4e-6、ep8 3.2e-6、ep9 2.5e-6。
+  loss 0.03462 → 0.02822 → 0.02644 → 0.02607 → 0.02634 → 0.02608 → 0.02572 → 0.02581 → 0.02581 → 0.02565
+  （折算监督 token ≈ 0.47 → 0.35 nats/token，仍停在 30a 的平台 0.32 附近；4090D A2 同期 0.42 → 0.0002）。
+  守卫 B_RENORM 141035 / A 0 / DW 2903 / REVERT 114。
+  **未见 29/100（copy 26/46、真算 3/54），训练前 100 26/100（copy 24/53、真算 2/47）**，answer NLL 4.297 / 4.579，eos 100/100。
+  ⇒ **学习率调度也不是原因**（29 ≈ 30a 的 29；真算题 3 vs 6）。
+  · 排除了：r、lr（大小与调度）、bs、步数、回滚、A/DW 封顶、B 上限（32b 未跑完，但 ep1 loss 与 30a 相同）。
+  · 仍存嫌疑（按可能性）：① 本地多挂 36 个 GDN 门控投影 LoRA（`ssm_alpha`/`ssm_beta`）+ 18 个 `ssm_out`，4090D 没挂
+    （32a 无守卫发散也与"多挂高危门控"一致）；② 数据排布（2 条记录+`的` padding 拼一个窗口）；③ 本地无全局梯度裁剪；
+    ④ Vulkan 反向数值。
+  · 下一步 Round 34：34a = 30a + `TARGETS` 对齐 4090D 的 132 个模块（attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_*）；
+    34b = 34a + GUARDS=0（验证是否像 4090D 一样稳定）。
+- **Round 34 已启动（11:41:52，`run_round34.sh`，`round34.log`；已挂自动检查）** —
+  34a = 30a 仅把 `TARGETS` 改成与 4090D 一致的 132 个模块（`attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_`；
+  去掉 ssm_alpha 18 / ssm_beta 18 / ssm_out 18 / ssm_conv1d 18）；34b = 34a + `GUARDS=0`（验证去门控后无守卫是否像 4090D 一样稳）。
+  预计 34a ~14:15、34b ~17:00 出数。
+  · **仍待重测**：32b（`B_MAX=0.10`）在 ep1 被停掉，没跑完 —— 33a 已排除 lr 调度，B 上限（30a 里 79k 次、160/169 个
+    lora_b 被钉在 amax=0.014）重新成为候选；若 34 两组都不行，下一轮应重跑 `B_MAX=0.10`（+ `-decay-epochs 10`）。
+  · 另两个未测差异：本地 AdamW `beta2=0.999`（可用 `GGML_OPT_ADAMW_BETA2=0.95`，4090D 用 0.95）、本地 `wd=0`（4090D 0.01）。
+  · 本地 100 题 × 96 ep 旧跑（lr 16ep 衰减）训练 98/100：证明本地引擎能学 100 题（ep10 每 token 0.124 nats），
+    但 1000 题 × 10 ep 只有 30/100（每 token 0.316）—— 本地"学得慢"而非完全学不动。
+- **Round 34 完成（16:42:03；`run_round34.sh`）** —
+  34a（30a 仅把 TARGETS 改成 4090D 同款 132 模块，去掉 ssm_alpha/ssm_beta/ssm_out/ssm_conv1d）：
+  loss 0.03254 → 0.02287（平台 0.023）；守卫 B 6587 / A 0 / DW 6 / REVERT 138；
+  **未见 36/100（真算 9/54、copy 27/46），训练前 100 39/100（真算 6/47、copy 33/53）**。
+  ⇒ 34a 比 30a 的 29/29 涨了 7 分（真算 6→9），**GDN 门控投影确实拖累，但只占 93−29=64 分差距的一小部分**。
+  34b（34a + GUARDS=0）：loss ep1 0.152 → ep2 0.190（反弹）→ ep10 0.108，形态和 32a 一样失稳；
+  **未见 0/100、训练前 100 0/100**（NLL 9.1，模态输出 `{"value":` ×43，格式都没学全；终止符 NLL 1.28）。
+  ⇒ **本地无守卫必发散**（204 靶点或 132 靶点都一样），4090D A2 无守卫却稳稳 93/100；
+  差异收敛到：本地引擎（Vulkan 反向/优化器实现/数据排布）或 AdamW 超参（beta2 0.999 vs 0.95、wd 0 vs 0.01）。
+  34b 发散形态温和（loss 0.1 不是 NaN/inf），NLL 9.1 说明模型退化成乱码格式输出而非彻底 NaN。
+- **1660 Ti 状态（12:43 启动 S1-PROG 6 组）**：16:27/16:33 两次 SSH 连接超时（WinError 10060），
+  任务当时已用 WMI bg 启动，若机器未断电结果应在 D:\pfft\out\；等用户确认机器网络后取回。
+- **★★ 12-18 17:28 根因修复（外部 Agent 侧）：Vulkan `RMS_NORM_BACK` 读坏非连续 `src[1]`** —
+  · 源码核实属实：`rms_norm_back.comp` 已改用 `generic_binary_head.glsl` + 3D workgroup，按 `nb01..nb23` 步长与
+    `get_aoffset/get_boffset/get_doffset` 读写（`llama.cpp/ggml/src/ggml-vulkan/vulkan-shaders/rms_norm_back.comp:23-45`）；
+    `ggml_vk_rms_norm_back` 传全步长参数；二进制 17:28 重建（`llama-finetune.exe` 58.0MB、`test-backend-ops.exe` 47.6MB）。
+    ✓ 更正（作者复核）：校验确实已加，位置在 `ggml-vulkan.cpp:16664-16671`（`supports_op`）——
+      SILU_BACK 查 src0/src1/op 全 contiguous+F32，RMS_NORM_BACK 查三者 `ggml_is_contiguous_rows`+F32；
+      我先前看的 `:9952` 是 `ggml_vk_op_f32` 的 elements switch，不是 `supports_op`。
+  · 修复机制说得通：18 层 GDN 的 `q_conv/k_conv` 是非连续 view，反向走 RMS_NORM_BACK 读坏 x → `inversesqrt` 爆 17,356×
+    → 沿 18 层指数放大（修复前总梯度 629.73×/cos 0.0056，修复后 1.0836×/cos 0.4213；blk.0 1475.9×→1.1488×）。
+    Attention 6 层 `Qcur_full` 交错视图同病。这也统一解释：32a/34b 无守卫必发散（只有 Vulkan 有此 bug）、
+    门控投影去掉只涨 7 分（剩余 132 靶点里 attn_q/qkv 仍经过坏读数）、以及 100 题×96ep 能到 98（步数少、守卫兜住）。
+  · 声明的验证：单测 RMS_NORM_BACK 10/10、SILU_BACK 1/1；1 步 CPU vs VK 24 层对账表（见其报告）；
+    无保护 50 题 3ep 冒烟 146.8s 单调收敛 0.2256→0.0090（sanitize_hits=0）。
+    ⚠ 报告里的对账数字尚未在我侧复跑核实（`night1210/gradaudit_vk/` 现存文件是 12-12 的旧产物）。
+  · 更正（作者复核）：`repeat_back.comp` 第 30 行漏 `get_aoffset()` 只是**排查出的隐患记录，未声称已修**；
+    确实尚未改（第 30 行仍无 offset），等 Round 35a 跑完后再决定是否单独修。
+    对账数字看不到落盘是正常的：临时 `_diag_*` 产物跑完验证后已清理，`gradaudit_vk/` 里只有 12-12 旧文件。
+  · **下一步：等 780M 空闲 → ① 重跑 1 步对账复现其表 ② Round 35 已在跑（beta2/wd 对照）改为改跑
+    `GUARDS=0` + 132 靶点全量 10ep（1:1 对齐 4090D A2）→ 若 93/100 则破案收线。**
+- **★★ 1660 Ti S1-PROG 6 组小模型完成（12:43 起→机器时间 04:05:52 ALLDONE，18:06 取回 `night1210/pfft/out1660/`）** —
+  同 1000 题、50 ep、~11M 参数从零训（attn=6 层纯注意力；gdn=4 GDN+2 attn；gdn_neg=beta∈(0,2)）：
+  `attn-ans`：训练 26/100（真算 11/47）、未见 **3/100** —— 50 ep 从零训纯注意力几乎不学
+  `gdn-ans`：训练 **100/100**（真算 47/47）、未见 **14/100**（真算 3/54）
+  `gdn_neg-ans`：训练 **100/100**（真算 47/47）、未见 **15/100**（真算 3/54）⇒ beta∈(0,2) 与 (0,1) 无差别
+  `attn-trace`：训练 full 0、final 27；未见 final 21（快照 1/100 起）
+  `gdn-trace`：训练 full 43 / final 63（快照 69/52/40/24），未见 final 20（快照 26/10/4/1）
+  `gdn_neg-trace`：训练 full 76 / final 87（快照 90/83/55/28），未见 final 21（快照 32/17/5/0）——耗时 17850s 是被 SSH 断连
+    期间机器休眠拖长的（5×于 gdn-trace），训练本身未中断。
+  ⇒ **小模型侧结论**：① 从零训小模型同样过拟合训练集、未见几乎全崩（14-15/100）——泛化墙不是 0.8B 特有；
+    ② **trace 在小模型上同样不能救泛化**（未见 final 全部 ~20，与 30b/31b 的本地 0.8B 一致）；
+    ③ GDN vs 纯注意力：gdn 100/100 vs attn 26/100（训练）——GDN 递推对这个任务**更容易优化**，但泛化一样差；
+    ④ "beta 放开无影响"只对 ans 臂和未见题成立：trace 臂上 β∈(0,2) 拟合明显更强（gdn_neg-trace full 76/final 87
+       vs gdn-trace 43/63）——放开门控不破泛化墙但显著提升带中间状态的拟合能力；
+    ⑤ 小模型与 0.8B 的"没学会"机制不同：11M 从零训是典型过拟合（train 100 / unseen 14-15），而预训练 0.8B
+       同样 1000 题可到未见 93-99（真算 47-54/54）⇒ 泛化墙是小模型从零训的容量/数据瓶颈，不是题目或 GDN 架构属性。
+    （6 组纯 PyTorch，与 llama.cpp/Vulkan 无关。）
+  · 下载注意：win1660.py CLI download 用双反斜杠远端路径写出了 0 字节文件；改用 python API + 正斜杠远端路径成功。
+- **★★ Round 35a 完成（17:38→20:12；`prog1000_sl_10ep_mask_prompt_tgt132_b2`）：本地 87/100，逼近 4090D 的 93/100 —— 修复见效** —
+  配置：修复后引擎 + 132 靶点 + `GGML_OPT_ADAMW_BETA2=0.95` + 30a 的其余配方（decay2、守卫开）。
+  loss **0.01889 → 0.00114**（修复前 10ep 只到 0.0233；折算答案 token 0.15 vs 修复前 0.32）。
+  守卫 B 105453 / A 23333 / DW 4374 / REVERT 26（有守卫但不再卡死学习）。
+  **未见 87/100（copy 46/46、真算 41/54）；训练前 100 93/100（copy 50/53、真算 43/47）**；
+  answer NLL 0.609 / 0.437（修复前 3.9），eos 100/100。
+  ⇒ **RMS_NORM_BACK 非连续 src[1] 读数 bug 就是本地训不动的直接原因**；beta2=0.95 下 30a→34a→35a = 29→36→87。
+  · 剩余差距（87 vs 93）：① 4090D 无守卫 + 全局梯度裁剪；② 真算题 41 vs 47。待 35b（wd=0.01）与 GUARDS=0 组归因。
+  · ⚠ 35b 首次启动失败：`-wd 0.01` 误放进了 `env` 的参数表（`env: '-wd': No such file or directory`，rc=127），
+    已修（移回 EXTRA）并用 `run_round35b.sh` 单独重启（20:2x 起）。
+- **Round 35b 完成（20:15→22:41；`prog1000_sl_10ep_mask_prompt_tgt132_wd`，34a + `-wd 0.01`，beta2 回到默认 0.999）** —
+  loss **0.03018 → 0.02671**（35a 同配置无 wd 是 0.0189 → 0.00114，低一个量级）；守卫 B **0** / A 0 / DW 0 / **REVERT 96**。
+  **未见 21/100（copy 18/46、真算 3/54），训练前 100 18/100（真算 0/47）**；NLL 6.3 / 8.5。
+  ⇒ **wd=0.01 显著伤害学习**（loss 平台 0.027 vs 35a 的 0.0011；回滚 96 次把训练反复拉回早期状态——0.027 的平台
+  恰好高于 best，REVERT 持续触发）。4090D 用 wd=0.01 是配合全局梯度裁剪 + 10ep 全程衰减；本地 bs=1 无全局裁剪下
+  **wd=0.01 有害**。⇒ 35a（无 wd + beta2 0.95）是当前本地最优配方；剩余 87 vs 93 的差距候选：无全局梯度裁剪（本地无此开关）
+  或数据排布。wd 这条线关闭（负结果）。
+  · 待跑：GUARDS=0 + 132 靶点（判读注意：本地无全局裁剪，与 4090D 不完全对齐）。
+- **Round 36 完成（12-18 22:48→12-19 01:31；`prog1000_sl_10ep_mask_prompt_tgt132_b2_ng`，35a 配方仅 GUARDS=0）** —
+  loss **0.02758 → 0.03837**（漂移上行，未 NaN；守卫全 0）；**未见 6/100（真算 2/54），训练前 100 3/100（真算 0/47）**；
+  模态输出 `{"value": 9}` ×100（退化复读），NLL 7.4 / 7.6。
+  ⇒ **修复后无守卫仍然不稳**（与 50 题 3ep 冒烟的单调收敛相反——全量 10k 步下漂移累积）。
+  4090D A2 无守卫稳（有全局梯度裁剪 max_norm=1.0），本地无此机制 ⇒ **守卫（B/A/DW 封顶 + REVERT）在本地必须保留**，
+  剩余 87 vs 93 差距的主嫌疑收敛到"缺全局梯度裁剪"。数据排布候选降级（36 的守卫组在同样拼接下到 87）。
+  · 结论线：30a 29 → 34a 36（去门控）→ 35a 87（RMS_NORM_BACK 修复 + beta2 0.95）→ 36 无守卫 6（守卫仍必要）。
+  · 下一步候选：① 给本地引擎加全局梯度范数裁剪开关（改 ggml-opt.cpp，工作量未评估）；② 就收口在 35a 配方（87/100）。
+- **12-19 08:3x `GGML_OPT_GRAD_CLIP_NORM` 合入（外部 Agent 实现，我侧核实）+ Round 37 启动** —
+  · 源码核实属实：`ggml-opt.cpp:79-82/979-1013/1026-1028/1072-1074` 图内原生全局 L2 裁剪——对每个未冻结参数
+    `ggml_sum(ggml_sqr(reshape_1d(grad)))` 累加 → `clamp(max_norm/sqrt(total_sq+1e-12), 0, 1)` → `ggml_mul` 广播缩放
+    传给 opt_step；默认 0 关闭；`repeat_back.comp:30` 已补 `get_aoffset() +`；两 binary 08:30 重建。
+  · 1-epoch 回归（dose20 1ep 32ctx）：**1.42034**，重跑逐位一致（确定性 OK）；开 clip=1.0 为 1.41908
+    （有步超 1.0 才会动，差异符合预期）。⚠ 旧值 1.86282 不再适用：RMS_NORM_BACK 修复改变了 GDN 反向梯度，
+    1-ep loss 变化是预期内的，回归判据改为"重跑逐位一致"。
+  · **Round 37 已启动（08:40:47，run_round37.sh，round37.log）**：36 配方 + `GGML_OPT_GRAD_CLIP_NORM=1.0`
+    （GUARDS=0 + 132 靶点 + beta2 0.95 + decay2 + 10ep，1:1 对齐 4090D A2）。
+    预计 ~11:20 训完 + 评测；判据：守卫能退役 ⇒ clip 冲 90-93/100。
+- **Round 37 完成（08:40→11:27；`prog1000_sl_10ep_mask_prompt_tgt132_b2_ng_clip1`，36 配方 + GRAD_CLIP_NORM=1.0）** —
+  loss **0.02816 → 0.04596**（ep1 0.028 → 缓慢上行，形态与 36 的无裁剪漂移相同，只是幅度小）；
+  **未见 0/100、训练前 100 0/100**（模态 `{"value":  -}` ×75/76，数字位丢失；NLL 5.7 / 6.0）。
+  ⇒ **图内全局 L2 裁剪（max_norm=1.0）不足以替代守卫**：它把每步更新规模限住了，但深层 GDN 的跨层精度漂移
+  （修复后对账残留：blk.0..8 cos 0.9999→0.548 随深度累积）在 1 万步下仍把训练拖偏——36（无裁剪）6/100、
+  37（clip 1.0）0/100、35a（守卫）87/100。守卫的 B/A/DW 封顶 + REVERT 不是"经验阈值补丁"而是本地引擎
+  （无全局裁剪 + 深层漂移）下的必要稳定器。
+  · 对比 4090D A2（无守卫 + PyTorch clip 1.0 → 93/100）仍未对齐的原因候选：① PyTorch 裁剪作用在全参数集梯度
+    （含 frozen 基座梯度路径的数值差异？），② PyTorch bf16 autocast 与 Vulkan f16 权重的前向数值差，
+    ③ 深层 GDN 漂移是 Vulkan 特有（CPU 对账 cos 也随深度掉，但 CPU 从未跑过全量）。
+  · **配方收口：本地最优 = 132 靶点 + beta2 0.95 + 无 wd + 守卫开（35a，87/100）**。守卫退役线关闭（负结果）。

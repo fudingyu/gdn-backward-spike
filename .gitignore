@@ -80,3 +80,8 @@ recover/
 *.pem
 .DS_Store
 Thumbs.db
+
+# --- Vulkan RMS_NORM_BACK 定位期间的梯度 dump（二进制，不入库；脚本 _diag_bisect.py 已提交） --- 
+night1210/_diag_b_*/
+night1210/_diag_b_*.log
+night1210/_diag_b4.txt

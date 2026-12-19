@@ -1,0 +1,48 @@
+== round35 start Fri Dec 18 17:38:15     2026 HEAD=f9ce58c ==
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 TARGETS=attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_ GGML_OPT_ADAMW_BETA2=0.95 GGML_OPT_REVERT_RESET_T=1 GGML_OPT_REVERT_ABS_TOL=0.002 EXTRA=-lr-min 2e-6 -decay-epochs 2 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_tgt132_b2 192 (17:38:15)
+run prog1000_sl_10ep_mask_prompt_tgt132_b2: corpus=night1210/prog1000_sl_al.txt tokens=96288 ctx=192 steps/epoch=1000 epochs=10 lr=2e-5 rank=8 guards=1 targets=attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_ mask=1 extra=-lr-min 2e-6 -decay-epochs 2
+run prog1000_sl_10ep_mask_prompt_tgt132_b2: rc=0
+  epoch-end loss: 0.01889 -> 0.00690 -> 0.00517 -> 0.00286 -> 0.00263 -> 0.00206 -> 0.00168 -> 0.00122 -> 0.00134 -> 0.00114
+  B_RENORM  105453
+  A_RENORM  23333
+  DW_RENORM 4374
+  REVERT    26
+   rc=0 (20:11:10)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_b2.gguf night1210/prog100_unseen_sl.txt prog1000_sl_10ep_tgt132_b2_unseen_sl 100 (20:11:10)
+  25/100  16s
+  50/100  32s
+  75/100  50s
+  100/100  65s
+== prog1000_sl_10ep_tgt132_b2_unseen_sl [single record] n=100 ==
+  exact-match           87 / 100  (87.0%)
+  constant baseline      9 / 100  (modal output '{"value": 5}' x9)
+  answer NLL           0.609 nats/record   per-token 0.00 0.00 0.00 0.01 0.48 0.13 0.00   terminator 0.000   (forced ok 100/100)
+  stop types           {'eos': 100}
+  65s
+   rc=0 (20:12:23)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_b2.gguf night1210/prog1000_sl_al.txt prog1000_sl_10ep_tgt132_b2_train100 100 (20:12:23)
+  25/100  18s
+  50/100  34s
+  75/100  50s
+  100/100  63s
+== prog1000_sl_10ep_tgt132_b2_train100 [single record] n=100 ==
+  exact-match           93 / 100  (93.0%)
+  constant baseline      9 / 100  (modal output '{"value": 4}' x9)
+  answer NLL           0.437 nats/record   per-token 0.00 0.00 0.00 0.02 0.33 0.09 0.00   terminator 0.000   (forced ok 100/100)
+  stop types           {'eos': 100}
+  63s
+   rc=0 (20:13:31)
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 TARGETS=attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_ -wd 0.01 GGML_OPT_REVERT_RESET_T=1 GGML_OPT_REVERT_ABS_TOL=0.002 EXTRA=-lr-min 2e-6 -decay-epochs 2 -wd 0.01 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_tgt132_wd 192 (20:13:31)
+env: ‘-wd’: No such file or directory
+   rc=127 (20:13:32)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf night1210/prog100_unseen_sl.txt prog1000_sl_10ep_tgt132_wd_unseen_sl 100 (20:13:32)
+srv_start: adapter 'out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf' does not exist
+server did not come up:
+tail: cannot open 'night1210/srv_prog1000_sl_10ep_tgt132_wd_unseen_sl.log' for reading: No such file or directory
+   rc=5 (20:13:33)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf night1210/prog1000_sl_al.txt prog1000_sl_10ep_tgt132_wd_train100 100 (20:13:33)
+srv_start: adapter 'out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf' does not exist
+server did not come up:
+tail: cannot open 'night1210/srv_prog1000_sl_10ep_tgt132_wd_train100.log' for reading: No such file or directory
+   rc=5 (20:13:34)
+== round35 end Fri Dec 18 20:13:34     2026 ==

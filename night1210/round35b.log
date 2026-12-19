@@ -1,0 +1,35 @@
+== round35b start Fri Dec 18 20:15:34     2026 HEAD=f9ce58c ==
+-- env GUARDS=1 TOKCE=0 MASK=1 RECLEN=96 CTX_PAD=64 TARGETS=attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_ GGML_OPT_REVERT_RESET_T=1 GGML_OPT_REVERT_ABS_TOL=0.002 EXTRA=-lr-min 2e-6 -decay-epochs 2 -wd 0.01 bash night1210/run_aligned.sh night1210/prog1000_sl_al.txt 10 2e-5 prog1000_sl_10ep_mask_prompt_tgt132_wd 192 (20:15:34)
+run prog1000_sl_10ep_mask_prompt_tgt132_wd: corpus=night1210/prog1000_sl_al.txt tokens=96288 ctx=192 steps/epoch=1000 epochs=10 lr=2e-5 rank=8 guards=1 targets=attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_ mask=1 extra=-lr-min 2e-6 -decay-epochs 2 -wd 0.01
+run prog1000_sl_10ep_mask_prompt_tgt132_wd: rc=0
+  epoch-end loss: 0.03018 -> 0.02869 -> 0.02919 -> 0.02876 -> 0.02815 -> 0.02695 -> 0.02679 -> 0.02665 -> 0.02665 -> 0.02671
+  B_RENORM  0
+  A_RENORM  0
+  DW_RENORM 0
+  REVERT    96
+   rc=0 (22:38:25)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf night1210/prog100_unseen_sl.txt prog1000_sl_10ep_tgt132_wd_unseen_sl 100 (22:38:25)
+  25/100  23s
+  50/100  43s
+  75/100  63s
+  100/100  85s
+== prog1000_sl_10ep_tgt132_wd_unseen_sl [single record] n=100 ==
+  exact-match           21 / 100  (21.0%)
+  constant baseline      7 / 100  (modal output '{"value": -1}' x14)
+  answer NLL           6.338 nats/record   per-token 0.00 0.00 0.00 0.40 5.45 0.43 0.31 0.01   terminator 0.000   (forced ok 100/100)
+  stop types           {'eos': 100}
+  85s
+   rc=0 (22:39:55)
+-- bash night1210/eval_adapter.sh out_al_prog1000_sl_10ep_mask_prompt_tgt132_wd.gguf night1210/prog1000_sl_al.txt prog1000_sl_10ep_tgt132_wd_train100 100 (22:39:55)
+  25/100  21s
+  50/100  40s
+  75/100  58s
+  100/100  78s
+== prog1000_sl_10ep_tgt132_wd_train100 [single record] n=100 ==
+  exact-match           18 / 100  (18.0%)
+  constant baseline      3 / 100  (modal output '{"value": 1}' x18)
+  answer NLL           8.473 nats/record   per-token 0.00 0.00 0.00 0.41 7.44 0.56 0.18 0.02   terminator 0.000   (forced ok 100/100)
+  stop types           {'eos': 100}
+  78s
+   rc=0 (22:41:17)
+== round35b end Fri Dec 18 22:41:17     2026 ==
