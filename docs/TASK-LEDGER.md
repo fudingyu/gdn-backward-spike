@@ -828,3 +828,23 @@
   （候选：数据排布拼接 vs 单样本、bf16 autocast vs f16 权重前向、10ep 衰减日程差）。
   · 归因总链：30a 29（引擎坏）→ 34a 36（去门控）→ 35a 87（RMS_NORM_BACK 修复+beta2）→ 38 81（+下溢修复、无守卫）
   ⇒ 两层引擎修复合计 +52 分；残差不再是"训不动"而是"略差于 PyTorch"。
+
+## 收口归档（2026-12-20）
+
+- **路线 B.1 & B.2 完工（引擎 v1.0）**：`llama.cpp` 分支 `vk-finetune-gdn` commit `c76e443` / tag
+  `vk-finetune-v1.0-samples`：新增单样本边界模式 `common_opt_dataset_init_samples`
+  （`GGML_FT_SAMPLE_MODE=chat|jsonl|line|delim` + `GGML_FT_SAMPLE_DELIM`；JSONL `prompt/completion` 自动 mask；
+  未设置时保持原连续流行为）；`ggml-opt.cpp` 移除 7 组历史诊断探针（−929 行），保留全部生产开关；
+  `build-cpu`/`build-vk` 16:00 重建。
+- **gdn-backward-spike** commit `4ca6898`：`tools/vk_finetune.py`（一键启动器，`--preset r38|r35a`、
+  `--mode chat|jsonl|line|delim|stream`，含 GPU 占卡保护）、`tools/regression_vk_engine.py`（5 项自动回归）、
+  `docs/VK-FINETUNE-ENGINE-GUIDE.md`。
+- **回归 5/5 PASS（我侧复跑 80.6s）**：RMS_NORM_BACK / REPEAT_BACK 单测；legacy stream 兼容（loss 0.1747）；
+  mode=chat 20 样本 3ep loss 0.0806→0.00582；CPU vs Vulkan 1-epoch 0.19206 vs 0.19210（差 0.000040）；
+  mode=jsonl 8 样本 3ep loss 0.01006→0.0。
+- **跨项目**：S1-MLM 三项（D1 12,000 唯一迷宫 / S1-MLM 2×2 / D1 回灌 0.8B（E24））已在 harp-llm 完成结案，
+  本仓不再重复做；harp-llm 主线已转向 `S1-GRID` → `S1-GRID-CAUSAL`。
+- 工作树清洁：`night1210/_diag_bisect.py`、`_diag_op_bisect.py`（历史 39af358 / e94ab19）已在清理中删除（本条目提交里一并落档，
+  git 历史保留）；用户自己的三份 docs 与上传用 bundle 留在本地未入库。
+- 远端：`gdn-backward-spike` origin 仍指 `github.com/fudingyu/gdn-backward-spike.git`（未 push）；
+  `llama.cpp` origin 指官方上游（未 push）。
