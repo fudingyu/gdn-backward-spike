@@ -181,3 +181,20 @@ ls -laS tools/*.exe | head -10     # 49 MB/个，源码在 tools/*.cpp
 - 保留不动：`out_al_*`（67 个，3.2 GB）、`out_n1210_*`（13 个，479 MB）、所有 `*.best`、`models/`（1.3 GB）、
   `tools/*.exe`（939 MB，可重编译）、`night1210/`（660 MB，含全部 `al_*.log` 证据）、`recover/`（17 MB）。
 
+
+## 2026-12-20 收口后清理（已执行，约 68 MB）
+
+项目已收口归档（engine v1.0：`llama.cpp` tag `vk-finetune-v1.0-samples`，`gdn-backward-spike` `4ca6898`）。
+本轮只删确定无用的：
+
+- `night1210/pfft/_bundle*.tar.gz(.b64)`、`_s1prog.tar.gz`（7 个上传包，0.2 MB）
+- `tmp/`（21 个 build 日志，4.5 MB）、`p0tmp/`（14 个 sync/tab，18 KB）
+- 顶层 `llama-server.exe`（67 MB，与 `build-vk/bin/llama-server.exe` md5 相同的副本；脚本只用 build-vk 路径）
+
+**仍可释放（待定，按需选择）**：
+- **可重建/无引用（约 2.2 GB）**：`tools/*.exe` 983 MB（19/21 有 cpp 源）；`models/LFM2.5-230M-F32.gguf` 921 MB
+  （F16 在，可 `llama-quantize` 重建）；`night1210/gradaudit_vk/` 65 MB（12-12 旧梯度转储）；
+  `vk_finetune_pkg/llama-finetune.exe` 58 MB（11-18 旧二进制，不是当前引擎）；7 个无引用一次性适配器 202 MB
+  （`lora_r16/lora_chunked_ref/opt3_20ep_a/out_fixC/out_fixD/out_nodeprobe/out_reset_a1`）。
+- **证据（约 4.7 GB，建议保留除非确认不再复跑）**：`out_al_*.gguf` 3.75 GB（90 个，Round 5–38 适配器，未入 git）；
+  `night1210/al_*.log` 931 MB（102 个，epoch-end loss 来源）；`out_n1210_*.gguf` + `*.best.gguf` 1.13 GB（md5 审计）。
