@@ -198,3 +198,16 @@ ls -laS tools/*.exe | head -10     # 49 MB/个，源码在 tools/*.cpp
   （`lora_r16/lora_chunked_ref/opt3_20ep_a/out_fixC/out_fixD/out_nodeprobe/out_reset_a1`）。
 - **证据（约 4.7 GB，建议保留除非确认不再复跑）**：`out_al_*.gguf` 3.75 GB（90 个，Round 5–38 适配器，未入 git）；
   `night1210/al_*.log` 931 MB（102 个，epoch-end loss 来源）；`out_n1210_*.gguf` + `*.best.gguf` 1.13 GB（md5 审计）。
+
+### 12-20 续：可重建/无引用组已删（约 2.2 GB，11 GB → 8.4 GB，用户确认）
+
+- `tools/*.exe` 21 个（983 MB；19 个有 `.cpp` 源，`probe_min2/3` 无源）
+- `models/LFM2.5-230M-F32.gguf`（921 MB；`LFM2.5-230M-F16.gguf` 保留，可 `llama-quantize` 重建 F32）
+- `night1210/gradaudit_vk/`（65 MB，12-12 旧梯度转储）
+- `vk_finetune_pkg/llama-finetune.exe`（58 MB，11-18 旧二进制；包内 `RUN.md`/toy 文本与 DLL 保留）
+- 7 个无引用一次性适配器（202 MB）：`lora_r16.gguf`、`lora_chunked_ref.gguf`、`opt3_20ep_a.gguf`、
+  `out_fixC.gguf`、`out_fixD.gguf`、`out_nodeprobe.gguf`、`out_reset_a1.gguf`
+
+**保留**：`qwen35-08b-f16.gguf`（基座）、`models/LFM2.5-230M-F16.gguf`、`lfm_cpu_c1024.gguf`、
+`out_al_*.gguf`（3.75 GB，证据）、`night1210/al_*.log`（931 MB，证据）、`out_n1210_*.gguf` + `*.best.gguf`（md5 审计）、
+`night1210/` 语料/脚本/JSON、`recover/`、`docs/`。
