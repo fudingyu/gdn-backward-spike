@@ -203,7 +203,8 @@ ls -laS tools/*.exe | head -10     # 49 MB/个，源码在 tools/*.cpp
 
 - `tools/*.exe` 21 个（983 MB；19 个有 `.cpp` 源，`probe_min2/3` 无源）
 - `models/LFM2.5-230M-F32.gguf`（921 MB；`LFM2.5-230M-F16.gguf` 保留，可 `llama-quantize` 重建 F32）
-- `night1210/gradaudit_vk/`（65 MB，12-12 旧梯度转储）
+- `night1210/gradaudit_vk/` 的 746 个梯度转储文件（65 MB，12-12 旧）——其中一小段 git 跟踪的纯文本
+  `audit_out_al_a2.txt` 已从 git HEAD 还原保留
 - `vk_finetune_pkg/llama-finetune.exe`（58 MB，11-18 旧二进制；包内 `RUN.md`/toy 文本与 DLL 保留）
 - 7 个无引用一次性适配器（202 MB）：`lora_r16.gguf`、`lora_chunked_ref.gguf`、`opt3_20ep_a.gguf`、
   `out_fixC.gguf`、`out_fixD.gguf`、`out_nodeprobe.gguf`、`out_reset_a1.gguf`
