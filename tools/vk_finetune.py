@@ -25,7 +25,9 @@ REPO_ROOT = Path(r"C:\MyData\Development\ZCode\gdn-backward-spike")
 LLAMA_ROOT = Path(r"C:\MyData\Development\QoderTest\lsa_stage2_gpu\llama.cpp")
 DEFAULT_VK_EXE = LLAMA_ROOT / "build-vk" / "bin" / "llama-finetune.exe"
 DEFAULT_CPU_EXE = LLAMA_ROOT / "build-cpu" / "bin" / "llama-finetune.exe"
-DEFAULT_MODEL = REPO_ROOT / "qwen35-08b-f16.gguf"
+DEFAULT_MODEL_F16 = REPO_ROOT / "qwen35-08b-f16.gguf"
+DEFAULT_MODEL_BF16 = REPO_ROOT / "qwen35-08b-bf16.gguf"
+DEFAULT_MODEL = DEFAULT_MODEL_F16
 MINGW_BIN = Path(
     r"C:\winlibs-x86_64-posix-seh-gcc-16.2.0-llvm-23.1.3-mingw-w64ucrt-14.0.0-r3\mingw64\bin"
 )
@@ -67,7 +69,13 @@ def parse_args():
     p = argparse.ArgumentParser(description="Local Vulkan LoRA fine-tuning launcher")
     p.add_argument("-f", "--file", required=True, help="Training corpus path")
     p.add_argument("-o", "--output", required=True, help="Output LoRA adapter .gguf path")
-    p.add_argument("-m", "--model", default=str(DEFAULT_MODEL), help="Base GGUF model path")
+    p.add_argument("-m", "--model", default="", help="Base GGUF model path (overrides --dtype default)")
+    p.add_argument(
+        "--dtype",
+        choices=["f16", "bf16"],
+        default="f16",
+        help="Base model dtype when -m/--model is omitted (default: f16; bf16 uses qwen35-08b-bf16.gguf)",
+    )
     p.add_argument("--preset", choices=["r38", "r35a"], default="r38", help="Stability recipe")
     p.add_argument(
         "--mode",
@@ -105,6 +113,11 @@ def main():
 
     exe = DEFAULT_VK_EXE if args.backend == "vk" else DEFAULT_CPU_EXE
     ngl = "99" if args.backend == "vk" else "0"
+    model_path = (
+        Path(args.model)
+        if args.model
+        else (DEFAULT_MODEL_BF16 if args.dtype == "bf16" else DEFAULT_MODEL_F16)
+    )
 
     env = os.environ.copy()
     env["PATH"] = os.pathsep.join(
@@ -118,7 +131,7 @@ def main():
     )
 
     custom_env = {
-        "GGML_VK_FORCE_F32_ACC": "1",
+        "GGML_VK_FORCE_F32_ACC": "0" if args.dtype == "bf16" else "1",
         "GGML_VK_OUT_PROD_F16": "0",
         "GGML_OPT_SANITIZE_GRAD": "1",
         "GGML_OPT_GRAD_ABS_LIMIT": "100",
@@ -179,7 +192,7 @@ def main():
 
     cmd = [
         str(exe),
-        "-m", str(Path(args.model)),
+        "-m", str(model_path),
         "-f", str(Path(args.file)),
         "-c", str(args.ctx),
         "-b", str(args.ctx),

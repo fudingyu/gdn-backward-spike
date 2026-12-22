@@ -7,6 +7,7 @@ Verifies:
   3. Per-sample independent boundary mode: GGML_FT_SAMPLE_MODE=chat (exact count, masking, loss drop)
   4. CPU vs Vulkan 1-epoch parity in per-sample chat mode (deterministic seed, no shuffle)
   5. Per-sample JSONL mode: GGML_FT_SAMPLE_MODE=jsonl ({"prompt", "completion"} auto-masking)
+  6. Native BF16 LoRA smoke test (3 steps, 0 NaN + saved LoRA reload eval)
 """
 
 import json
@@ -28,6 +29,7 @@ MINGW_BIN = Path(
 VULKAN_BIN = Path(r"C:\VulkanSDK\1.4.363.1\Bin")
 
 MODEL_PATH = REPO_ROOT / "qwen35-08b-f16.gguf"
+MODEL_BF16_PATH = REPO_ROOT / "qwen35-08b-bf16.gguf"
 PROG_CORPUS = REPO_ROOT / "night1210" / "prog1000_sl_al.txt"
 TARGETS_132 = "attn_qkv,attn_gate,attn_q,attn_k,attn_v,attn_output,ffn_"
 
@@ -114,7 +116,7 @@ def extract_first_chat_records(src_path: Path, count: int) -> str:
 
 
 def check_backend_ops():
-    print("[1/5] Backend ops unit tests (Vulkan0: RMS_NORM_BACK, REPEAT_BACK)...")
+    print("[1/6] Backend ops unit tests (Vulkan0: RMS_NORM_BACK, REPEAT_BACK)...")
     exe = VK_BIN / "test-backend-ops.exe"
     env = build_env()
     for op in ("RMS_NORM_BACK", "REPEAT_BACK"):
@@ -128,7 +130,7 @@ def check_backend_ops():
 
 
 def check_legacy_stream(tmpdir: Path):
-    print("[2/5] Legacy stream mode backward compatibility (Vulkan)...")
+    print("[2/6] Legacy stream mode backward compatibility (Vulkan)...")
     corpus = tmpdir / "legacy8.txt"
     corpus.write_text(extract_first_chat_records(PROG_CORPUS, 8), encoding="utf-8")
     out_gguf = tmpdir / "legacy8.gguf"
@@ -176,7 +178,7 @@ def check_legacy_stream(tmpdir: Path):
 
 
 def check_chat_sample_mode(tmpdir: Path):
-    print("[3/5] Per-sample mode=chat (20 samples, 3 epochs, Vulkan)...")
+    print("[3/6] Per-sample mode=chat (20 samples, 3 epochs, Vulkan)...")
     corpus = tmpdir / "chat20.txt"
     corpus.write_text(extract_first_chat_records(PROG_CORPUS, 20), encoding="utf-8")
     out_gguf = tmpdir / "chat20.gguf"
@@ -230,7 +232,7 @@ def check_chat_sample_mode(tmpdir: Path):
 
 
 def check_cpu_vk_parity(tmpdir: Path):
-    print("[4/5] CPU vs Vulkan parity in mode=chat (4 samples, 1 epoch, deterministic)...")
+    print("[4/6] CPU vs Vulkan parity in mode=chat (4 samples, 1 epoch, deterministic)...")
     corpus = tmpdir / "parity4.txt"
     corpus.write_text(extract_first_chat_records(PROG_CORPUS, 4), encoding="utf-8")
 
@@ -283,7 +285,7 @@ def check_cpu_vk_parity(tmpdir: Path):
 
 
 def check_jsonl_mode(tmpdir: Path):
-    print("[5/5] Per-sample mode=jsonl (8 prompt/completion records, 3 epochs, Vulkan)...")
+    print("[5/6] Per-sample mode=jsonl (8 prompt/completion records, 3 epochs, Vulkan)...")
     jsonl_path = tmpdir / "samples8.jsonl"
     records = [
         {"prompt": f"Q: What is {a} + {b}?\nA:", "completion": f" {a + b}\n"}
@@ -343,6 +345,86 @@ def check_jsonl_mode(tmpdir: Path):
     return ok
 
 
+def check_bf16_lora_smoke(tmpdir: Path):
+    print("[6/6] Native BF16 LoRA smoke + reload (3 samples, 1 epoch, Vulkan)...")
+    if not MODEL_BF16_PATH.exists():
+        print(f"  - Missing BF16 base model: {MODEL_BF16_PATH}")
+        return False
+    corpus = tmpdir / "bf16_3.txt"
+    corpus.write_text(extract_first_chat_records(PROG_CORPUS, 3), encoding="utf-8")
+    out_gguf = tmpdir / "bf16_smoke.gguf"
+
+    env = build_env(
+        {
+            "GGML_FT_SAMPLE_MODE": "chat",
+            "GGML_FT_SAMPLE_DELIM": None,
+            "GGML_OPT_MASK_PROMPT": "1",
+            "GGML_OPT_SHUFFLE": "0",
+            "GGML_OPT_SANITIZE_GRAD": "1",
+            "GGML_OPT_GRAD_ABS_LIMIT": "100",
+            "GGML_OPT_ADAMW_BETA2": "0.95",
+            "GGML_OPT_GRAD_CLIP_NORM": "1.0",
+            "GGML_VK_FORCE_F32_ACC": "0",
+            "GGML_VK_OUT_PROD_F16": "0",
+            "LLAMA_CTX_PAD": "32",
+        }
+    )
+    train_cmd = [
+        str(VK_BIN / "llama-finetune.exe"),
+        "-m", str(MODEL_BF16_PATH),
+        "-f", str(corpus),
+        "-c", "64", "-b", "64", "-ub", "64",
+        "--epochs", "1", "--val-split", "0",
+        "-lr", "2e-5", "-t", "8", "-ngl", "99",
+        "--lora-r", "8", "--lora-targets", TARGETS_132,
+        "-o", str(out_gguf),
+    ]
+    rc, out, dt = run_cmd(train_cmd, env, timeout=180)
+    losses = parse_epoch_losses(out)
+    has_nan = bool(re.search(r"(loss|acc)=[-+]?(nan|inf)\b", out, re.I))
+    train_ok = (
+        rc == 0
+        and not has_nan
+        and len(losses) == 1
+        and losses[0] == losses[0]
+        and losses[0] < 10.0
+        and out_gguf.exists()
+        and out_gguf.stat().st_size > 1_000_000
+    )
+    if not train_ok:
+        print(f"  - train FAIL: rc={rc}, time={dt:.1f}s, losses={losses}, has_nan={has_nan}")
+        print(out[-1500:])
+        return False
+
+    reload_cmd = [
+        str(VK_BIN / "llama-finetune.exe"),
+        "-m", str(MODEL_BF16_PATH),
+        "--lora", str(out_gguf),
+        "-f", str(corpus),
+        "-c", "64", "-b", "64", "-ub", "64",
+        "--epochs", "1", "--val-split", "1",
+        "-t", "8", "-ngl", "99",
+    ]
+    r_rc, r_out, r_dt = run_cmd(reload_cmd, env, timeout=180)
+    r_losses = parse_epoch_losses(r_out)
+    r_nan = bool(re.search(r"(loss|acc)=[-+]?(nan|inf)\b", r_out, re.I))
+    reload_ok = (
+        r_rc == 0
+        and not r_nan
+        and len(r_losses) == 1
+        and r_losses[0] == r_losses[0]
+        and r_losses[0] < 10.0
+    )
+    ok = train_ok and reload_ok
+    print(
+        f"  - train: rc={rc}, time={dt:.1f}s, loss={losses}, lora_bytes={out_gguf.stat().st_size}; "
+        f"reload: rc={r_rc}, time={r_dt:.1f}s, val_loss={r_losses}, pass={ok}"
+    )
+    if not reload_ok:
+        print(r_out[-1500:])
+    return ok
+
+
 def main():
     ensure_gpu_idle()
     t_all = time.time()
@@ -354,6 +436,7 @@ def main():
         results["chat_samples"] = check_chat_sample_mode(tmpdir)
         results["cpu_vk_parity"] = check_cpu_vk_parity(tmpdir)
         results["jsonl_samples"] = check_jsonl_mode(tmpdir)
+        results["bf16_lora_smoke"] = check_bf16_lora_smoke(tmpdir)
 
     print("\n=== Regression Summary ===")
     all_ok = True
