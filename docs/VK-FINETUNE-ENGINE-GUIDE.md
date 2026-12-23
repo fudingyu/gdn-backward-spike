@@ -6,11 +6,13 @@
 
 源码仓库：`C:\MyData\Development\QoderTest\lsa_stage2_gpu\llama.cpp`
 
-- **当前生产分支与版本**：`vk-finetune-v2.0-b13559`（tag `vk-finetune-v2.0-b13559`，基于上游 `b13559` / `6a72ead8`，保留旧版 tag `vk-finetune-v1.0-samples` 不动）。
+- **当前生产分支与版本**：`vk-finetune-v2.0-b13559`（tag `vk-finetune-v2.0.2-b13559` @ `61e36699`，基于上游 `b13559` / `6a72ead8`，保留旧版 tag `vk-finetune-v1.0-samples`、`vk-finetune-v2.0-b13559`、`vk-finetune-v2.0.1-b13559` 不动）。
   - `3d75e902`：移植全部 Vulkan 训练优化与独立样本边界模式至 `b13559`，并将连续 BF16 反向路径路由至 `MUL_MAT`。
   - `bd7359c8`：修复 `GGML_VK_SERIALIZE_SUBMISSIONS=0` 在上游语义下被误判为 `true` 导致的强制串行提交与 `#34011` graph replay 被静默禁用的问题。
   - `03bba641`：将 `GGML_OP_COUNT_EQUAL` 的清零由 `ggml_vk_buffer_memset_async`（在 AMD 780M UMA 下走 host 侧 `deferred_memset`，抢跑在途 GPU submit 且阻塞 `#34011` graph replay）改为受 `ggml_vk_sync_buffers` 保护的 GPU `fillBuffer`，彻底消除 `acc` 脏值/`nan%` 与 BF16 Ep1 轨迹漂移。
   - `1ccd327d`：在 `tests/test-backend-ops` 中注册 `SSM_CONV_BACK`、`GATED_DELTA_NET_BACK_STATES`、`GATED_DELTA_NET_BACK`（`GGML_OP_COUNT == 104`）。
+  - `5ebe1fa7`（`v2.0.1-b13559`）：在 `src/models/delta-net-base.cpp` 中恢复训练期 chunked GDN（消除 `GATED_DELTA_NET_BACK` 落回 CPU 造成的 4.3× 退化），并在 `ggml_cpy(new_state, ssm_states_all)` 前显式 `ggml_build_forward_expand(gf, output)`，根治 chunked 模式下初始 state 被提前原地覆写的竞态。
+  - `8afc3549` / `031427e9` / `61e36699`（`v2.0.2-b13559`）：合入上游 `a2f6dc2c`（异步 copy 补齐 `ggml_vk_sync_buffers`）、`d6b5810c`（非 `coopmat2` 设备 BF16/F16/F32 matmul `stride_batch` 对齐检查）、以及 `cbe12fce` 的非 block4 F32 `OUT_PROD` codegen epilogue 融合（保留本地 4× 展开、`out_prod_f16` 与 `out_prod_block4_f32`；6/6 自动化回归全过，总耗时 `83.0s`）。
 - **反向算子与数值基础（v1.0 继承）**
   - `RMS_NORM_BACK` Vulkan shader 修复、`REPEAT_BACK` 实现与验证、`ggml/src/ggml.c` 反向梯度缩放默认 `1.0f`（全 24 层 F16 CPU vs Vulkan 梯度余弦 `>= 0.999985`；BF16 Gate 2 全 204 个 `lora_b` 张量 `TOTAL cos=0.999946`，最差 `0.999624`）。
 - **优化器与稳定性能力**
@@ -18,18 +20,24 @@
 - **独立样本边界模式**（`GGML_FT_SAMPLE_MODE`）
   - 每条训练样本独立 tokenize、独立右填充（padding 位置 `labels = -1`，不计入 loss 和梯度），且 `llama_context::opt_epoch_iter` 在每个样本开始前调用 `memory->clear(true)`，彻底消除跨样本 GDN 状态串扰。
 
-### F16 vs BF16 实测对比与默认策略（Qwen3.5-0.8B LoRA，AMD 780M Vulkan0）
+### Stage 4 端到端三方对比与精度选型（`prog1000_sl_al.txt`，`r38` 预设，10 epochs，AMD 780M）
 
-统一基准：`--lora-r 8 -c 128 -b 128 -ub 128 -ngl 99 -t 4 --epochs 2 --val-split 0.1 -lr 3e-4`（72 步 AdamW，输出 LoRA `25,221,248 B`）：
+统一配置：`--preset r38 --mode stream --ctx 192 --ctx-pad 64 --epochs 10 --lr 2e-5 --lr-min 2e-6 --decay-epochs 2`（全量 1000 条样本，严格单卡串行）：
 
-| 底座精度 | 版本 | 总耗时 | Ep0 val loss / acc | Ep1 val loss / acc | 结论 |
-|---|---|---|---|---|---|
-| **F16** (`FORCE_F32_ACC=1`) | `3d75e902`（串行） | 236.33 s | `0.07417` / `98.18%` | `1.35266` / `72.01%` | 串行基线 |
-| **F16** (`FORCE_F32_ACC=1`) | **`03bba641`（v2.0）** | **200.41 s** (`-15.2%`) | **`0.07417` / `98.18%`** | **`1.35266` / `72.01%`** | **默认底座**，5 位逐位对齐且提速 15.2% |
-| **BF16** (`FORCE_F32_ACC=0`) | `3d75e902`（串行） | 258.29 s | `0.09196` / `97.40%` | `0.81858` / `74.87%` | 串行基线 |
-| **BF16** (`FORCE_F32_ACC=0`) | **`03bba641`（v2.0）** | **256.39 s** (`-0.7%`) | **`0.09196` / `97.40%`** | **`0.81858` / `74.87%`** | 一等可选项（`--dtype bf16`），较 F16 慢 +27.9% |
+| 指标 | `v1.0 F16` (Round 38 基线) | `v2.0.1-b13559 F16` | `v2.0.1-b13559 BF16` |
+|---|---|---|---|
+| **训练总耗时 (10 ep)** | `2h 37m 42s` (`9,462 s`) | **`2h 20m 35s`** (`8,435 s`) | `3h 27m 05s` (`12,425 s`) |
+| **单 Epoch 均耗时 / 速度** | `15.8 min` (`1.00×`) | **`14.1 min` (`1.12×`)** | `20.7 min` (`0.76×`) |
+| **终点 Loss (ep9) / NaN** | `0.00328` / `0` | `0.00476` / `0` | **`0.00248`** / `0` |
+| **`unseen_sl` 全量 Exact** | `81 / 100` (`81.0%`) | `78 / 100` (`78.0%`) | **`85 / 100` (`85.0%`)** |
+| **`unseen_sl` 真计算 (54 题)** | `36 / 54` (`66.7%`) | `34 / 54` (`63.0%`) | **`39 / 54` (`72.2%`)** |
+| **`unseen_sl` Answer NLL** | `1.473` (真算 `2.483`) | `1.396` (真算 `2.466`) | **`0.917`** (真算 **`1.679`**) |
+| **`train100` 全量 Exact** | **`95 / 100`** (`95.0%`) | `93 / 100` (`93.0%`) | `94 / 100` (`94.0%`) |
+| **`train100` Answer NLL** | `0.459` (真算 `0.569`) | `0.439` (真算 `0.887`) | **`0.173`** (真算 **`0.362`**) |
 
-> 策略：日常训练默认使用 **F16 (`qwen35-08b-f16.gguf` + `GGML_VK_FORCE_F32_ACC=1`)** 吃满 `-15.2%` 提速；需要更高动态范围或零转换对齐官方 BF16 权重时，传入 `--dtype bf16` 无缝切换至 `qwen35-08b-bf16.gguf`。
+> 选型策略：
+> - **日常快速迭代**：默认使用 **F16 (`qwen35-08b-f16.gguf` + `GGML_VK_FORCE_F32_ACC=1`)**，较 `v1.0` 提速 **1.12×**（省 17 分钟），Answer NLL 略优于 `v1.0`。
+> - **正式冲分 / 数值敏感任务**：传入 `--dtype bf16` 切换原生 **BF16 (`qwen35-08b-bf16.gguf`)**，耗时增加 `1.31×`（vs `v1.0`）换取 **`unseen_sl` +4 题（`85/100`，真计算 `72.2%`）** 与 **NLL 下降 37.7%**。
 
 ## 2. 两条推荐配方
 
